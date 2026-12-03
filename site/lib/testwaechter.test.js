@@ -19,7 +19,7 @@ function mit(id, fn) {
 
 test('konstanten', () => {
   assert.deepStrictEqual(W.BETONT_ERLAUBT, ['result.title', 'motto']);
-  assert.deepStrictEqual(W.GRENZEN, { kurz: 500, mittel: 2000, lang: 10000 });
+  assert.deepStrictEqual(W.GRENZEN, { kurz: 2000, mittel: 20000, lang: 100000 });
 });
 
 test('reine_textaenderung_ok', () => mit('teamklima', (d, S) => {
@@ -78,9 +78,9 @@ test('eigener___proto___schluessel', () => mit('teamklima', (d, S) => {
 }));
 
 test('result_intro_grenze', () => mit('teamklima', (d) => {
-  d.result.intro = 'a'.repeat(2000);
+  d.result.intro = 'a'.repeat(20000);
   assert.deepStrictEqual(pruefeTexte(d, TEXTFELDER_TEST), []);
-  d.result.intro = 'a'.repeat(2001);
+  d.result.intro = 'a'.repeat(20001);
   assert.ok(pruefeTexte(d, TEXTFELDER_TEST).some((m) => m.pfad === 'result.intro'));
 }));
 
@@ -163,9 +163,9 @@ test('link_verboten', () => mit('teamklima', (d) => {
 }));
 
 test('zu_lang', () => mit('teamklima', (d) => {
-  d.questions[0].text = 'a'.repeat(2000);
+  d.questions[0].text = 'a'.repeat(20000);
   assert.deepStrictEqual(pruefeTexte(d, TEXTFELDER_TEST), []);
-  d.questions[0].text = 'a'.repeat(2001);
+  d.questions[0].text = 'a'.repeat(20001);
   assert.ok(pruefeTexte(d, TEXTFELDER_TEST).some((m) => m.pfad === 'questions[0].text'));
 }));
 
