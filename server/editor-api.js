@@ -10,7 +10,7 @@ const { konfiguration } = require('./editor-sitzung');
 const { JSON_HEADERS, ipVon, leseJson, createLimiter } = require('./editor-http');
 
 const RATE_LIMIT = 60; // Anfragen pro IP und Minute, alle Routen zusammen
-const MAX_BODY = 64 * 1024;
+const MAX_BODY = 1024 * 1024; // mehrere lange Texte (bis 10 000 Zeichen, alt + neu) pro Speichern
 const MAX_AENDERUNGEN = 200;
 const VERLAUF_MAX = 50;
 const MELDUNG_TIMEOUT = 5000;

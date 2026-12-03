@@ -18,7 +18,7 @@
   ];
   const TEXTFELDER_EINTRAG = ['titel', 'motto', 'intro', 'kurz', 'beschreibung'];
   const BETONT_ERLAUBT = ['result.title', 'motto'];
-  const GRENZEN = { kurz: 120, mittel: 400, lang: 1500 };
+  const GRENZEN = { kurz: 500, mittel: 2000, lang: 10000 };
 
   const KURZ = [
     'name', 'status', 'scale.*', 'categories[].name', 'categories[].sections[].title',

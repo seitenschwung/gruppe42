@@ -238,7 +238,7 @@ test('speichern: 409, 422, 404 und 400', async () => {
 
 test('Body zu groß: 413; falscher Content-Type: 415', async () => {
   await mitUmgebung(async (s) => {
-    const gross = await postA(s, '/api/editor/speichern', { testId: ID, aenderungen: [{ datei: 'test', pfad: 'x', alt: 'a', neu: 'x'.repeat(70 * 1024) }] });
+    const gross = await postA(s, '/api/editor/speichern', { testId: ID, aenderungen: [{ datei: 'test', pfad: 'x', alt: 'a', neu: 'x'.repeat(1100 * 1024) }] });
     assert.strictEqual(gross.status, 413);
     const typ = await s.post('/api/editor/speichern', {}, mitCookie(s, { 'Content-Type': 'text/plain' }));
     assert.strictEqual(typ.status, 415);
