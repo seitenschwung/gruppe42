@@ -258,7 +258,7 @@
 
   function zeigeBearbeiten() {
     const formular = el('div', { klasse: 'ed-formular', id: 'ed-formular' });
-    const istStufen = t.jetzt.test.result.kind === 'levels';
+    const istStufen = (t.jetzt.test.result || {}).kind === 'levels';
     t.dom = { felder: new Map(), gruppen: new Map() };
     for (const [g, titel] of GRUPPEN) {
       const liste = t.felder.filter((f) => f.gruppe === g && !f.fest)
@@ -487,8 +487,13 @@
     const iframe = el('iframe', { klasse: 'ed-rahmen', title: 'Vorschau der Testseite' });
     const ansichten = el('div', { klasse: 'ed-umschalter', role: 'group', 'aria-label': 'Was die Vorschau zeigt' });
     const auswahl = el('select', { id: 'ed-auswahl' });
-    const r = t.jetzt.test.result;
-    if (r.kind === 'levels') {
+    const drama = t.jetzt.test.typ === 'drama';
+    const r = t.jetzt.test.result || {};
+    if (drama) {
+      // Drama-Dreieck: kein Bereich/Stufe; die Vorschau füllt Beispielantworten (nur Zahlen, keine Nutzerdaten)
+      auswahl.append(el('option', { value: '', text: 'Zufällige Antworten' }), el('option', { value: '3', text: 'Alle Antworten „Teilweise“' }),
+        el('option', { value: '5', text: 'Alle Antworten „Voll und ganz“' }), el('option', { value: 'NA', text: 'Alle Antworten „Nicht beurteilbar“' }));
+    } else if (r.kind === 'levels') {
       r.levels.map((l, i) => ({ l, i })).sort((a, b) => a.l.min - b.l.min).forEach(({ l }, j) => {
         auswahl.append(el('option', { value: 'stufe:' + j, text: 'ab ' + l.min + ' %: ' + l.title }));
       });
@@ -500,7 +505,7 @@
     t.spec = auswahl.value;
     auswahl.addEventListener('change', () => { t.spec = auswahl.value; planeVorschau(0); });
     const auswahlBox = el('div', { klasse: 'ed-auswahl', hidden: true },
-      el('label', { for: 'ed-auswahl', text: r.kind === 'levels' ? 'Welche Stufe soll das Ergebnis zeigen?' : 'Welcher Bereich soll vorne liegen?' }),
+      el('label', { for: 'ed-auswahl', text: drama ? 'Mit welchen Antworten soll das Ergebnis berechnet werden?' : r.kind === 'levels' ? 'Welche Stufe soll das Ergebnis zeigen?' : 'Welcher Bereich soll vorne liegen?' }),
       auswahl);
     const status = el('p', { klasse: 'ed-leise ed-vorschau-info', 'aria-live': 'polite' });
     [['fragen', 'Fragen'], ['ergebnis', 'Ergebnis'], ['kachel', 'Kachel']].forEach(([a, text]) => {
@@ -524,6 +529,16 @@
     const s = f.pfad.match(/\[(\d+)\]/g) || [];
     const nr = (k) => Number((s[k] || '[0]').slice(1, -1));
     let a = 'fragen', frage = null, spec = t.spec;
+    if (t.jetzt.test.typ === 'drama') {
+      // Drama-Dreieck: Fragen erscheinen in Fünferschritten, die Vorschau zeigt Einleitung bzw. Ergebnis
+      if (f.datei === 'eintrag' && (f.pfad === 'kurz' || f.pfad === 'beschreibung')) a = 'kachel';
+      else if (f.gruppe === 'bereiche' || f.gruppe === 'ergebnis') a = 'ergebnis';
+      if (a === t.ansicht && t.frage === null) return;
+      waehleAnsicht(a);
+      t.frage = null;
+      planeVorschau();
+      return;
+    }
     if (f.datei === 'eintrag' && (f.pfad === 'kurz' || f.pfad === 'beschreibung')) a = 'kachel';
     else if (f.gruppe === 'fragen') frage = nr(0);
     else if (f.gruppe === 'skala') frage = t.frage === null ? 0 : t.frage;
