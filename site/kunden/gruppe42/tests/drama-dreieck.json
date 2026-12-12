@@ -1,0 +1,290 @@
+{
+  "id": "drama-dreieck",
+  "typ": "drama",
+  "name": "Selbsttest zu Konfliktrollen",
+  "status": "Eigene, nicht validierte Selbstreflexion zu Konfliktmustern",
+  "kern": 30,
+  "minGueltig": 7,
+  "minRessource": 2,
+  "privacy": "Die Auswertung erfolgt direkt in Ihrem Browser. Beim Neuladen der Seite gehen Ihre Antworten verloren.",
+  "title": "Das Drama-Dreieck – wie reagiere ich im Konflikt?",
+  "intro": [
+    "Manchmal springen wir ein, obwohl niemand um Hilfe gebeten hat. Später ärgern wir uns, dass alles an uns hängen bleibt. Kennen Sie solche Momente?",
+    "Das Drama-Dreieck nach Stephen Karpman beschreibt drei Rollen, zwischen denen wir im Konflikt wechseln können. Wir erleben uns als machtlos, übernehmen zu viel für andere oder setzen unser Gegenüber unter Druck. Diese Muster können sich schon im selben Gespräch verändern.",
+    "Denken Sie an einen konkreten Konflikt, an den Sie sich gut erinnern. Bleiben Sie bei diesem einen Beispiel. Sie müssen niemanden benennen und nichts darüber aufschreiben.",
+    "Wie sehr treffen die folgenden 30 Aussagen auf Sie in dieser Situation zu? Antworten Sie spontan. Wenn etwas nicht vorkam, wählen Sie „Gar nicht“. Wenn Sie es nicht einschätzen können oder die Situation dazu keine Gelegenheit bot, wählen Sie „Nicht beurteilbar“.",
+    "Sie sehen Ihr Ergebnis direkt im Anschluss. Auf Wunsch können Sie danach mit 15 weiteren Aussagen mögliche Rollenwechsel und eigene Stärken erkunden."
+  ],
+  "notice": "Dieser Selbsttest ist wissenschaftlich nicht validiert und dient der Reflexion. Er stellt keine Diagnose. Die Bezeichnung „Opferrolle“ sagt nichts darüber aus, wer für erlittenes Unrecht verantwortlich ist. Bei Gewalt, Mobbing oder Abhängigkeit kann Ihr Handlungsspielraum tatsächlich eingeschränkt sein. Für Übergriffe anderer tragen Sie keine Verantwortung.",
+  "scale": {
+    "1": "Gar nicht",
+    "2": "Kaum",
+    "3": "Teilweise",
+    "4": "Ziemlich",
+    "5": "Voll und ganz",
+    "NA": "Nicht beurteilbar"
+  },
+  "items": [
+    {
+      "id": 1,
+      "code": "O",
+      "text": "Ich wartete darauf, dass jemand anderes den ersten Schritt macht, obwohl ich selbst etwas hätte tun können."
+    },
+    {
+      "id": 2,
+      "code": "R",
+      "text": "Ich gab einen Rat, ohne zu fragen, ob er erwünscht war."
+    },
+    {
+      "id": 3,
+      "code": "V",
+      "text": "Mir war zuerst wichtig, wer schuld war."
+    },
+    {
+      "id": 4,
+      "code": "R",
+      "text": "Ich sagte Hilfe zu, obwohl ich eigentlich Nein sagen wollte."
+    },
+    {
+      "id": 5,
+      "code": "V",
+      "text": "Ich warf meinem Gegenüber auch frühere Fehler vor."
+    },
+    {
+      "id": 6,
+      "code": "O",
+      "text": "Ich hoffte, die andere Person würde von selbst merken, was ich brauchte."
+    },
+    {
+      "id": 7,
+      "code": "V",
+      "text": "Ich sprach von „immer“ oder „nie“, als ich der anderen Person ihr Verhalten vorwarf."
+    },
+    {
+      "id": 8,
+      "code": "O",
+      "text": "Bei Lösungsvorschlägen fielen mir zuerst Gründe ein, warum sie bei mir nicht funktionieren würden."
+    },
+    {
+      "id": 9,
+      "code": "R",
+      "text": "Ich übernahm eine Aufgabe, bevor die andere Person selbst einen Versuch machen konnte."
+    },
+    {
+      "id": 10,
+      "code": "O",
+      "text": "Ich dachte, dass sich erst die andere Person ändern müsste, bevor ich etwas tun könnte."
+    },
+    {
+      "id": 11,
+      "code": "V",
+      "text": "Ich setzte mein Gegenüber unter Druck, damit es meiner Lösung zustimmt."
+    },
+    {
+      "id": 12,
+      "code": "R",
+      "text": "Ich beschäftigte mich mehr mit der Lösung des Problems als die Person, die es betraf."
+    },
+    {
+      "id": 13,
+      "code": "R",
+      "text": "Ich fühlte mich für die Stimmung der anderen verantwortlich."
+    },
+    {
+      "id": 14,
+      "code": "O",
+      "text": "Ich überließ anderen eine Entscheidung, die ich selbst hätte treffen können."
+    },
+    {
+      "id": 15,
+      "code": "V",
+      "text": "Ich wollte, dass die andere Person meinen Ärger zu spüren bekommt."
+    },
+    {
+      "id": 16,
+      "code": "V",
+      "text": "Ich machte mich über den Vorschlag meines Gegenübers lustig."
+    },
+    {
+      "id": 17,
+      "code": "R",
+      "text": "Ich hatte ein schlechtes Gewissen bei dem Gedanken, mich herauszuhalten."
+    },
+    {
+      "id": 18,
+      "code": "O",
+      "text": "Ich dachte, dass meine eigenen Bemühungen ohnehin nichts bewirken würden."
+    },
+    {
+      "id": 19,
+      "code": "R",
+      "text": "Ich versuchte weiter zu helfen, obwohl meine Hilfe abgelehnt worden war."
+    },
+    {
+      "id": 20,
+      "code": "V",
+      "text": "Ich bestand auf einem Schuldeingeständnis, bevor ich über eine Lösung sprechen wollte."
+    },
+    {
+      "id": 21,
+      "code": "O",
+      "text": "Ich wünschte mir, dass jemand die ganze Angelegenheit für mich regelt."
+    },
+    {
+      "id": 22,
+      "code": "O",
+      "text": "Ich behielt einen eigenen Lösungsvorschlag für mich, weil ich glaubte, damit ohnehin nichts zu erreichen."
+    },
+    {
+      "id": 23,
+      "code": "R",
+      "text": "Ich sprang ein, damit jemand anderes die Folgen seiner Entscheidung nicht tragen musste."
+    },
+    {
+      "id": 24,
+      "code": "V",
+      "text": "Aus einem einzelnen Fehler schloss ich, dass die Person der Aufgabe grundsätzlich nicht gewachsen war."
+    },
+    {
+      "id": 25,
+      "code": "V",
+      "text": "Als ich kritisiert wurde, hielt ich der anderen Person ihre eigenen Fehler vor."
+    },
+    {
+      "id": 26,
+      "code": "O",
+      "text": "Ich wartete auf ein Hilfsangebot, obwohl ich direkt um Unterstützung hätte bitten können."
+    },
+    {
+      "id": 27,
+      "code": "R",
+      "text": "Ich versuchte, einen Streit zu schlichten, obwohl mich niemand darum gebeten hatte."
+    },
+    {
+      "id": 28,
+      "code": "O",
+      "text": "Ich verwarf einen möglichen nächsten Schritt, weil ich mir die Umsetzung allein nicht zutraute."
+    },
+    {
+      "id": 29,
+      "code": "V",
+      "text": "Ich ließ die andere Person kaum zu Wort kommen, um mich durchzusetzen."
+    },
+    {
+      "id": 30,
+      "code": "R",
+      "text": "Ich stellte meine eigenen Bedürfnisse zurück, weil ich dachte, die andere Person käme ohne mich nicht zurecht."
+    },
+    {
+      "id": 31,
+      "code": "RO",
+      "text": "Nachdem ich viel übernommen hatte, fühlte ich mich ausgenutzt."
+    },
+    {
+      "id": 32,
+      "code": "RV",
+      "text": "Als meine Ratschläge nicht ankamen, machte ich der anderen Person Vorwürfe."
+    },
+    {
+      "id": 33,
+      "code": "OV",
+      "text": "Als ich mich hilflos fühlte, fing ich an, anderen die Schuld zu geben."
+    },
+    {
+      "id": 34,
+      "code": "OR",
+      "text": "Als ich mich selbst machtlos fühlte, übernahm ich ungefragt die Lösung eines fremden Problems."
+    },
+    {
+      "id": 35,
+      "code": "VO",
+      "text": "Als mein Gegenüber meine Vorwürfe zurückwies, fühlte ich mich der Situation ausgeliefert."
+    },
+    {
+      "id": 36,
+      "code": "VR",
+      "text": "Nachdem ich die Arbeit der anderen Person kritisiert hatte, nahm ich ihr die Aufgabe ab."
+    },
+    {
+      "id": 37,
+      "code": "A",
+      "text": "Ich konnte benennen, worauf ich selbst Einfluss hatte."
+    },
+    {
+      "id": 38,
+      "code": "B",
+      "text": "Ich klärte, welche Unterstützung sich die andere Person wünschte."
+    },
+    {
+      "id": 39,
+      "code": "C",
+      "text": "Ich sprach ein konkretes Verhalten an, ohne die Person abzuwerten."
+    },
+    {
+      "id": 40,
+      "code": "B",
+      "text": "Ich ließ die Entscheidung bei der Person, die sie betraf."
+    },
+    {
+      "id": 41,
+      "code": "C",
+      "text": "Ich sagte klar, wo meine Grenze lag."
+    },
+    {
+      "id": 42,
+      "code": "A",
+      "text": "Ich sprach aus, was ich brauchte."
+    },
+    {
+      "id": 43,
+      "code": "C",
+      "text": "Ich prüfte, welchen Anteil ich selbst am Konflikt hatte."
+    },
+    {
+      "id": 44,
+      "code": "A",
+      "text": "Ich fand einen nächsten Schritt, den ich selbst gehen konnte."
+    },
+    {
+      "id": 45,
+      "code": "B",
+      "text": "Ich achtete beim Helfen darauf, was ich selbst leisten konnte."
+    }
+  ],
+  "roles": {
+    "O": [
+      "Opferrolle · Handlungsspielraum",
+      "Hier geht es um Momente, in denen Sie wenig eigenen Einfluss sehen oder auf andere warten. Prüfen Sie zuerst, welche Grenzen tatsächlich bestanden. Um Hilfe zu bitten kann ein selbstbestimmter Schritt sein.",
+      "Was lag außerhalb Ihres Einflusses? Was konnten Sie selbst entscheiden?",
+      "Wenn es für Sie sicher ist, formulieren Sie eine konkrete Bitte. „Ich brauche Unterstützung bei … Können Sie mir dabei helfen?“"
+    ],
+    "R": [
+      "Retterrolle · Verantwortung",
+      "Hier geht es um Momente, in denen Sie mehr übernehmen, als vereinbart war oder Ihnen guttat. Achten Sie darauf, ob die Hilfe erwünscht war und Sie frei entscheiden konnten.",
+      "Welche Aufgabe gehörte zu Ihnen und welche hätten Sie beim Gegenüber lassen können?",
+      "Fragen Sie vor dem nächsten Rat „Möchten Sie, dass ich zuhöre, oder sollen wir gemeinsam eine Lösung suchen?“"
+    ],
+    "V": [
+      "Verfolgerrolle · Druck",
+      "Hier geht es um Momente, in denen aus Ärger ein Vorwurf oder aus einer Forderung Druck wird. Eine Grenze klar auszusprechen ist legitim. Entscheidend ist, wie Sie dabei mit der anderen Person umgehen.",
+      "Was wollten Sie erreichen, als der Ton schärfer wurde?",
+      "Beschreiben Sie das konkrete Verhalten und Ihre Bitte. „Wir waren für neun verabredet. Bitte geben Sie mir Bescheid, wenn Sie später kommen.“"
+    ]
+  },
+  "resources": {
+    "A": [
+      "Selbstverantwortung",
+      "Was ist der kleinste Schritt, den Sie selbst wählen können?"
+    ],
+    "B": [
+      "Unterstützen mit Grenzen",
+      "Fragen Sie, welche Hilfe gewünscht ist, bevor Sie zusagen."
+    ],
+    "C": [
+      "Klarheit und Respekt",
+      "Formulieren Sie eine Grenze ohne Urteil über die andere Person."
+    ]
+  },
+  "resultIntro": "Ihr Ergebnis bezieht sich nur auf den gewählten Konflikt. Die Werte zeigen, wie sehr Sie den Aussagen im Durchschnitt zugestimmt haben. Mehrere Muster können gleichzeitig passen. Ein ähnlicher Wert allein zeigt keinen Rollenwechsel.",
+  "closing": "Denken Sie an den Moment, in dem das Gespräch eine andere Richtung nahm. Welchen einen Satz möchten Sie beim nächsten Mal ausprobieren?"
+}

@@ -15,18 +15,22 @@
     'result.highlight', 'result.lead', 'result.tie', 'result.lowLabel',
     'result.cta.text',
     'result.levels[].title', 'result.levels[].text',
+    // Drama-Dreieck (typ "drama"): eigenes Datenformat, gleiche Regeln
+    'title', 'intro[]', 'notice', 'privacy', 'items[].text',
+    'roles.O[]', 'roles.R[]', 'roles.V[]', 'resources.A[]', 'resources.B[]', 'resources.C[]',
+    'resultIntro', 'closing',
   ];
   const TEXTFELDER_EINTRAG = ['titel', 'motto', 'intro', 'kurz', 'beschreibung'];
   const BETONT_ERLAUBT = ['result.title', 'motto'];
   const GRENZEN = { kurz: 500, mittel: 2000, lang: 10000 };
 
   const KURZ = [
-    'name', 'status', 'scale.*', 'categories[].name', 'categories[].sections[].title',
+    'name', 'status', 'scale.*', 'categories[].name', 'categories[].sections[].title', 'title',
     'result.kicker', 'result.highlight', 'result.lowLabel', 'result.cta.text', 'result.levels[].title',
     'titel', 'motto', 'kurz',
   ];
   const MITTEL = [
-    'questions[].text', 'categories[].headline', 'result.intro', 'intro', 'beschreibung', 'result.lead', 'result.tie',
+    'questions[].text', 'items[].text', 'categories[].headline', 'result.intro', 'intro', 'beschreibung', 'result.lead', 'result.tie',
   ];
   function grenzeFuer(muster) {
     if (KURZ.includes(muster)) return GRENZEN.kurz;

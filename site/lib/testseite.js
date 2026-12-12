@@ -38,7 +38,67 @@
   // Test- und Ergebnisabschnitt plus Daten-Skript. `zwischen` (z. B. kontaktband()) steht
   // zwischen Ergebnisabschnitt und Skript, genau wie auf der gebauten Seite.
   // Marker <!--g42:...--> begrenzen die Bereiche, die der Server (server/seiten.js) mit Live-Texten neu erzeugt.
+  // Drama-Dreieck (daten.typ "drama"): 30 Aussagen in 6 Schritten, Ergebnis je Rolle, freiwillige Vertiefung.
+  // Fragen, Schritte und Ergebniskarten erzeugt js/drama.js; hier nur Gerüst und die festen Texte aus der Test-JSON.
+  function dramaSektionen(cfg, daten, testsCfg) {
+    const entwurf = cfg.sichtbar !== true;
+    const kern = daten.kern || 30;
+    return `<!--g42:test--><section class="abschnitt test" id="test" aria-label="${esc(cfg.titel)}">
+  <div class="container">
+    <noscript><p class="shop-hinweis">Für den Test wird JavaScript benötigt. Ihre Antworten verlassen dabei nie Ihren Browser.</p></noscript>
+    ${entwurf ? '<p class="shop-hinweis">Entwurf: Dieser Test ist noch nicht freigegeben (nicht im Menü, nicht indexierbar).</p>' : ''}
+    <div class="test-karte" data-test>
+      <div data-schritt="intro">
+        <h2 class="test-titel">${esc(daten.title)}</h2>
+        ${(daten.intro || []).map((t) => `<p>${esc(t)}</p>`).join('\n        ')}
+        <p class="shop-hinweis" role="note">${esc(daten.notice)}</p>
+        <h3 class="test-untertitel">Ihre Antworten</h3>
+        <p class="test-note">${esc(daten.privacy)}${testsCfg.methodik ? ' <a href="methodik.html">So entstehen unsere Tests</a>' : ''}</p>
+        <button class="knopf knopf-dunkel" type="button" data-start hidden>Test starten</button>
+      </div>
+      <div data-schritt="frage" hidden>
+        <div class="test-kopf">
+          <h2 class="test-zaehler" tabindex="-1" data-ueberschrift aria-live="polite"></h2>
+          <div class="test-balken" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" data-balken><span></span></div>
+        </div>
+        <p class="test-note" data-kontext hidden></p>
+        <div data-fragen></div>
+        <div class="test-aktionen">
+          <button class="knopf knopf-rand" type="button" data-zurueck>Zurück</button>
+          <button class="knopf knopf-rand" type="button" data-zum-ergebnis hidden>Zurück zum Ergebnis</button>
+          <button class="knopf knopf-dunkel" type="button" data-weiter>Weiter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sand abschnitt test-ergebnis" id="ergebnis" aria-labelledby="ergebnis-titel" data-ergebnis data-kern="${kern}" hidden>
+  <div class="container">
+    <p class="kicker">Ihr Ergebnis</p>
+    <h2 class="titel" id="ergebnis-titel" tabindex="-1">Ihr Konfliktprofil</h2>
+    <p class="test-lead" data-intro></p>
+    <div class="test-details" data-details></div>
+    <p class="test-lead test-outro" data-outro></p>
+    <p class="shop-hinweis" role="note" data-note></p>
+    <div class="knoepfe test-ende">
+      <button class="knopf knopf-dunkel" type="button" data-vertiefen>Rollenwechsel und Stärken erkunden</button>
+      <button class="knopf knopf-rand" type="button" data-aendern>Antworten ändern</button>
+      <button class="knopf knopf-rand" type="button" data-neu>Neu starten</button>
+      <button class="knopf knopf-rand" type="button" data-druck>Als PDF speichern / drucken</button>
+    </div>
+    <div class="test-bestaetigung" role="alertdialog" aria-labelledby="bestaetigung-text" data-bestaetigung hidden>
+      <p id="bestaetigung-text" tabindex="-1" data-bestaetigung-text>Alle Antworten löschen und neu beginnen?</p>
+      <div class="knoepfe">
+        <button class="knopf knopf-dunkel" type="button" data-ja-neu>Ja, neu starten</button>
+        <button class="knopf knopf-rand" type="button" data-abbrechen>Abbrechen</button>
+      </div>
+    </div>
+  </div>
+</section><!--/g42:test-->`;
+  }
+
   function sektionen(cfg, daten, testsCfg) {
+    if (daten.typ === 'drama') return dramaSektionen(cfg, daten, testsCfg);
     const titel = cfg.titel;
     const entwurf = cfg.sichtbar !== true;
     const r = daten.result;

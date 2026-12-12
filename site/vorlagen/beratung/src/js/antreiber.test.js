@@ -7,7 +7,8 @@ const { auswertenWerte, vorschauAntworten, zeigeMusterHinweis } = require('./ant
 
 const dir = path.join(__dirname, '../../../../kunden/gruppe42/tests');
 const tests = fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'struktur.json')
-  .map((f) => ({ f, d: JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) }));
+  .map((f) => ({ f, d: JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) }))
+  .filter((t) => t.d.typ !== 'drama'); // Drama-Dreieck hat eigene Engine und Tests (drama.test.js)
 
 test('bereich_vorne: jede Kategorie jedes Ranking-Tests liegt klar vorne', () => {
   let n = 0;

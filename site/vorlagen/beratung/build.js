@@ -153,8 +153,11 @@ const tests = testsCfg ? liste(testsCfg.eintraege).filter((e) => e.id && e.daten
 const sichtbareTests = tests.filter((e) => e.sichtbar === true);
 tests.forEach((e) => { if (reserviert.has(e.id)) { console.error(`✖ Test-id "${e.id}" ist reserviert.`); process.exit(1); } });
 const testJs = fs.readFileSync(path.join(ROOT, 'src/js/antreiber.js'), 'utf8');
-if (tests.length) fs.writeFileSync(path.join(DIST, 'js/antreiber.js'), testJs);
-const testJsUrl = `js/antreiber.js?v=${crypto.createHash('sha1').update(testJs).digest('hex').slice(0, 8)}`;
+const dramaJs = fs.readFileSync(path.join(ROOT, 'src/js/drama.js'), 'utf8');
+if (tests.length) { fs.writeFileSync(path.join(DIST, 'js/antreiber.js'), testJs); fs.writeFileSync(path.join(DIST, 'js/drama.js'), dramaJs); }
+const skriptUrl = (name, inhalt) => `js/${name}.js?v=${crypto.createHash('sha1').update(inhalt).digest('hex').slice(0, 8)}`;
+const testJsUrl = skriptUrl('antreiber', testJs);
+const dramaJsUrl = skriptUrl('drama', dramaJs);
 // Ziel für Menü und Teaser: genau ein sichtbarer Test -> direkt dorthin, sonst Übersicht
 // Gesprächskarten (optional, s.karten): eigene Seite, Skript nur dort geladen; sichtbar -> Karte in der Übersicht
 const kartenCfg = s.karten && liste(s.karten.kartensaetze).length ? s.karten : null;
@@ -500,6 +503,23 @@ ${kontaktband()}`;
 // Tests: Fragen, Skala, Auswertungstexte liegen je Test in einer JSON-Datei (cfg.daten, neben der Inhalts-JSON).
 // Die Seite liefert nur Gerüst und Daten; Ablauf, Auswertung und Ergebnis erzeugt js/antreiber.js im Browser
 // (nichts wird übertragen). Auswertung: result.kind "ranking" (Rangfolge je Kategorie) oder "levels" (Stufe nach Gesamtpunkten).
+// Drama-Dreieck (typ "drama"): Aussagen mit Code O/R/V (1–kern), Rollenwechsel (zwei Buchstaben), Stärken A/B/C
+function pruefeDrama(d, fehler) {
+  const items = liste(d.items);
+  const kern = d.kern || 30;
+  const ids = items.map((i) => i.id);
+  if (new Set(ids).size !== ids.length) fehler('items: ids doppelt.');
+  if (!items.length || !d.scale || !d.scale.NA || !d.roles || !d.resources) fehler('items, scale (mit "NA"), roles und resources sind Pflicht.');
+  items.forEach((i) => {
+    if (!Number.isInteger(i.id) || typeof i.code !== 'string') fehler(`Aussage ${i.id}: id und code fehlen.`);
+    if (i.id <= kern && !d.roles[i.code]) fehler(`Aussage ${i.id}: unbekannte Rolle "${i.code}".`);
+    if (i.id > kern && i.code.length === 1 && !d.resources[i.code]) fehler(`Aussage ${i.id}: unbekannte Stärke "${i.code}".`);
+    if (i.id > kern && i.code.length === 2 && !(d.roles[i.code[0]] && d.roles[i.code[1]])) fehler(`Aussage ${i.id}: unbekannter Rollenwechsel "${i.code}".`);
+  });
+  ['O', 'R', 'V'].forEach((c) => { if (liste(d.roles[c]).length !== 4) fehler(`roles.${c} braucht vier Texte.`); });
+  ['A', 'B', 'C'].forEach((c) => { if (liste(d.resources[c]).length !== 2) fehler(`resources.${c} braucht zwei Texte.`); });
+  if (items.filter((i) => i.id <= kern).length !== 30 || items.length !== 45) fehler('Erwartet: 30 Aussagen im Kern und 15 in der Vertiefung.');
+}
 function ladeTest(cfg) {
   const daten = JSON.parse(fs.readFileSync(path.resolve(path.dirname(DATEI), cfg.daten), 'utf8'));
   const kennung = `Test "${cfg.id}"`;
@@ -507,6 +527,7 @@ function ladeTest(cfg) {
   const abdruck = ladeAbdruck();
   const meldungen = testMeldungen(daten, abdruck);
   if (meldungen.length) { meldungen.forEach((m) => console.error(`✖ ${kennung}: ${m}`)); process.exit(1); }
+  if (daten.typ === 'drama') { pruefeDrama(daten, fehler); return daten; }
   const kat = new Set(liste(daten.categories).map((c) => c.id));
   if (!kat.size || !liste(daten.questions).length || !daten.scale || !daten.result) fehler('categories, questions, scale und result sind Pflicht.');
   daten.questions.forEach((f) => { if (!kat.has(f.category)) fehler(`Frage ${f.id}: unbekannte Kategorie "${f.category}".`); });
@@ -525,6 +546,9 @@ function methodikSeite(cfg) {
   const m = cfg.methodik;
   const zeilen = sichtbareTests.map((e) => {
     const d = ladeTest(e);
+    if (d.typ === 'drama') {
+      return `<tr><th scope="row"><a href="${e.id}.html">${esc(e.titel)}</a></th><td>${d.kern || 30}</td><td>3</td><td>0</td><td>Mittelwert je Rolle, keine Rangfolge</td></tr>`;
+    }
     const umg = d.questions.filter((q) => q.reverse).length;
     const art = d.result.kind === 'levels' ? 'Stufe nach Gesamtwert' : 'Rangfolge der Bereiche';
     return `<tr><th scope="row"><a href="${e.id}.html">${esc(e.titel)}</a></th><td>${d.questions.length}</td><td>${d.categories.length}</td><td>${umg}</td><td>${art}</td></tr>`;
@@ -958,7 +982,7 @@ if (testsCfg) {
       datei: seiteVon(e.id), aktiv: e.id, inhalt: testSeite(e, daten, testsCfg), noindex: e.sichtbar !== true,
       titel: daten.name && daten.name !== e.titel ? `${e.titel}: ${daten.name} – ${s.name}` : `${e.titel} – ${s.name}`,
       beschreibung: (e.intro || daten.name).slice(0, 160),
-      zusatzHead: `<script src="${testJsUrl}" defer></script>`,
+      zusatzHead: `<script src="${daten.typ === 'drama' ? dramaJsUrl : testJsUrl}" defer></script>`,
     });
   });
 }
