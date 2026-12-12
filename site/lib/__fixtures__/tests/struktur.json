@@ -1016,7 +1016,7 @@
     {
       "id": "antreiber-test",
       "daten": "tests/antreiber.json",
-      "sichtbar": true,
+      "sichtbar": "<ja/nein>",
       "titel": "<text>",
       "motto": "<text>",
       "intro": "<text>",
@@ -1026,7 +1026,7 @@
     {
       "id": "teamklima-check",
       "daten": "tests/teamklima.json",
-      "sichtbar": true,
+      "sichtbar": "<ja/nein>",
       "titel": "<text>",
       "motto": "<text>",
       "intro": "<text>",
@@ -1036,7 +1036,7 @@
     {
       "id": "fuehrungsstil-check",
       "daten": "tests/fuehrungsstil.json",
-      "sichtbar": true,
+      "sichtbar": "<ja/nein>",
       "titel": "<text>",
       "motto": "<text>",
       "intro": "<text>",
@@ -1046,7 +1046,7 @@
     {
       "id": "employer-branding-check",
       "daten": "tests/employer-branding.json",
-      "sichtbar": true,
+      "sichtbar": "<ja/nein>",
       "titel": "<text>",
       "motto": "<text>",
       "intro": "<text>",

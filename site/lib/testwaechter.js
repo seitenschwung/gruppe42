@@ -20,7 +20,9 @@
     'roles.O[]', 'roles.R[]', 'roles.V[]', 'resources.A[]', 'resources.B[]', 'resources.C[]',
     'resultIntro', 'closing',
   ];
-  const TEXTFELDER_EINTRAG = ['titel', 'motto', 'intro', 'kurz', 'beschreibung'];
+  // 'sichtbar' ist ein Ja/Nein-Wert (Veröffentlichung), kein Text: der Abdruck merkt sich nur, dass es ein Wahrheitswert ist.
+  const BOOLEAN_FELDER = ['sichtbar'];
+  const TEXTFELDER_EINTRAG = ['titel', 'motto', 'intro', 'kurz', 'beschreibung', 'sichtbar'];
   const BETONT_ERLAUBT = ['result.title', 'motto'];
   const GRENZEN = { kurz: 500, mittel: 2000, lang: 10000 };
 
@@ -44,6 +46,7 @@
   const C0 = /[\u0000-\u001F\u007F-\u009F]/;
 
   const MARKER = '<text>';
+  const BOOL = '<ja/nein>';
   const PLATZHALTER = '{names}';
 
   // Konkreter Pfad ("questions[3].text") -> Muster ("questions[].text"); Schlüssel unter scale -> "*".
@@ -69,6 +72,7 @@
       }
       return aus;
     }
+    if (typeof daten === 'boolean' && BOOLEAN_FELDER.includes(muster(pfad))) return BOOL;
     if (typeof daten === 'string' && textfelder.includes(muster(pfad))) {
       // Anzahl der Platzhalter zählt mit: die Engine ersetzt nur den ersten, daher ist genau einer erlaubt.
       return MARKER + PLATZHALTER.repeat(daten.split(PLATZHALTER).length - 1);
@@ -97,6 +101,7 @@
       return;
     }
     if (ist === soll) return;
+    if (soll === BOOL) { aus.push(bez + (typeof ist === 'boolean' ? ': geändert' : ': muss ja oder nein sein')); return; }
     const istText = typeof ist === 'string' && ist.startsWith(MARKER);
     if (soll === MARKER + PLATZHALTER && ist === MARKER) aus.push(bez + ': Platzhalter ' + PLATZHALTER + ' fehlt');
     else if (soll === MARKER + PLATZHALTER && istText && ist.length > soll.length) {
@@ -123,6 +128,7 @@
     const aus = [];
     sammleTextfelder(daten, textfelder, '', (pfad, m, wert) => {
       const melde = (meldung) => aus.push({ pfad, meldung });
+      if (typeof wert === 'boolean' && BOOLEAN_FELDER.includes(m)) return;
       if (typeof wert !== 'string') return melde('Kein Text');
       if (!wert.trim()) return melde('Darf nicht leer sein');
       const grenze = grenzeFuer(m);
@@ -138,5 +144,5 @@
     return aus;
   }
 
-  return { TEXTFELDER_TEST, TEXTFELDER_EINTRAG, BETONT_ERLAUBT, GRENZEN, muster, struktur, pruefeStruktur, pruefeTexte };
+  return { TEXTFELDER_TEST, TEXTFELDER_EINTRAG, BOOLEAN_FELDER, BETONT_ERLAUBT, GRENZEN, muster, struktur, pruefeStruktur, pruefeTexte };
 });

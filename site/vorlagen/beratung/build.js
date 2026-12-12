@@ -544,15 +544,7 @@ ${T.abschnitte(cfg, daten, testsCfg, kontaktband())}`;
 
 function methodikSeite(cfg) {
   const m = cfg.methodik;
-  const zeilen = sichtbareTests.map((e) => {
-    const d = ladeTest(e);
-    if (d.typ === 'drama') {
-      return `<tr><th scope="row"><a href="${e.id}.html">${esc(e.titel)}</a></th><td>${d.kern || 30}</td><td>3</td><td>0</td><td>Mittelwert je Rolle, keine Rangfolge</td></tr>`;
-    }
-    const umg = d.questions.filter((q) => q.reverse).length;
-    const art = d.result.kind === 'levels' ? 'Stufe nach Gesamtwert' : 'Rangfolge der Bereiche';
-    return `<tr><th scope="row"><a href="${e.id}.html">${esc(e.titel)}</a></th><td>${d.questions.length}</td><td>${d.categories.length}</td><td>${umg}</td><td>${art}</td></tr>`;
-  }).join('');
+  const zeilen = sichtbareTests.map((e) => T.methodikZeile(e, ladeTest(e), `${e.id}.html`)).join('');
   const abschnitte = liste(m.abschnitte).map((a) => `<section class="methodik-teil"><h2>${esc(a.titel)}</h2>${h.markdown(a.text)}</section>`).join('');
   return `
 ${seitenkopf(m.titel || 'So entstehen unsere Tests', m.motto, m.intro)}
@@ -563,7 +555,7 @@ ${seitenkopf(m.titel || 'So entstehen unsere Tests', m.motto, m.intro)}
       <table class="test-tabelle">
         <caption>Die Tests im Überblick</caption>
         <thead><tr><th scope="col">Test</th><th scope="col">Aussagen</th><th scope="col">Bereiche</th><th scope="col">davon umgekehrt</th><th scope="col">Auswertung</th></tr></thead>
-        <tbody>${zeilen}</tbody>
+        <tbody><!--g42:methodik-->${zeilen}<!--/g42:methodik--></tbody>
       </table>
     </div>
   </div>

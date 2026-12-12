@@ -33,9 +33,9 @@ function createSeiten({ root, inhalte, Testseite, log }) {
   const lies = (datei) => { try { return fs.readFileSync(path.join(rootDir, datei), 'utf8'); } catch (e) { return null; } };
   const etagVon = (html) => '"' + crypto.createHash('sha1').update(html).digest('hex').slice(0, 20) + '"';
 
-  function ablegen(pathname, original, html) {
+  function ablegen(pathname, original, html, type) {
     if (html === null || html === original) seiten.delete(pathname);
-    else seiten.set(pathname, { html, etag: etagVon(html) });
+    else seiten.set(pathname, { html, etag: etagVon(html), type });
   }
 
   function testSeite(id) {
@@ -44,11 +44,53 @@ function createSeiten({ root, inhalte, Testseite, log }) {
     if (original === null) { seiten.delete(pathname); return true; }
     const w = inhalte.wirksam(id);
     const testsCfg = inhalte.testsCfg();
-    let html = ersetze(original, 'kopf', T.kopf(w.eintrag));
+    let html = nurNoindex(original, w.eintrag.sichtbar !== true);
+    html = ersetze(html, 'kopf', T.kopf(w.eintrag));
     if (html !== null) html = ersetze(html, 'test', innen(T.sektionen(w.eintrag, w.daten, testsCfg), 'test'));
     if (html !== null) html = ersetze(html, 'daten', innen(T.datenSkript(w.daten), 'daten'));
     ablegen(pathname, original, html);
     return html !== null; // null: Marker fehlt, die Seite bleibt Image-Stand
+  }
+
+  // Veröffentlicht = ohne <meta name="robots" content="noindex, nofollow">, zurückgezogen = mit.
+  function nurNoindex(html, noindex) {
+    const meta = '<meta name="robots" content="noindex, nofollow">';
+    const hat = html.includes(meta);
+    if (noindex && !hat && html.includes('</head>')) return html.replace('</head>', () => meta + '\n</head>');
+    if (!noindex && hat) return html.replace(meta + '\n', () => '').replace(meta, () => '');
+    return html;
+  }
+
+  // sitemap.xml: veröffentlichte Tests drin, zurückgezogene raus (Basis ist die gebaute Datei).
+  function sitemap() {
+    const original = lies('sitemap.xml');
+    if (original === null) { seiten.delete('/sitemap.xml'); return true; }
+    const erste = /<loc>([^<]*)<\/loc>/.exec(original);
+    if (!erste) return true;
+    const basis = erste[1].replace(/\/[^/]*$/, '');
+    const heute = new Date().toISOString().slice(0, 10);
+    let xml = original;
+    for (const e of inhalte.testsCfg().eintraege || []) {
+      if (!e || !e.id || !e.daten) continue;
+      const loc = `${basis}/${e.id}.html`;
+      const eintrag = `<url><loc>${loc}</loc>`;
+      const drin = xml.includes(eintrag);
+      if (e.sichtbar === true && !drin) xml = xml.replace('</urlset>', () => `<url><loc>${loc}</loc><lastmod>${heute}</lastmod></url></urlset>`);
+      if (e.sichtbar !== true && drin) xml = xml.replace(new RegExp('<url><loc>' + loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</loc>[^]*?</url>'), () => '');
+    }
+    ablegen('/sitemap.xml', original, xml, 'application/xml; charset=utf-8');
+    return true;
+  }
+
+  // methodik.html: Tabelle der veröffentlichten Tests
+  function methodik() {
+    const original = lies('methodik.html');
+    if (original === null) { seiten.delete('/methodik.html'); return true; }
+    const zeilen = (inhalte.testsCfg().eintraege || []).filter((e) => e && e.id && e.daten && e.titel && e.sichtbar === true)
+      .map((e) => T.methodikZeile(e, inhalte.wirksam(e.id).daten, e.id + '.html')).join('');
+    const html = ersetze(original, 'methodik', zeilen);
+    ablegen('/methodik.html', original, html);
+    return html !== null;
   }
 
   function uebersicht() {
@@ -71,6 +113,8 @@ function createSeiten({ root, inhalte, Testseite, log }) {
       try { if (!testSeite(id)) fehl(id); } catch (e) { seiten.delete('/' + id + '.html'); fehl(id); }
     }
     try { if (!uebersicht()) fehl('selbsttests'); } catch (e) { seiten.delete('/selbsttests.html'); fehl('selbsttests'); }
+    try { if (!sitemap()) fehl('sitemap'); } catch (e) { seiten.delete('/sitemap.xml'); fehl('sitemap'); }
+    try { if (!methodik()) fehl('methodik'); } catch (e) { seiten.delete('/methodik.html'); fehl('methodik'); }
     return ok;
   }
 

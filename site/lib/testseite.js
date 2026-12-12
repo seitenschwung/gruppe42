@@ -180,5 +180,15 @@ ${datenSkript(daten)}`;
       </li>`;
   }
 
-  return { esc, betont, kopf, sektionen, datenSkript, abschnitte, kachel };
+  // Zeile der Methodik-Tabelle (methodik.html); Build und Server (Live-Fassung) nutzen dieselbe Funktion.
+  function methodikZeile(e, d, href) {
+    const zelle = (t) => `<td>${t}</td>`;
+    const kopfZelle = `<th scope="row"><a href="${esc(href)}">${esc(e.titel)}</a></th>`;
+    if (d.typ === 'drama') return `<tr>${kopfZelle}${zelle(d.kern || 30)}${zelle(3)}${zelle(0)}${zelle('Mittelwert je Rolle, keine Rangfolge')}</tr>`;
+    const umgekehrt = d.questions.filter((q) => q.reverse).length;
+    const art = d.result.kind === 'levels' ? 'Stufe nach Gesamtwert' : 'Rangfolge der Bereiche';
+    return `<tr>${kopfZelle}${zelle(d.questions.length)}${zelle(d.categories.length)}${zelle(umgekehrt)}${zelle(art)}</tr>`;
+  }
+
+  return { esc, betont, methodikZeile, kopf, sektionen, datenSkript, abschnitte, kachel };
 }));
