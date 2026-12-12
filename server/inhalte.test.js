@@ -330,3 +330,36 @@ test('Overlay erst unter der Sperre unlesbar: nicht_verfuegbar statt TypeError',
     assert.equal(e.message, 'Overlay nicht lesbar');
   } finally { fs.readFileSync = orig; }
 });
+
+const sichtbarAend = (inh, id, alt, neu) => ({ datei: 'eintrag', pfad: 'sichtbar', alt, neu });
+
+test('Veröffentlichung: zurückziehen, wieder veröffentlichen, rückgängig; Verlauf zeigt ja/nein', () => {
+  const { inh } = umgebung();
+  const r = inh.speichere(ID, [sichtbarAend(inh, ID, 'ja', 'nein')], 'Inhaberin');
+  assert.equal(inh.wirksam(ID).eintrag.sichtbar, false);
+  assert.equal(inh.liste()[0].sichtbar, false);
+  assert.equal(inh.testsCfg().eintraege[0].sichtbar, false);
+  assert.deepEqual(inh.verlauf(ID)[0].aenderungen, [{ datei: 'eintrag', pfad: 'sichtbar', alt: 'ja', neu: 'nein' }]);
+  inh.speichere(ID, [sichtbarAend(inh, ID, 'nein', 'ja')], 'Inhaberin');
+  assert.equal(inh.wirksam(ID).eintrag.sichtbar, true);
+  inh.speichere(ID, [sichtbarAend(inh, ID, 'ja', 'nein')], 'Inhaberin');
+  const zurueck = inh.rueckgaengig(inh.verlauf(ID)[0].nr, 'Inhaberin');
+  assert.equal(zurueck.testId, ID);
+  assert.equal(inh.wirksam(ID).eintrag.sichtbar, true);
+  assert.deepEqual(inh.export().overlay.eintraege, {}); // zurück auf Basis: keine Abweichung gespeichert
+  assert.equal(r.nr, 1);
+});
+
+test('Veröffentlichung: nur ja/nein, Konflikt bei falschem Ausgangswert, mindestens zwei bleiben veröffentlicht', () => {
+  const { inh } = umgebung();
+  assert.equal(fehlerArt(() => inh.speichere(ID, [{ datei: 'eintrag', pfad: 'sichtbar', alt: true, neu: false }], 'x')).art, 'ungueltig');
+  assert.equal(fehlerArt(() => inh.speichere(ID, [sichtbarAend(inh, ID, 'ja', 'vielleicht')], 'x')).art, 'ungueltig');
+  assert.equal(fehlerArt(() => inh.speichere(ID, [sichtbarAend(inh, ID, 'nein', 'ja')], 'x')).art, 'konflikt');
+  const ids = inh.liste().map((t) => t.id);
+  inh.speichere(ids[0], [sichtbarAend(inh, ids[0], 'ja', 'nein')], 'x');
+  inh.speichere(ids[1], [sichtbarAend(inh, ids[1], 'ja', 'nein')], 'x');
+  const e = fehlerArt(() => inh.speichere(ids[2], [sichtbarAend(inh, ids[2], 'ja', 'nein')], 'x'));
+  assert.equal(e.art, 'ungueltig');
+  assert.match(e.meldungen[0].meldung, /Mindestens zwei/);
+  assert.equal(inh.liste().filter((t) => t.sichtbar).length, 2);
+});

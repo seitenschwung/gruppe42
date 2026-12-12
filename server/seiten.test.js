@@ -153,3 +153,31 @@ test('Server: Live-Seite mit neuem ETag, 304, HEAD, Header; ohne seiten unverän
     assert.equal(d.body, datei(ID + '.html'));
   } finally { roh.close(); srv.close(); }
 });
+
+test('Zurückziehen: Testseite noindex, aus Sitemap und Methodik-Tabelle; Veröffentlichen kehrt es um', () => {
+  assert.equal(r.status, 0, r.stderr);
+  const { inhalte, seiten } = umgebung();
+  const sitemapOriginal = fs.existsSync(path.join(dist, 'sitemap.xml')) ? datei('sitemap.xml') : null;
+  const robots = '<meta name="robots" content="noindex, nofollow">';
+  assert.ok(!datei(ID + '.html').includes(robots));
+  assert.equal(seiten.seite('/' + ID + '.html'), null, 'ohne Änderung liefert der Server die Datei');
+  inhalte.speichere(ID, [{ datei: 'eintrag', pfad: 'sichtbar', alt: 'ja', neu: 'nein' }], 'Inhaberin');
+  seiten.aktualisiere(ID);
+  const seite = seiten.seite('/' + ID + '.html');
+  assert.ok(seite.html.includes(robots), 'noindex gesetzt');
+  assert.ok(seite.html.includes('Entwurf: Dieser Test ist noch nicht freigegeben'));
+  const methodik = seiten.seite('/methodik.html');
+  assert.ok(methodik, 'Methodik wird live neu erzeugt');
+  assert.ok(!methodik.html.includes('href="' + ID + '.html"'), 'Zeile aus Methodik entfernt');
+  assert.ok(sitemapOriginal && sitemapOriginal.includes('/' + ID + '.html'), 'Sitemap des Fixture-Builds enthält den Test');
+  {
+    const sm = seiten.seite('/sitemap.xml');
+    assert.ok(!sm.html.includes('/' + ID + '.html'));
+    assert.match(sm.type, /xml/);
+  }
+  inhalte.speichere(ID, [{ datei: 'eintrag', pfad: 'sichtbar', alt: 'nein', neu: 'ja' }], 'Inhaberin');
+  seiten.aktualisiere(ID);
+  assert.equal(seiten.seite('/' + ID + '.html'), null, 'wieder wie gebaut');
+  assert.equal(seiten.seite('/sitemap.xml'), null);
+  assert.equal(seiten.seite('/methodik.html'), null);
+});

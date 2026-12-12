@@ -55,6 +55,14 @@ function setze(wurzel, st, wert) {
 }
 const muster = W.muster;
 
+// Veröffentlichung: eintrag.sichtbar (Ja/Nein) läuft über denselben Weg wie die Texte (Overlay, Verlauf, Rückgängig),
+// als Text "ja" / "nein".
+const istSichtbar = (datei, pfad) => datei === 'eintrag' && pfad === 'sichtbar';
+const janein = (w) => (w === true ? 'ja' : 'nein');
+const alsText = (datei, pfad, w) => (istSichtbar(datei, pfad) ? janein(w) : w);
+const vonText = (datei, pfad, text) => (istSichtbar(datei, pfad) ? text === 'ja' : text);
+const jaNeinOk = (datei, pfad, text) => !istSichtbar(datei, pfad) || text === 'ja' || text === 'nein';
+
 function meldungVonText(prefix, text) {
   const i = text.indexOf(': ');
   return i > 0 ? { pfad: text.slice(0, i), meldung: text.slice(i + 2) } : { pfad: prefix || '', meldung: text };
@@ -135,6 +143,7 @@ function createInhalte({ basisDir, dataDir, jetzt = () => new Date() }) {
   function editierbar(t, datei, pfad) {
     const st = schritte(pfad);
     if (!st) return null;
+    if (istSichtbar(datei, pfad)) return st;
     const m = muster(pfad);
     const felder = datei === 'test' ? W.TEXTFELDER_TEST : W.TEXTFELDER_EINTRAG;
     if (!felder.includes(m) || NICHT_LIVE[datei].includes(m)) return null;
@@ -154,9 +163,9 @@ function createInhalte({ basisDir, dataDir, jetzt = () => new Date() }) {
       if (!istObjekt(o)) continue;
       for (const pfad of Object.keys(o)) {
         const st = editierbar(t, datei, pfad);
-        if (!st || typeof o[pfad] !== 'string') { verwaist.push(datei + ':' + pfad); continue; }
+        if (!st || typeof o[pfad] !== 'string' || !jaNeinOk(datei, pfad, o[pfad])) { verwaist.push(datei + ':' + pfad); continue; }
         const vorher = hole(ziel, st);
-        setze(ziel, st, o[pfad]);
+        setze(ziel, st, vonText(datei, pfad, o[pfad]));
         // Wert, der den Wächter verletzt (z. B. nach Änderung der Basis), nicht ausliefern.
         if (pruefe(t, daten, eintrag).length) { setze(ziel, st, vorher); verwaist.push(datei + ':' + pfad); }
       }
@@ -233,6 +242,7 @@ function createInhalte({ basisDir, dataDir, jetzt = () => new Date() }) {
       if (datei !== 'test' && datei !== 'eintrag') { ungueltig.push({ pfad: String(pfad || ''), meldung: 'Unbekannte Datei' }); continue; }
       if (!editierbar(t, datei, pfad)) { ungueltig.push({ pfad: String(pfad || ''), meldung: 'Dieses Feld ist nicht änderbar' }); continue; }
       if (typeof a.alt !== 'string' || typeof a.neu !== 'string') { ungueltig.push({ pfad, meldung: 'Kein Text' }); continue; }
+      if (!jaNeinOk(datei, pfad, a.alt) || !jaNeinOk(datei, pfad, a.neu)) { ungueltig.push({ pfad, meldung: 'Nur ja oder nein erlaubt' }); continue; }
       if (gesehen.has(datei + ':' + pfad)) { ungueltig.push({ pfad, meldung: 'Feld mehrfach angegeben' }); continue; }
       gesehen.add(datei + ':' + pfad);
       eintraege.push({ datei, pfad, alt: a.alt, neu: a.neu });
@@ -241,7 +251,7 @@ function createInhalte({ basisDir, dataDir, jetzt = () => new Date() }) {
     // 2) Konflikte gegen den aktuellen wirksamen Stand
     const ist = wirksamMit(t, overlay);
     for (const a of eintraege) {
-      const aktuell = hole(a.datei === 'test' ? ist.daten : ist.eintrag, schritte(a.pfad));
+      const aktuell = alsText(a.datei, a.pfad, hole(a.datei === 'test' ? ist.daten : ist.eintrag, schritte(a.pfad)));
       if (aktuell !== a.alt) throw fehler('konflikt', 'Konflikt', { pfad: a.pfad });
     }
     const echte = eintraege.filter((a) => a.alt !== a.neu);
@@ -249,15 +259,23 @@ function createInhalte({ basisDir, dataDir, jetzt = () => new Date() }) {
     // 3) Anwenden und prüfen
     const daten = kopie(ist.daten);
     const eintrag = kopie(ist.eintrag);
-    for (const a of echte) setze(a.datei === 'test' ? daten : eintrag, schritte(a.pfad), a.neu);
+    for (const a of echte) setze(a.datei === 'test' ? daten : eintrag, schritte(a.pfad), vonText(a.datei, a.pfad, a.neu));
     const meldungen = pruefe(t, daten, eintrag);
+    if (echte.some((a) => istSichtbar(a.datei, a.pfad))) {
+      // Menü und Übersicht hängen an der Zahl der veröffentlichten Tests: mindestens zwei müssen es bleiben.
+      const sichtbarJetzt = [...tests.values()].filter((x) => (x === t ? eintrag : wirksamMit(x, overlay).eintrag).sichtbar === true).length;
+      const sichtbarBasis = [...tests.values()].filter((x) => x.eintrag.sichtbar === true).length;
+      if (sichtbarJetzt < 2 || sichtbarBasis < 2) {
+        meldungen.push({ pfad: 'sichtbar', meldung: 'Mindestens zwei Tests müssen veröffentlicht bleiben, sonst ändern sich Menü und Übersicht.' });
+      }
+    }
     if (meldungen.length) throw fehler('ungueltig', 'Wächter', { meldungen });
     // 4) Overlay neu aufbauen: nur Abweichungen von der Basis
     const neuOverlay = kopie(overlay);
     for (const a of echte) {
       const bucket = a.datei === 'test' ? 'tests' : 'eintraege';
       const key = a.datei === 'test' ? t.datenId : t.eintrag.id;
-      const basisWert = hole(a.datei === 'test' ? t.daten : t.eintrag, schritte(a.pfad));
+      const basisWert = alsText(a.datei, a.pfad, hole(a.datei === 'test' ? t.daten : t.eintrag, schritte(a.pfad)));
       if (!istObjekt(neuOverlay[bucket][key])) neuOverlay[bucket][key] = {};
       if (a.neu === basisWert) delete neuOverlay[bucket][key][a.pfad];
       else neuOverlay[bucket][key][a.pfad] = a.neu;
@@ -282,7 +300,8 @@ function createInhalte({ basisDir, dataDir, jetzt = () => new Date() }) {
     verfuegbar,
     zustand,
     liste() {
-      return [...tests.values()].map((t) => ({ id: t.eintrag.id, titel: t.eintrag.titel, sichtbar: t.eintrag.sichtbar === true }));
+      const overlay = leseOverlay() || leer();
+      return [...tests.values()].map((t) => ({ id: t.eintrag.id, titel: t.eintrag.titel, sichtbar: wirksamMit(t, overlay).eintrag.sichtbar === true }));
     },
     wirksam(testId) {
       return wirksamMit(finde(testId), leseOverlay() || leer());

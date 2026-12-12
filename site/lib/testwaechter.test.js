@@ -192,10 +192,20 @@ test('eintraege', () => {
     const S = struktur(e, TEXTFELDER_EINTRAG);
     assert.deepStrictEqual(pruefeTexte(e, TEXTFELDER_EINTRAG), [], e.id);
     assert.deepStrictEqual(pruefeStruktur(e, S, TEXTFELDER_EINTRAG), [], e.id);
-    for (const feld of ['id', 'daten', 'sichtbar']) {
+    for (const feld of ['id', 'daten']) {
       const d = structuredClone(e);
-      d[feld] = feld === 'sichtbar' ? !e.sichtbar : 'x';
+      d[feld] = 'x';
       assert.match(pruefeStruktur(d, S, TEXTFELDER_EINTRAG).join(), new RegExp(feld), feld);
+    }
+    // Veröffentlichung: Umschalten ja/nein ist erlaubt, alles andere als ein Wahrheitswert nicht
+    const umgeschaltet = structuredClone(e);
+    umgeschaltet.sichtbar = !e.sichtbar;
+    assert.deepStrictEqual(pruefeStruktur(umgeschaltet, S, TEXTFELDER_EINTRAG), [], 'sichtbar umschalten');
+    assert.deepStrictEqual(pruefeTexte(umgeschaltet, TEXTFELDER_EINTRAG), []);
+    for (const falsch of ['ja', 1, null]) {
+      const d = structuredClone(e);
+      d.sichtbar = falsch;
+      assert.match(pruefeStruktur(d, S, TEXTFELDER_EINTRAG).join(), /sichtbar/, String(falsch));
     }
     const d = structuredClone(e);
     d.motto = 'Ein *neues* Motto';

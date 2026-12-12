@@ -112,6 +112,7 @@
   }
   // Label eines Feldes für Meldungen (Pfad aus der Server-Antwort, ohne Dateiangabe).
   function labelFuer(pfad, datei) {
+    if (pfad === 'sichtbar') return 'Veröffentlichung';
     const f = t && t.felder.find((x) => x.pfad === pfad && (!datei || x.datei === datei));
     return f ? f.label : (pfad || 'unbekannt');
   }
@@ -256,6 +257,54 @@
       el('p', { klasse: 'ed-leise', text: 'Diese Angaben lassen sich hier nicht ändern. Bitte wenden Sie sich dafür an Seitenschwung.' }));
   }
 
+  // Veröffentlichung: Test in Übersicht, Sitemap und Methodik aufnehmen oder wieder zurückziehen (sofort live).
+  function veroeffentlichung() {
+    const sichtbar = t.orig.eintrag.sichtbar === true;
+    const id = t.id;
+    const dlg = el('dialog', { klasse: 'ed-dialog', 'aria-labelledby': 'ed-vf-titel' });
+    const aktion = knopf(sichtbar ? 'Test zurückziehen' : 'Test veröffentlichen', sichtbar ? 'knopf-rand' : 'knopf-dunkel',
+      () => frageVeroeffentlichen(dlg, id, sichtbar, aktion));
+    return el('section', { klasse: 'ed-info ed-veroeffentlichung', 'aria-labelledby': 'ed-vf-ueberschrift' },
+      el('h3', { id: 'ed-vf-ueberschrift', text: 'Veröffentlichung' }),
+      el('p', { text: sichtbar
+        ? 'Dieser Test ist veröffentlicht: Er steht in der Übersicht der Selbsttests und kann von Suchmaschinen gefunden werden.'
+        : 'Dieser Test ist noch nicht veröffentlicht: Er ist nur über den direkten Link erreichbar, steht nicht in der Übersicht und wird von Suchmaschinen nicht aufgenommen.' }),
+      aktion, dlg);
+  }
+
+  function frageVeroeffentlichen(dlg, id, war, ausloeser) {
+    const ja = knopf(war ? 'Ja, zurückziehen' : 'Ja, veröffentlichen', 'knopf-dunkel', () => gesperrt([ja, nein], () => speichereSichtbarkeit(dlg, id, war)).catch((e) => { dlg.close(); fehler(e); }));
+    const nein = knopf('Abbrechen', 'knopf-rand', () => dlg.close());
+    dlg.replaceChildren(
+      el('h2', { id: 'ed-vf-titel', text: war ? 'Test zurückziehen?' : 'Test veröffentlichen?' }),
+      el('p', { text: war
+        ? 'Der Test verschwindet sofort aus der Übersicht, aus der Sitemap und von der Methodik-Seite. Wer den Link kennt, sieht eine Entwurfsseite, die Suchmaschinen nicht aufnehmen.'
+        : 'Der Test ist sofort für alle sichtbar: in der Übersicht der Selbsttests, in der Sitemap und auf der Methodik-Seite. Suchmaschinen dürfen ihn aufnehmen. Sie können ihn jederzeit wieder zurückziehen.' }),
+      el('p', { klasse: 'ed-leise', text: 'Ihre ungespeicherten Textänderungen bleiben als Entwurf erhalten und gehen dabei nicht live.' }),
+      el('div', { klasse: 'knoepfe' }, ja, nein));
+    dlg.onclose = () => { if (ausloeser.isConnected) ausloeser.focus(); };
+    dlg.showModal();
+  }
+
+  async function speichereSichtbarkeit(dlg, id, war) {
+    let r;
+    try {
+      r = await api.speichern(id, [{ datei: 'eintrag', pfad: 'sichtbar', alt: war ? 'ja' : 'nein', neu: war ? 'nein' : 'ja' }]);
+    } catch (e) {
+      dlg.close();
+      if (e.art === 'ungueltig') {
+        return meldung('Nicht möglich: ' + (Array.isArray(e.meldungen) ? e.meldungen.map((m) => m.meldung).join(' ') : 'Die Änderung wurde abgelehnt.'), 'fehler');
+      }
+      if (e.art === 'konflikt') {
+        await ladeStand();
+        return oeffneTest(id, ['Der Status dieses Tests wurde inzwischen von anderer Seite geändert. Der aktuelle Stand wurde geladen.']);
+      }
+      throw e;
+    }
+    dlg.close();
+    await nachErfolg(id, r.live === true, war ? 'Test zurückgezogen' : 'Test veröffentlicht');
+  }
+
   function zeigeBearbeiten() {
     const formular = el('div', { klasse: 'ed-formular', id: 'ed-formular' });
     const istStufen = (t.jetzt.test.result || {}).kind === 'levels';
@@ -300,6 +349,7 @@
     ansicht(kopfleiste(),
       el('h2', { text: t.titel }),
       festInfo(),
+      veroeffentlichung(),
       t.verwaist.length && el('p', { klasse: 'shop-hinweis', role: 'note', text: 'Einige früher gespeicherte Änderungen passen nicht mehr ' +
         'zum aktuellen Stand der Website und werden nicht angezeigt. Seitenschwung kümmert sich darum.' }),
       umschalter, flaeche, dialog());
@@ -670,7 +720,10 @@
     const v = await api.verlauf(id);
     meldung('');
     const felder = K.felder(x.daten, x.eintrag);
-    const label = (a) => { const f = felder.find((y) => y.datei === a.datei && y.pfad === a.pfad); return f ? f.label : a.pfad; };
+    const label = (a) => {
+      if (a.datei === 'eintrag' && a.pfad === 'sichtbar') return a.neu === 'ja' ? 'Test veröffentlicht' : 'Test zurückgezogen';
+      const f = felder.find((y) => y.datei === a.datei && y.pfad === a.pfad); return f ? f.label : a.pfad;
+    };
     const eintraege = Array.isArray(v.verlauf) ? v.verlauf : [];
     const dlg = el('dialog', { klasse: 'ed-dialog', 'aria-labelledby': 'ed-rg-titel' });
     const liste = el('ol', { klasse: 'ed-verlauf' });

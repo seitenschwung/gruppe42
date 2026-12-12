@@ -125,8 +125,8 @@ function notFound(res) {
   send(res, 404, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Not Found\n');
 }
 
-function serveHtml(req, res, { html, etag }, head) {
-  const headers = { 'Content-Type': MIME['.html'], ETag: etag, 'Cache-Control': 'no-cache' };
+function serveHtml(req, res, { html, etag, type }, head) {
+  const headers = { 'Content-Type': type || MIME['.html'], ETag: etag, 'Cache-Control': 'no-cache' };
   if (req.headers['if-none-match'] === etag) return send(res, 304, headers, undefined);
   const body = Buffer.from(html, 'utf8');
   headers['Content-Length'] = body.length;
