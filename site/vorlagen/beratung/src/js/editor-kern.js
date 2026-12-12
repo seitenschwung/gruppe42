@@ -77,10 +77,43 @@
   };
   const NAME_STATUS = { name: 'Name des Tests', status: 'Hinweis zum Status des Tests' };
 
+  // Drama-Dreieck (typ "drama"): eigenes Format ohne categories/questions/result.
+  const ROLLEN_TEIL = ['Überschrift', 'Erklärung', 'Frage zum Nachdenken', 'Anregung zum Ausprobieren'];
+  const STAERKE_TEIL = ['Titel', 'Impuls'];
+  const DRAMA_FELD = {
+    title: { gruppe: 'start', label: 'Titel in der Einleitung des Tests' },
+    notice: { gruppe: 'start', label: 'Wichtiger Hinweis (Einleitung und Ergebnis)', hinweis: 'Erscheint: in der Einleitung und am Ende der Ergebnisseite.' },
+    privacy: { gruppe: 'start', label: 'Hinweis zu den Antworten', hinweis: 'Erscheint: in der Einleitung unter „Ihre Antworten“.' },
+    resultIntro: { gruppe: 'ergebnis', label: 'Ergebnis: Einleitung', hinweis: 'Erscheint: unter der Überschrift „Ihr Konfliktprofil“.' },
+    closing: { gruppe: 'ergebnis', label: 'Ergebnis: Abschlussfrage', hinweis: 'Erscheint: am Ende der Ergebnisseite.' },
+    name: { gruppe: 'start', label: 'Name des Tests', hinweis: 'Erscheint: im Titel der Browser-Registerkarte.' },
+    status: { gruppe: 'start', label: 'Hinweis zum Status des Tests' },
+  };
+  function beschreibeDrama(daten, pfad, m, s) {
+    if (DRAMA_FELD[m]) return DRAMA_FELD[m];
+    if (m === 'scale.*') return { gruppe: 'skala', label: s[1] === 'NA' ? 'Antwort „Nicht beurteilbar“' : 'Antwortstufe ' + s[1] };
+    if (m === 'intro[]') return { gruppe: 'start', label: 'Einleitung, Absatz ' + (s[1] + 1) };
+    if (m === 'items[].text') {
+      const it = daten.items[s[1]];
+      return { gruppe: 'fragen', label: 'Aussage ' + (it ? it.id : s[1] + 1) + (it && it.id > (daten.kern || 30) ? ' (Vertiefung)' : '') };
+    }
+    if (/^roles\.[A-Z]\[\]$/.test(m)) {
+      return { gruppe: 'bereiche', label: String(daten.roles[s[1]][0]).split(' · ')[0] + ': ' + ROLLEN_TEIL[s[2]] };
+    }
+    if (/^resources\.[A-Z]\[\]$/.test(m)) {
+      return { gruppe: 'bereiche', label: 'Stärke ' + s[1] + ' („' + daten.resources[s[1]][0] + '“): ' + STAERKE_TEIL[s[2]] };
+    }
+    return null;
+  }
+
   // Liefert {gruppe, label, hinweis?} für ein Textfeld des Tests.
   function beschreibeTestfeld(daten, pfad, m) {
     const s = teile(pfad);
     const bereichsName = (i) => '„' + (daten.categories[i] && daten.categories[i].name) + '“';
+    if (daten.typ === 'drama') {
+      const f = beschreibeDrama(daten, pfad, m, s);
+      if (f) return f;
+    }
     if (NAME_STATUS[m]) return { gruppe: 'start', label: NAME_STATUS[m], hinweis: ERSCHEINT[m] };
     if (m === 'scale.*') return { gruppe: 'skala', label: 'Antwortstufe ' + s[1] };
     if (m === 'questions[].text') {

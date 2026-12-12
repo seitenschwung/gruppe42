@@ -250,3 +250,14 @@ test('ausText: je grund eine Meldung, ohne grund neutral', () => {
   assert.strictEqual(K.ausText(undefined), neutral);
   assert.strictEqual(K.ausText('toString'), neutral);
 });
+
+test('drama: Editor-Felder haben lesbare Labels und decken alle Wächter-Textfelder ab (kein Absturz ohne result/categories)', () => {
+  const d = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../../kunden/gruppe42/tests/drama-dreieck.json'), 'utf8'));
+  const felder = K.felder(d, null);
+  const erwartet = waechterPfade(d, W.TEXTFELDER_TEST);
+  assert.deepStrictEqual(felder.map((f) => f.pfad).sort(), erwartet.slice().sort());
+  felder.forEach((f) => assert.notStrictEqual(f.label, f.pfad, 'Label fehlt für ' + f.pfad));
+  assert.ok(felder.some((f) => f.label === 'Aussage 31 (Vertiefung)'));
+  assert.ok(felder.some((f) => f.label === 'Retterrolle: Anregung zum Ausprobieren'));
+  assert.ok(felder.some((f) => f.label === 'Antwort „Nicht beurteilbar“'));
+});
