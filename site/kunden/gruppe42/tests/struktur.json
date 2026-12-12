@@ -1010,6 +1010,296 @@
           "href": "#kontakt"
         }
       }
+    },
+    "drama-dreieck": {
+      "id": "drama-dreieck",
+      "typ": "drama",
+      "name": "<text>",
+      "status": "<text>",
+      "kern": 30,
+      "minGueltig": 7,
+      "minRessource": 2,
+      "privacy": "<text>",
+      "title": "<text>",
+      "intro": [
+        "<text>",
+        "<text>",
+        "<text>",
+        "<text>",
+        "<text>"
+      ],
+      "notice": "<text>",
+      "scale": {
+        "1": "<text>",
+        "2": "<text>",
+        "3": "<text>",
+        "4": "<text>",
+        "5": "<text>",
+        "NA": "<text>"
+      },
+      "items": [
+        {
+          "id": 1,
+          "code": "O",
+          "text": "<text>"
+        },
+        {
+          "id": 2,
+          "code": "R",
+          "text": "<text>"
+        },
+        {
+          "id": 3,
+          "code": "V",
+          "text": "<text>"
+        },
+        {
+          "id": 4,
+          "code": "R",
+          "text": "<text>"
+        },
+        {
+          "id": 5,
+          "code": "V",
+          "text": "<text>"
+        },
+        {
+          "id": 6,
+          "code": "O",
+          "text": "<text>"
+        },
+        {
+          "id": 7,
+          "code": "V",
+          "text": "<text>"
+        },
+        {
+          "id": 8,
+          "code": "O",
+          "text": "<text>"
+        },
+        {
+          "id": 9,
+          "code": "R",
+          "text": "<text>"
+        },
+        {
+          "id": 10,
+          "code": "O",
+          "text": "<text>"
+        },
+        {
+          "id": 11,
+          "code": "V",
+          "text": "<text>"
+        },
+        {
+          "id": 12,
+          "code": "R",
+          "text": "<text>"
+        },
+        {
+          "id": 13,
+          "code": "R",
+          "text": "<text>"
+        },
+        {
+          "id": 14,
+          "code": "O",
+          "text": "<text>"
+        },
+        {
+          "id": 15,
+          "code": "V",
+          "text": "<text>"
+        },
+        {
+          "id": 16,
+          "code": "V",
+          "text": "<text>"
+        },
+        {
+          "id": 17,
+          "code": "R",
+          "text": "<text>"
+        },
+        {
+          "id": 18,
+          "code": "O",
+          "text": "<text>"
+        },
+        {
+          "id": 19,
+          "code": "R",
+          "text": "<text>"
+        },
+        {
+          "id": 20,
+          "code": "V",
+          "text": "<text>"
+        },
+        {
+          "id": 21,
+          "code": "O",
+          "text": "<text>"
+        },
+        {
+          "id": 22,
+          "code": "O",
+          "text": "<text>"
+        },
+        {
+          "id": 23,
+          "code": "R",
+          "text": "<text>"
+        },
+        {
+          "id": 24,
+          "code": "V",
+          "text": "<text>"
+        },
+        {
+          "id": 25,
+          "code": "V",
+          "text": "<text>"
+        },
+        {
+          "id": 26,
+          "code": "O",
+          "text": "<text>"
+        },
+        {
+          "id": 27,
+          "code": "R",
+          "text": "<text>"
+        },
+        {
+          "id": 28,
+          "code": "O",
+          "text": "<text>"
+        },
+        {
+          "id": 29,
+          "code": "V",
+          "text": "<text>"
+        },
+        {
+          "id": 30,
+          "code": "R",
+          "text": "<text>"
+        },
+        {
+          "id": 31,
+          "code": "RO",
+          "text": "<text>"
+        },
+        {
+          "id": 32,
+          "code": "RV",
+          "text": "<text>"
+        },
+        {
+          "id": 33,
+          "code": "OV",
+          "text": "<text>"
+        },
+        {
+          "id": 34,
+          "code": "OR",
+          "text": "<text>"
+        },
+        {
+          "id": 35,
+          "code": "VO",
+          "text": "<text>"
+        },
+        {
+          "id": 36,
+          "code": "VR",
+          "text": "<text>"
+        },
+        {
+          "id": 37,
+          "code": "A",
+          "text": "<text>"
+        },
+        {
+          "id": 38,
+          "code": "B",
+          "text": "<text>"
+        },
+        {
+          "id": 39,
+          "code": "C",
+          "text": "<text>"
+        },
+        {
+          "id": 40,
+          "code": "B",
+          "text": "<text>"
+        },
+        {
+          "id": 41,
+          "code": "C",
+          "text": "<text>"
+        },
+        {
+          "id": 42,
+          "code": "A",
+          "text": "<text>"
+        },
+        {
+          "id": 43,
+          "code": "C",
+          "text": "<text>"
+        },
+        {
+          "id": 44,
+          "code": "A",
+          "text": "<text>"
+        },
+        {
+          "id": 45,
+          "code": "B",
+          "text": "<text>"
+        }
+      ],
+      "roles": {
+        "O": [
+          "<text>",
+          "<text>",
+          "<text>",
+          "<text>"
+        ],
+        "R": [
+          "<text>",
+          "<text>",
+          "<text>",
+          "<text>"
+        ],
+        "V": [
+          "<text>",
+          "<text>",
+          "<text>",
+          "<text>"
+        ]
+      },
+      "resources": {
+        "A": [
+          "<text>",
+          "<text>"
+        ],
+        "B": [
+          "<text>",
+          "<text>"
+        ],
+        "C": [
+          "<text>",
+          "<text>"
+        ]
+      },
+      "resultIntro": "<text>",
+      "closing": "<text>"
     }
   },
   "eintraege": [
@@ -1047,6 +1337,16 @@
       "id": "employer-branding-check",
       "daten": "tests/employer-branding.json",
       "sichtbar": true,
+      "titel": "<text>",
+      "motto": "<text>",
+      "intro": "<text>",
+      "kurz": "<text>",
+      "beschreibung": "<text>"
+    },
+    {
+      "id": "drama-dreieck",
+      "daten": "tests/drama-dreieck.json",
+      "sichtbar": false,
       "titel": "<text>",
       "motto": "<text>",
       "intro": "<text>",

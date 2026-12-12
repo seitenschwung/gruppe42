@@ -774,6 +774,16 @@
         "intro": "Sechzehn Aussagen, vier Bereiche, vier Minuten: eine erste Standortbestimmung zur Arbeitgebermarke deines Unternehmens.",
         "kurz": "16 Aussagen · 4 Minuten",
         "beschreibung": "Erste Standortbestimmung zur Arbeitgebermarke deines Unternehmens."
+      },
+      {
+        "id": "drama-dreieck",
+        "daten": "tests/drama-dreieck.json",
+        "sichtbar": false,
+        "titel": "Drama-Dreieck",
+        "motto": "Konflikte besser *verstehen*",
+        "intro": "Opfer, Retter oder Verfolger: Welche Rollen zeigen sich in einem Konflikt, an den Sie sich gut erinnern? Eine Selbstreflexion mit sofortigem Ergebnis.",
+        "kurz": "30 Aussagen · 8 Minuten",
+        "beschreibung": "Welche Rollen zeigen sich in einem Konflikt, an den Sie sich gut erinnern? Mit freiwilliger Vertiefung zu Rollenwechseln und Stärken."
       }
     ],
     "methodik": {

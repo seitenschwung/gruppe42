@@ -297,6 +297,36 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .test-option:has(input:focus-visible) { outline: 3px solid var(--espresso); outline-offset: 3px; }
 .test-aktionen { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; }
 .test-aktionen .knopf:disabled { opacity: .4; cursor: not-allowed; }
+/* Drama-Dreieck: fünf Aussagen je Schritt, sechs Antworten kompakt, Ergebnis ohne Rangfolge */
+.test-zaehler:is(h2) { font-family: var(--text); line-height: 1.3; outline-offset: 4px; }
+.test-untertitel { font-family: var(--text); font-size: 15px; font-weight: 600; margin: 24px 0 4px; }
+.test-gruppenfrage { font-weight: 600; margin-bottom: 20px; color: var(--text-2); }
+.drama-frage { padding: 20px 0 24px; border-top: 1px solid var(--linie); }
+.drama-frage legend { font-family: var(--text); font-size: clamp(17px, 2vw, 19px); font-weight: 600; line-height: 1.4; letter-spacing: 0; margin-bottom: 14px; float: left; width: 100%; }
+.drama-frage legend + * { clear: both; }
+.drama-frage[data-offen] { border-top-color: var(--terrakotta); }
+.test-optionen-kompakt { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 520px) { .test-optionen-kompakt { grid-template-columns: repeat(2, 1fr); } }
+.test-karte [data-schritt="intro"] p + p { margin-top: 14px; }
+.test-karte [data-schritt="intro"] .shop-hinweis { margin-top: 20px; }
+.test-optionen-kompakt .test-option { min-height: 48px; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.25; }
+.test-fehler { margin-top: 10px; color: var(--terrakotta); font-weight: 600; }
+.test-bestaetigung { margin-top: 24px; padding: 20px 24px; background: #fff; border: 1.5px solid var(--espresso); border-radius: 16px; }
+.test-bestaetigung p { font-weight: 600; margin-bottom: 14px; outline-offset: 4px; }
+.drama-zahlen { color: var(--text-2); }
+.drama-zahlen strong { font-family: var(--titel); font-size: 32px; line-height: 1; color: var(--espresso); margin-right: 4px; }
+.drama-hinweis { padding: 12px 16px; background: var(--honig-hell); border-radius: 12px; }
+.drama-skala { padding-top: 4px; }
+.drama-skala-spur { position: relative; height: 8px; border-radius: 999px; background: var(--salbei); }
+.drama-skala-marke { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--espresso); border: 3px solid var(--creme); box-shadow: 0 0 0 1px var(--espresso); }
+.drama-skala-achse { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--stein); }
+.drama-karte h4, .drama-ergaenzung h4 { font-family: var(--text); font-size: 16px; font-weight: 600; margin: 8px 0 0; }
+.drama-aussagen { display: grid; gap: 10px; padding-left: 20px; margin: 0; }
+.test-ergebnis .shop-hinweis[data-note] { max-width: 720px; margin-top: 24px; }
+.drama-uebergang { display: block; font-size: 14px; color: var(--text-2); }
+.drama-staerken { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.drama-staerke { display: grid; gap: 10px; align-content: start; padding-top: 16px; border-top: 2px solid var(--salbei-2); }
+.drama-staerke h5 { font-family: var(--text); font-size: 16px; font-weight: 600; }
 .test-lead { font-size: clamp(18px, 1.6vw, 20px); color: var(--text-2); max-width: 720px; margin-top: 20px; }
 .test-details { display: grid; gap: 24px; margin-top: 16px; }
 .test-details > .test-lead { margin-top: 0; }
