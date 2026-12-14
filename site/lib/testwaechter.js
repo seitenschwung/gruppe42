@@ -16,9 +16,12 @@
     'result.cta.text',
     'result.levels[].title', 'result.levels[].text',
     // Drama-Dreieck (typ "drama"): eigenes Datenformat, gleiche Regeln
-    'title', 'intro[]', 'notice', 'privacy', 'items[].text',
-    'roles.O[]', 'roles.R[]', 'roles.V[]', 'resources.A[]', 'resources.B[]', 'resources.C[]',
-    'resultIntro', 'closing',
+    'title', 'subtitle', 'intro[]', 'notice', 'privacy', 'areas[]', 'prompt', 'items[].text',
+    'scenes[].frage', 'scenes[].optionen[]', 'scenes[].impuls', 'guess.*', 'lead', 'guessText.*',
+    'roles.*.name', 'roles.*.quote', 'roles.*.body', 'roles.*.strength', 'roles.*.want', 'roles.*.blind',
+    'roles.*.question', 'roles.*.sentence', 'roles.*.exercise',
+    'profiles.*.titel', 'profiles.*.text', 'resources.*.name', 'resources.*.impuls',
+    'cta.titel', 'cta.text', 'cta.knopf',
   ];
   // 'sichtbar' ist ein Ja/Nein-Wert (Veröffentlichung), kein Text: der Abdruck merkt sich nur, dass es ein Wahrheitswert ist.
   const BOOLEAN_FELDER = ['sichtbar'];
@@ -27,7 +30,8 @@
   const GRENZEN = { kurz: 500, mittel: 2000, lang: 10000 };
 
   const KURZ = [
-    'name', 'status', 'scale.*', 'categories[].name', 'categories[].sections[].title', 'title',
+    'name', 'status', 'scale.*', 'categories[].name', 'categories[].sections[].title', 'title', 'subtitle', 'areas[]',
+    'guess.*', 'roles.*.name', 'roles.*.quote', 'profiles.*.titel', 'resources.*.name', 'cta.titel', 'cta.knopf',
     'result.kicker', 'result.highlight', 'result.lowLabel', 'result.cta.text', 'result.levels[].title',
     'titel', 'motto', 'kurz',
   ];
@@ -49,9 +53,12 @@
   const BOOL = '<ja/nein>';
   const PLATZHALTER = '{names}';
 
-  // Konkreter Pfad ("questions[3].text") -> Muster ("questions[].text"); Schlüssel unter scale -> "*".
+  // Konkreter Pfad ("questions[3].text") -> Muster ("questions[].text"); Schlüssel unter scale/guess/guessText -> "*",
+  // Schlüssel unter roles/profiles/resources ("roles.O.name") ebenso ("roles.*.name").
   function muster(pfad) {
-    return pfad.replace(/\[\d+\]/g, '[]').replace(/^scale\.[^.[]+$/, 'scale.*');
+    return pfad.replace(/\[\d+\]/g, '[]')
+      .replace(/^(scale|guess|guessText)\.[^.[]+$/, '$1.*')
+      .replace(/^(roles|profiles|resources)\.[^.[]+\./, '$1.*.');
   }
   const unterschluessel = (pfad, schluessel) => (pfad ? pfad + '.' + schluessel : schluessel);
   const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
