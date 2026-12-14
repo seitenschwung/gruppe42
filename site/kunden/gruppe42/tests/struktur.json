@@ -1016,19 +1016,24 @@
       "typ": "drama",
       "name": "<text>",
       "status": "<text>",
-      "kern": 30,
-      "minGueltig": 7,
-      "minRessource": 2,
-      "privacy": "<text>",
+      "version": "2.0",
       "title": "<text>",
+      "subtitle": "<text>",
       "intro": [
+        "<text>",
+        "<text>",
+        "<text>"
+      ],
+      "notice": "<text>",
+      "privacy": "<text>",
+      "areas": [
         "<text>",
         "<text>",
         "<text>",
         "<text>",
         "<text>"
       ],
-      "notice": "<text>",
+      "prompt": "<text>",
       "scale": {
         "1": "<text>",
         "2": "<text>",
@@ -1264,42 +1269,140 @@
           "text": "<text>"
         }
       ],
+      "scenes": [
+        {
+          "frage": "<text>",
+          "optionen": [
+            "<text>",
+            "<text>",
+            "<text>",
+            "<text>"
+          ],
+          "impuls": "<text>"
+        },
+        {
+          "frage": "<text>",
+          "optionen": [
+            "<text>",
+            "<text>",
+            "<text>",
+            "<text>"
+          ],
+          "impuls": "<text>"
+        },
+        {
+          "frage": "<text>",
+          "optionen": [
+            "<text>",
+            "<text>",
+            "<text>",
+            "<text>"
+          ],
+          "impuls": "<text>"
+        }
+      ],
+      "guess": {
+        "O": "<text>",
+        "R": "<text>",
+        "V": "<text>",
+        "multi": "<text>",
+        "unsure": "<text>"
+      },
+      "lead": "<text>",
       "roles": {
-        "O": [
-          "<text>",
-          "<text>",
-          "<text>",
-          "<text>"
-        ],
-        "R": [
-          "<text>",
-          "<text>",
-          "<text>",
-          "<text>"
-        ],
-        "V": [
-          "<text>",
-          "<text>",
-          "<text>",
-          "<text>"
-        ]
+        "O": {
+          "name": "<text>",
+          "quote": "<text>",
+          "body": "<text>",
+          "strength": "<text>",
+          "want": "<text>",
+          "blind": "<text>",
+          "question": "<text>",
+          "sentence": "<text>",
+          "exercise": "<text>"
+        },
+        "R": {
+          "name": "<text>",
+          "quote": "<text>",
+          "body": "<text>",
+          "strength": "<text>",
+          "want": "<text>",
+          "blind": "<text>",
+          "question": "<text>",
+          "sentence": "<text>",
+          "exercise": "<text>"
+        },
+        "V": {
+          "name": "<text>",
+          "quote": "<text>",
+          "body": "<text>",
+          "strength": "<text>",
+          "want": "<text>",
+          "blind": "<text>",
+          "question": "<text>",
+          "sentence": "<text>",
+          "exercise": "<text>"
+        }
+      },
+      "profiles": {
+        "OR": {
+          "titel": "<text>",
+          "text": "<text>"
+        },
+        "RV": {
+          "titel": "<text>",
+          "text": "<text>"
+        },
+        "OV": {
+          "titel": "<text>",
+          "text": "<text>"
+        },
+        "ORV": {
+          "titel": "<text>",
+          "text": "<text>"
+        },
+        "low": {
+          "titel": "<text>",
+          "text": "<text>"
+        },
+        "mixed": {
+          "titel": "<text>",
+          "text": "<text>"
+        },
+        "partial": {
+          "titel": "<text>",
+          "text": "<text>"
+        },
+        "single": {
+          "titel": "<text>",
+          "text": "<text>"
+        }
       },
       "resources": {
-        "A": [
-          "<text>",
-          "<text>"
-        ],
-        "B": [
-          "<text>",
-          "<text>"
-        ],
-        "C": [
-          "<text>",
-          "<text>"
-        ]
+        "A": {
+          "name": "<text>",
+          "impuls": "<text>"
+        },
+        "B": {
+          "name": "<text>",
+          "impuls": "<text>"
+        },
+        "C": {
+          "name": "<text>",
+          "impuls": "<text>"
+        }
       },
-      "resultIntro": "<text>",
-      "closing": "<text>"
+      "guessText": {
+        "match": "<text>",
+        "different": "<text>",
+        "none": "<text>",
+        "partial": "<text>"
+      },
+      "cta": {
+        "titel": "<text>",
+        "text": "<text>",
+        "knopf": "<text>"
+      }
     }
   },
   "eintraege": [

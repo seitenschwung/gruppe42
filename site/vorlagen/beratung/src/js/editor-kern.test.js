@@ -15,7 +15,7 @@ const tests = gruppe.tests.eintraege.map((e) => ({ e, d: lies(e.daten) }));
 // Konkrete Pfade aller Strings, die der Wächter als Textfeld ansieht
 function waechterPfade(daten, textfelder) {
   const aus = [];
-  const mus = (p) => p.replace(/\[\d+\]/g, '[]').replace(/^scale\.[^.[]+$/, 'scale.*');
+  const mus = W.muster;
   (function geh(k, p) {
     if (Array.isArray(k)) k.forEach((w, i) => geh(w, p + '[' + i + ']'));
     else if (k && typeof k === 'object') for (const key of Object.keys(k)) geh(k[key], p ? p + '.' + key : key);
@@ -258,6 +258,8 @@ test('drama: Editor-Felder haben lesbare Labels und decken alle Wächter-Textfel
   assert.deepStrictEqual(felder.map((f) => f.pfad).sort(), erwartet.slice().sort());
   felder.forEach((f) => assert.notStrictEqual(f.label, f.pfad, 'Label fehlt für ' + f.pfad));
   assert.ok(felder.some((f) => f.label === 'Aussage 31 (Vertiefung)'));
-  assert.ok(felder.some((f) => f.label === 'Retterrolle: Anregung zum Ausprobieren'));
+  assert.ok(felder.some((f) => f.label === 'Retterrolle: Übung für sieben Tage'));
+  assert.ok(felder.some((f) => f.label === 'Szene 1: Auswahl 4'));
+  assert.ok(felder.some((f) => f.label === 'Stärke „Helfen mit Grenzen“: Anregung'));
   assert.ok(felder.some((f) => f.label === 'Antwort „Nicht beurteilbar“'));
 });

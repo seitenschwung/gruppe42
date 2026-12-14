@@ -326,7 +326,61 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .drama-uebergang { display: block; font-size: 14px; color: var(--text-2); }
 .drama-staerken { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .drama-staerke { display: grid; gap: 10px; align-content: start; padding-top: 16px; border-top: 2px solid var(--salbei-2); }
-.drama-staerke h5 { font-family: var(--text); font-size: 16px; font-weight: 600; }
+.drama-staerke h4 { font-family: var(--text); font-size: 16px; font-weight: 600; }
+/* Drama-Dreieck 2.0: Bereichswahl, Dreieck mit Ringen, aufklappbare Rollenkarten, Übungen, Vergleich */
+.drama-bereiche { border: 0; padding: 0; margin: 24px 0 8px; min-width: 0; }
+.drama-bereiche legend { font-family: var(--titel); font-size: clamp(22px, 2.6vw, 28px); padding: 0; margin-bottom: 6px; }
+.drama-bereiche .test-optionen { margin-top: 14px; }
+.drama-bereich-zeile { font-weight: 600; color: var(--text-2); margin: 0 0 6px; }
+.drama-diagramm { display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: 16px 40px; align-items: center; margin: 32px 0 8px; }
+.drama-dreieck { width: 100%; height: auto; overflow: visible; }
+.drama-dreieck-linie { fill: none; stroke: var(--linie-2); stroke-width: 2; stroke-linejoin: round; }
+.drama-ecke { cursor: pointer; }
+.drama-ring-spur { fill: #fff; stroke: var(--salbei-2); stroke-width: 10; }
+.drama-ring { fill: none; stroke-width: 10; stroke-linecap: butt; }
+.drama-ring-zahl { font-family: var(--titel); font-size: 22px; fill: var(--espresso); }
+.drama-ring-name { font-size: 15px; font-weight: 600; }
+.drama-werte { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.drama-werte li { display: flex; align-items: center; gap: 12px; }
+.drama-werte a { color: var(--espresso); font-weight: 600; text-underline-offset: 3px; }
+.drama-punkt { flex: none; width: 14px; height: 14px; border-radius: 50%; }
+@media (max-width: 720px) { .drama-diagramm { grid-template-columns: 1fr; } .drama-dreieck { max-width: 380px; margin-inline: auto; } }
+.drama-einordnung { display: grid; gap: 12px; margin: 24px 0; max-width: 720px; }
+.drama-einordnung h3 { font-family: var(--titel); font-weight: 400; font-size: clamp(24px, 3vw, 32px); }
+.drama-verweise { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.drama-karte { display: block; padding: 0; border-top: 6px solid var(--linie-2); }
+.drama-karte summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 20px clamp(20px, 3vw, 32px); cursor: pointer; font-family: var(--titel); font-size: clamp(24px, 3vw, 30px); list-style-position: inside; }
+.drama-karte summary:focus-visible { outline: 3px solid var(--espresso); outline-offset: -3px; border-radius: 16px; }
+.drama-karte-wert { font-family: var(--text); font-size: 16px; color: var(--text-2); }
+.drama-karte-text { display: grid; gap: 12px; padding: 0 clamp(20px, 3vw, 32px) 28px; max-width: 720px; }
+.drama-hinweis-pruefen { font-style: italic; color: var(--text-2); }
+.drama-zitat { font-family: var(--titel); font-size: clamp(20px, 2.4vw, 24px); line-height: 1.3; }
+.drama-frage-box { padding: 14px 18px; background: var(--salbei); border-radius: 12px; }
+.drama-szene { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--linie); }
+.drama-szene-frage { font-weight: 600; }
+.drama-uebung-option { align-items: flex-start; }
+.drama-uebung-option > span { display: grid; gap: 4px; }
+.drama-uebung-text { color: var(--text-2); font-size: 15px; }
+.drama-vergleich-wahl { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.drama-vergleich-wahl label { display: grid; gap: 4px; font-weight: 600; }
+.drama-vergleich-wahl select { min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--linie-2); border-radius: 12px; background: #fff; font: inherit; }
+.drama-vergleichstabelle { width: 100%; border-collapse: collapse; }
+.drama-vergleichstabelle th, .drama-vergleichstabelle td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linie); }
+.drama-vergleich-druck { display: flex; gap: 10px; align-items: center; }
+.drama-cta { margin: 32px 0 8px; padding: clamp(24px, 4vw, 40px); background: var(--creme); border: 1px solid var(--linie); border-radius: 24px; max-width: 720px; display: grid; gap: 12px; justify-items: start; }
+.drama-cta h3 { font-family: var(--titel); font-weight: 400; font-size: clamp(26px, 3vw, 34px); }
+.drama-druck { display: none; }
+@media print {
+  body.drama-druckt > :not(.drama-druck) { display: none !important; }
+  body.drama-druckt .drama-druck { display: block; color: #000; font-size: 12pt; line-height: 1.45; }
+  .drama-druck h1 { font-size: 22pt; margin: 0 0 8pt; }
+  .drama-druck h2 { font-size: 15pt; margin: 14pt 0 4pt; }
+  .drama-druck section { break-inside: avoid; }
+  .drama-druck ul { padding-left: 18pt; }
+  .drama-druck-satz { font-size: 20pt; margin: 18pt 0; }
+  .drama-druck-hinweis { margin-top: 18pt; font-size: 10pt; color: #333; }
+  .drama-vergleichstabelle th, .drama-vergleichstabelle td { border: 1px solid #999; }
+}
 .test-lead { font-size: clamp(18px, 1.6vw, 20px); color: var(--text-2); max-width: 720px; margin-top: 20px; }
 .test-details { display: grid; gap: 24px; margin-top: 16px; }
 .test-details > .test-lead { margin-top: 0; }

@@ -10,7 +10,9 @@
   const GRUPPEN = ['start', 'skala', 'fragen', 'bereiche', 'ergebnis', 'stufen'];
 
   function muster(pfad) {
-    return pfad.replace(/\[\d+\]/g, '[]').replace(/^scale\.[^.[]+$/, 'scale.*');
+    return pfad.replace(/\[\d+\]/g, '[]')
+      .replace(/^(scale|guess|guessText)\.[^.[]+$/, '$1.*')
+      .replace(/^(roles|profiles|resources)\.[^.[]+\./, '$1.*.');
   }
 
   function teile(pfad) {
@@ -77,15 +79,19 @@
   };
   const NAME_STATUS = { name: 'Name des Tests', status: 'Hinweis zum Status des Tests' };
 
-  // Drama-Dreieck (typ "drama"): eigenes Format ohne categories/questions/result.
-  const ROLLEN_TEIL = ['Überschrift', 'Erklärung', 'Frage zum Nachdenken', 'Anregung zum Ausprobieren'];
-  const STAERKE_TEIL = ['Titel', 'Impuls'];
+  // Drama-Dreieck (typ "drama", Version 2.0): eigenes Format ohne categories/questions/result.
+  const ROLLEN_FELD = {
+    name: 'Überschrift der Rollenkarte', quote: 'Zitat', body: 'Einleitung', strength: 'Was darin stecken kann (1)',
+    want: 'Was darin stecken kann (2)', blind: 'Möglicher blinder Fleck', question: 'Frage zum Nachdenken',
+    sentence: 'Satz zum Mitnehmen', exercise: 'Übung für sieben Tage',
+  };
   const DRAMA_FELD = {
     title: { gruppe: 'start', label: 'Titel in der Einleitung des Tests' },
+    subtitle: { gruppe: 'start', label: 'Untertitel in der Einleitung' },
     notice: { gruppe: 'start', label: 'Wichtiger Hinweis (Einleitung und Ergebnis)', hinweis: 'Erscheint: in der Einleitung und am Ende der Ergebnisseite.' },
     privacy: { gruppe: 'start', label: 'Hinweis zu den Antworten', hinweis: 'Erscheint: in der Einleitung unter „Ihre Antworten“.' },
-    resultIntro: { gruppe: 'ergebnis', label: 'Ergebnis: Einleitung', hinweis: 'Erscheint: unter der Überschrift „Ihr Konfliktprofil“.' },
-    closing: { gruppe: 'ergebnis', label: 'Ergebnis: Abschlussfrage', hinweis: 'Erscheint: am Ende der Ergebnisseite.' },
+    prompt: { gruppe: 'start', label: 'Anleitung zum Antworten', hinweis: 'Erscheint: in der Einleitung und über den Aussagen.' },
+    lead: { gruppe: 'ergebnis', label: 'Ergebnis: Einleitung', hinweis: 'Erscheint: unter der Überschrift „Ihr persönliches Drama-Dreieck“.' },
     name: { gruppe: 'start', label: 'Name des Tests', hinweis: 'Erscheint: im Titel der Browser-Registerkarte.' },
     status: { gruppe: 'start', label: 'Hinweis zum Status des Tests' },
   };
@@ -93,16 +99,22 @@
     if (DRAMA_FELD[m]) return DRAMA_FELD[m];
     if (m === 'scale.*') return { gruppe: 'skala', label: s[1] === 'NA' ? 'Antwort „Nicht beurteilbar“' : 'Antwortstufe ' + s[1] };
     if (m === 'intro[]') return { gruppe: 'start', label: 'Einleitung, Absatz ' + (s[1] + 1) };
+    if (m === 'areas[]') return { gruppe: 'start', label: 'Lebensbereich ' + (s[1] + 1) };
     if (m === 'items[].text') {
       const it = daten.items[s[1]];
-      return { gruppe: 'fragen', label: 'Aussage ' + (it ? it.id : s[1] + 1) + (it && it.id > (daten.kern || 30) ? ' (Vertiefung)' : '') };
+      return { gruppe: 'fragen', label: 'Aussage ' + (it ? it.id : s[1] + 1) + (it && it.id > 30 ? ' (Vertiefung)' : '') };
     }
-    if (/^roles\.[A-Z]\[\]$/.test(m)) {
-      return { gruppe: 'bereiche', label: String(daten.roles[s[1]][0]).split(' · ')[0] + ': ' + ROLLEN_TEIL[s[2]] };
+    if (m === 'scenes[].frage') return { gruppe: 'fragen', label: 'Szene ' + (s[1] + 1) + ': Situation' };
+    if (m === 'scenes[].optionen[]') return { gruppe: 'fragen', label: 'Szene ' + (s[1] + 1) + ': Auswahl ' + (s[3] + 1) };
+    if (m === 'scenes[].impuls') return { gruppe: 'fragen', label: 'Szene ' + (s[1] + 1) + ': Frage im Ergebnis' };
+    if (m === 'guess.*') return { gruppe: 'fragen', label: 'Selbsteinschätzung: ' + (daten.roles[s[1]] ? daten.roles[s[1]].name : s[1] === 'multi' ? 'mehrere Muster' : 'lasse mich überraschen') };
+    if (m === 'guessText.*') return { gruppe: 'ergebnis', label: 'Vergleich mit der Einschätzung (' + ({ match: 'passt', different: 'weicht ab', none: 'kein Muster häufig', partial: 'Antworten fehlen' }[s[1]] || s[1]) + ')' };
+    if (m.startsWith('roles.*.')) return { gruppe: 'bereiche', label: daten.roles[s[1]].name + ': ' + ROLLEN_FELD[s[2]] };
+    if (m === 'profiles.*.titel' || m === 'profiles.*.text') {
+      return { gruppe: 'ergebnis', label: 'Kombination „' + s[1] + '“: ' + (s[2] === 'titel' ? 'Überschrift' : 'Text') };
     }
-    if (/^resources\.[A-Z]\[\]$/.test(m)) {
-      return { gruppe: 'bereiche', label: 'Stärke ' + s[1] + ' („' + daten.resources[s[1]][0] + '“): ' + STAERKE_TEIL[s[2]] };
-    }
+    if (m.startsWith('resources.*.')) return { gruppe: 'bereiche', label: 'Stärke „' + daten.resources[s[1]].name + '“: ' + (s[2] === 'name' ? 'Name' : 'Anregung') };
+    if (m.startsWith('cta.')) return { gruppe: 'ergebnis', label: 'Abschluss: ' + ({ titel: 'Frage', text: 'Text', knopf: 'Knopf' }[s[1]]), hinweis: 'Erscheint: am Ende der Ergebnisseite.' };
     return null;
   }
 
