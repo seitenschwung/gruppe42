@@ -503,22 +503,29 @@ ${kontaktband()}`;
 // Tests: Fragen, Skala, Auswertungstexte liegen je Test in einer JSON-Datei (cfg.daten, neben der Inhalts-JSON).
 // Die Seite liefert nur Gerüst und Daten; Ablauf, Auswertung und Ergebnis erzeugt js/antreiber.js im Browser
 // (nichts wird übertragen). Auswertung: result.kind "ranking" (Rangfolge je Kategorie) oder "levels" (Stufe nach Gesamtpunkten).
-// Drama-Dreieck (typ "drama"): Aussagen mit Code O/R/V (1–kern), Rollenwechsel (zwei Buchstaben), Stärken A/B/C
+// Drama-Dreieck (typ "drama", Version 2.0): 30 Aussagen mit Code O/R/V, 6 Rollenwechsel (zwei Buchstaben), 9 Stärken A/B/C,
+// drei Szenen, Selbsteinschätzung, Rollenkarten und Profiltexte. Die Engine (js/drama.js) verlässt sich auf diese Form.
 function pruefeDrama(d, fehler) {
   const items = liste(d.items);
-  const kern = d.kern || 30;
   const ids = items.map((i) => i.id);
   if (new Set(ids).size !== ids.length) fehler('items: ids doppelt.');
-  if (!items.length || !d.scale || !d.scale.NA || !d.roles || !d.resources) fehler('items, scale (mit "NA"), roles und resources sind Pflicht.');
-  items.forEach((i) => {
-    if (!Number.isInteger(i.id) || typeof i.code !== 'string') fehler(`Aussage ${i.id}: id und code fehlen.`);
-    if (i.id <= kern && !d.roles[i.code]) fehler(`Aussage ${i.id}: unbekannte Rolle "${i.code}".`);
-    if (i.id > kern && i.code.length === 1 && !d.resources[i.code]) fehler(`Aussage ${i.id}: unbekannte Stärke "${i.code}".`);
-    if (i.id > kern && i.code.length === 2 && !(d.roles[i.code[0]] && d.roles[i.code[1]])) fehler(`Aussage ${i.id}: unbekannter Rollenwechsel "${i.code}".`);
+  if (!d.scale || !d.scale.NA || !d.roles || !d.resources || !d.profiles || !d.guess || !d.guessText) fehler('scale (mit "NA"), roles, resources, profiles, guess und guessText sind Pflicht.');
+  if (!liste(d.areas).length) fehler('areas fehlt.');
+  if (liste(d.scenes).length !== 3 || d.scenes.some((x) => liste(x.optionen).length !== 4)) fehler('Erwartet: 3 Szenen mit je 4 Optionen.');
+  items.forEach((i, k) => {
+    if (i.id !== k + 1 || typeof i.code !== 'string') fehler(`Aussage ${i.id}: ids müssen fortlaufend ab 1 sein, code fehlt.`);
+    if (i.id <= 30 && !d.roles[i.code]) fehler(`Aussage ${i.id}: unbekannte Rolle "${i.code}".`);
+    if (i.id > 36 && !d.resources[i.code]) fehler(`Aussage ${i.id}: unbekannte Stärke "${i.code}".`);
+    if (i.id > 30 && i.id <= 36 && !(i.code.length === 2 && d.roles[i.code[0]] && d.roles[i.code[1]])) fehler(`Aussage ${i.id}: unbekannter Rollenwechsel "${i.code}".`);
   });
-  ['O', 'R', 'V'].forEach((c) => { if (liste(d.roles[c]).length !== 4) fehler(`roles.${c} braucht vier Texte.`); });
-  ['A', 'B', 'C'].forEach((c) => { if (liste(d.resources[c]).length !== 2) fehler(`resources.${c} braucht zwei Texte.`); });
-  if (items.filter((i) => i.id <= kern).length !== 30 || items.length !== 45) fehler('Erwartet: 30 Aussagen im Kern und 15 in der Vertiefung.');
+  ['O', 'R', 'V'].forEach((c) => {
+    if (items.filter((i) => i.id <= 30 && i.code === c).length !== 10) fehler(`Rolle ${c} braucht zehn Aussagen.`);
+    if (!d.roles[c]) fehler(`roles.${c} fehlt.`);
+  });
+  if (items.length !== 45) fehler('Erwartet: 30 Aussagen im Kern und 15 in der Vertiefung.');
+  ['OR', 'RV', 'OV', 'ORV', 'low', 'mixed', 'partial', 'single'].forEach((k) => { if (!d.profiles[k]) fehler(`profiles.${k} fehlt.`); });
+  ['O', 'R', 'V', 'multi', 'unsure'].forEach((k) => { if (!d.guess[k]) fehler(`guess.${k} fehlt.`); });
+  ['match', 'different', 'none', 'partial'].forEach((k) => { if (!d.guessText[k]) fehler(`guessText.${k} fehlt.`); });
 }
 function ladeTest(cfg) {
   const daten = JSON.parse(fs.readFileSync(path.resolve(path.dirname(DATEI), cfg.daten), 'utf8'));
