@@ -127,3 +127,10 @@ test('Entwürfe überleben einen Neustart; unlesbare Datei wird nie überschrieb
   assert.equal(art(() => anlegen(neu, 'Zweiter')).art, 'nicht_verfuegbar');
   assert.equal(fs.readFileSync(datei, 'utf8'), '{kaputt');
 });
+
+test('Entwürfe können die Veröffentlichung (sichtbar) nie ändern', () => {
+  const { ent } = umgebung();
+  const e = art(() => ent.anlegen({ testId: ID, aenderungen: [{ datei: 'eintrag', pfad: 'sichtbar', neu: 'nein' }], client: CLIENT }));
+  assert.equal(e.art, 'ungueltig');
+  assert.equal(ent.liste().length, 0);
+});

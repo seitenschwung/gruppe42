@@ -81,6 +81,8 @@ function createEntwuerfe({ dataDir, inhalte, jetzt = () => new Date(), random = 
       const mit = [];
       const unbekanntePfade = [];
       for (const a of aenderungen) {
+        // Veröffentlichen/Zurückziehen ist nie Sache der KI, auch nicht als Vorschlag.
+        if (istObjekt(a) && a.datei === 'eintrag' && a.pfad === 'sichtbar') { unbekanntePfade.push({ pfad: 'sichtbar', meldung: 'Die Veröffentlichung kann nur im Editor geändert werden' }); continue; }
         const alt = istObjekt(a) && typeof a.pfad === 'string' && typeof a.neu === 'string' ? inhalte.textAn(testId, a.datei, a.pfad) : null;
         if (alt === null) { unbekanntePfade.push({ pfad: String(istObjekt(a) ? a.pfad : ''), meldung: 'Dieses Feld ist nicht änderbar' }); continue; }
         mit.push({ datei: a.datei, pfad: a.pfad, alt, neu: a.neu });

@@ -377,3 +377,15 @@ test('pruefeAenderungen: gültig -> leer, ungültig -> Meldung, falsches alt -> 
   assert.equal(frage0(inh), vorher);
   assert.equal(fs.existsSync(path.join(dataDir, 'inhalte.json')), false);
 });
+
+test('felder: alle änderbaren Textfelder mit wirksamem Text, ohne feste Felder', () => {
+  const { inh } = umgebung();
+  const f = inh.felder(ID);
+  assert.deepEqual(f.find((x) => x.pfad === 'questions[0].text'), { datei: 'test', pfad: 'questions[0].text', text: frage0(inh) });
+  assert.equal(f.some((x) => x.pfad === 'name' || x.pfad === 'id'), false);
+  assert.equal(f.every((x) => (x.datei === 'test' || x.datei === 'eintrag') && typeof x.text === 'string'), true);
+  assert.equal(new Set(f.map((x) => x.datei + '|' + x.pfad)).size, f.length);
+  inh.speichere(ID, [aend(inh, 'questions[0].text', 'Geändert')], 'Ingrid');
+  assert.equal(inh.felder(ID).find((x) => x.pfad === 'questions[0].text').text, 'Geändert');
+  assert.equal(fehlerArt(() => inh.felder('gibt-es-nicht')).art, 'unbekannt');
+});

@@ -325,6 +325,20 @@ function createInhalte({ basisDir, dataDir, jetzt = () => new Date() }) {
     speichere(testId, aenderungen, wer) {
       return uebernehme(testId, aenderungen, wer);
     },
+    // Alle änderbaren Textfelder mit wirksamem Text: [{datei, pfad, text}] (ohne Ja/Nein-Felder wie "sichtbar").
+    felder(testId) {
+      const t = finde(testId);
+      const ist = wirksamMit(t, leseOverlay() || leer());
+      const aus = [];
+      const gehe = (datei, k, pfad) => {
+        if (Array.isArray(k)) k.forEach((w, i) => gehe(datei, w, pfad + '[' + i + ']'));
+        else if (istObjekt(k)) for (const key of Object.keys(k)) gehe(datei, k[key], pfad ? pfad + '.' + key : key);
+        else if (typeof k === 'string' && editierbar(t, datei, pfad)) aus.push({ datei, pfad, text: k });
+      };
+      gehe('test', ist.daten, '');
+      gehe('eintrag', ist.eintrag, '');
+      return aus;
+    },
     // Aktueller wirksamer Text eines änderbaren Felds (als Text, wie in speichere erwartet) oder null.
     textAn(testId, datei, pfad) {
       const t = finde(testId);

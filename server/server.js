@@ -173,6 +173,7 @@ if (require.main === module) {
   const entwuerfe = inhalte ? require('./entwuerfe').createEntwuerfe({ dataDir: pfadeAusEnv(process.env).dataDir, inhalte }) : null;
   const oauth = require('./oauth').createOauth({ env: process.env, dataDir: pfadeAusEnv(process.env).dataDir });
   const editorApi = createEditorApi({ env: process.env, inhalte, seiten, sitzung, entwuerfe, oauth, fetch, log: console.log });
+  const mcp = require('./mcp').createMcp({ env: process.env, inhalte, entwuerfe, oauth, log: console.log, fetch });
   const server = createServer({
     root,
     version: process.env.APP_VERSION || 'dev',
@@ -184,6 +185,7 @@ if (require.main === module) {
         ...sitzung.routes,
         ...editorApi.routes,
         ...oauth.routes,
+        ...mcp.routes,
         ...require('./webhook').createWebhook({
           env: process.env,
           log: console.log,
