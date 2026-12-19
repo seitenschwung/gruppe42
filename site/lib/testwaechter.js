@@ -27,7 +27,7 @@
   const BOOLEAN_FELDER = ['sichtbar'];
   const TEXTFELDER_EINTRAG = ['titel', 'motto', 'intro', 'kurz', 'beschreibung', 'sichtbar'];
   const BETONT_ERLAUBT = ['result.title', 'motto'];
-  const GRENZEN = { kurz: 500, mittel: 2000, lang: 10000 };
+  const GRENZEN = { kurz: 2000, mittel: 20000, lang: 100000 };
 
   const KURZ = [
     'name', 'status', 'scale.*', 'categories[].name', 'categories[].sections[].title', 'title', 'subtitle', 'areas[]',

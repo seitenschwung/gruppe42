@@ -129,7 +129,7 @@ test('name, titel, reverse, Strukturfelder und unbekannte Pfade -> ungueltig', (
 test('Wächterverstöße -> ungueltig mit Pfad', () => {
   const { inh } = umgebung();
   const versuche = [
-    'Mit <b>Tag</b>', 'Steuer\u0001zeichen', 'Zeile\nzwei', 'Unsichtbar​es', 'Link [x](http://a)', '   ', 'x'.repeat(2001), 'Mit *Stern*',
+    'Mit <b>Tag</b>', 'Steuer\u0001zeichen', 'Zeile\nzwei', 'Unsichtbar​es', 'Link [x](http://a)', '   ', 'x'.repeat(20001), 'Mit *Stern*',
   ];
   for (const text of versuche) {
     const e = fehlerArt(() => inh.speichere(ID, [aend(inh, 'questions[0].text', text)], 'a'));
