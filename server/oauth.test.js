@@ -130,9 +130,36 @@ test('Registrierung: nur https oder http://localhost, keine Wildcards, keine Fra
   assert.equal((await s.post('/oauth/register', { json: { client_name: 'X', redirect_uris: [REDIRECT], token_endpoint_auth_method: 'client_secret_basic' } })).json.error, 'invalid_client_metadata');
 }));
 
-test('Registrierung: höchstens 20 Clients', mit(async (s) => {
-  for (let i = 0; i < 20; i++) await s.registriere({ client_name: 'C' + i });
-  assert.equal((await s.post('/oauth/register', { json: { client_name: 'zu viel', redirect_uris: [REDIRECT] } })).status, 429);
+const schreibeZustand = (s, clients, refresh) => {
+  fs.mkdirSync(s.dataDir, { recursive: true });
+  fs.writeFileSync(path.join(s.dataDir, 'oauth.json'), JSON.stringify({ version: 1, clients, refresh }));
+};
+const zwanzig = (s) => [...Array(20)].map((_, i) => ({ id: 'c' + i, name: 'C' + i, redirectUris: [REDIRECT], erstellt: new Date(s.jetzt()).toISOString() }));
+const regBody = { json: { client_name: 'neu', redirect_uris: [REDIRECT] } };
+
+test('Registrierung: 20 freigegebene Clients sind die Grenze (429)', mit(async (s) => {
+  const clients = zwanzig(s);
+  schreibeZustand(s, clients, clients.map((c) => ({ hash: 'h' + c.id, clientId: c.id, familie: 'f' + c.id, ablauf: s.jetzt() + 86400e3, benutzt: false })));
+  const r = await s.post('/oauth/register', regBody);
+  assert.equal(r.status, 429);
+  assert.equal(r.json.error, 'too_many_clients');
+}));
+
+test('Registrierung: nie freigegebene Clients verfallen nach 1 h und blockieren nicht dauerhaft', mit(async (s) => {
+  schreibeZustand(s, zwanzig(s), []);
+  assert.equal((await s.post('/oauth/register', regBody)).status, 429);
+  s.vor(61 * 60_000);
+  assert.equal((await s.post('/oauth/register', regBody)).status, 201);
+  assert.equal(s.oauth.clients().length, 1);
+}));
+
+test('Registrierung: höchstens 10 pro Stunde und IP', mit(async (s) => {
+  for (let i = 0; i < 10; i++) assert.equal((await s.post('/oauth/register', regBody)).status, 201, 'Nr. ' + i);
+  const r = await s.post('/oauth/register', regBody);
+  assert.equal(r.status, 429);
+  assert.equal(r.json.error, 'rate_limited');
+  s.vor(61 * 60_000);
+  assert.equal((await s.post('/oauth/register', regBody)).status, 201);
 }));
 
 test('kompletter Ablauf: authorize -> Editor-Freigabe -> Code -> Token -> Refresh mit Rotation', mit(async (s) => {
@@ -232,7 +259,7 @@ test('authorize: unbekannter Client oder nicht registrierte redirect_uri -> 400 
   }
 }));
 
-test('authorize: Protokollfehler gehen als error an die redirect_uri zurück', mit(async (s) => {
+test('authorize: Protokollfehler -> 400 JSON, nie eine Weiterleitung (kein Open Redirect)', mit(async (s) => {
   const c = await s.registriere();
   const p = pkce();
   const faelle = [
@@ -244,11 +271,9 @@ test('authorize: Protokollfehler gehen als error an die redirect_uri zurück', m
   ];
   for (const [extra, fehler] of faelle) {
     const r = await s.get(s.authUrl(c, p, extra));
-    assert.equal(r.status, 302, fehler);
-    const l = new URL(r.headers.location);
-    assert.equal(l.origin + l.pathname, REDIRECT);
-    assert.equal(l.searchParams.get('error'), fehler);
-    assert.equal(l.searchParams.get('state'), 'zustand-1');
+    assert.equal(r.status, 400, fehler);
+    assert.equal(r.headers.location, undefined, fehler);
+    assert.equal(r.json.error, fehler);
   }
   const ok = await s.get(s.authUrl(c, p, { resource: ORIGIN + '/mcp' }));
   assert.equal(new URL(ok.headers.location).origin, ORIGIN);
@@ -306,4 +331,37 @@ test('Datei oauth.json enthält nur Hashes, keine Klartext-Tokens', mit(async (s
   const inhalt = fs.readFileSync(path.join(s.dataDir, 'oauth.json'), 'utf8');
   assert.equal(inhalt.includes(t.json.refresh_token), false);
   assert.equal(inhalt.includes(t.json.access_token), false);
+}));
+
+test('Refresh-Rotation: pro Kette bleiben nur wenige verbrauchte Einträge in der Datei', mit(async (s) => {
+  const { c, t } = await s.tokenHolen();
+  let refresh = t.json.refresh_token;
+  for (let i = 0; i < 12; i++) {
+    const r = await s.post('/oauth/token', { form: { grant_type: 'refresh_token', refresh_token: refresh, client_id: c.client_id } });
+    assert.equal(r.status, 200, 'Runde ' + i);
+    refresh = r.json.refresh_token;
+  }
+  const datei = JSON.parse(fs.readFileSync(path.join(s.dataDir, 'oauth.json'), 'utf8'));
+  assert.equal(datei.refresh.length <= 4, true, 'Einträge: ' + datei.refresh.length);
+  // Der zuletzt verbrauchte Token löst weiter die Wiederverwendungserkennung aus.
+  const letzter = datei.refresh.filter((x) => x.benutzt).length;
+  assert.equal(letzter >= 1, true);
+}));
+
+test('höchstens 10 Ketten je Client: die ältesten werden entfernt', mit(async (s) => {
+  const c = await s.registriere();
+  const tokens = [];
+  for (let i = 0; i < 12; i++) {
+    const p = pkce();
+    const a = await s.get(s.authUrl(c, p));
+    const id = new URL(a.headers.location).hash.replace('#freigabe=', '');
+    const code = new URL(s.oauth.freigabeEntscheiden(id, true).redirect).searchParams.get('code');
+    const t = await s.post('/oauth/token', { form: { grant_type: 'authorization_code', code, redirect_uri: REDIRECT, client_id: c.client_id, code_verifier: p.verifier } });
+    assert.equal(t.status, 200, 'Runde ' + i);
+    tokens.push(t.json);
+  }
+  const datei = JSON.parse(fs.readFileSync(path.join(s.dataDir, 'oauth.json'), 'utf8'));
+  assert.equal(new Set(datei.refresh.map((x) => x.familie)).size, 10);
+  assert.equal(s.oauth.pruefeToken({ headers: { authorization: 'Bearer ' + tokens[0].access_token } }), null, 'älteste Kette widerrufen');
+  assert.ok(s.oauth.pruefeToken({ headers: { authorization: 'Bearer ' + tokens[11].access_token } }));
 }));

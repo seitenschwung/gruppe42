@@ -20,6 +20,10 @@ const ACCESS_TTL = 3600e3;
 const REFRESH_TTL = 30 * 86400e3;
 const FREIGABE_TTL = 10 * 60e3;
 const MAX_CLIENTS = 20;
+const UNBESTAETIGT_TTL = 3600e3; // Clients, die nie freigegeben wurden, verfallen nach 1 h
+const REGISTRIERUNGEN_PRO_STUNDE = 10; // je IP
+const MAX_VERBRAUCHT = 3; // verbrauchte Refresh-Token je Kette (für die Wiederverwendungserkennung)
+const MAX_KETTEN = 10; // Ketten (Freigaben) je Client
 const MAX_FREIGABEN = 200;
 const MAX_URIS = 5;
 const RATE_LIMIT = 30; // pro IP und Minute, alle Routen zusammen
@@ -61,6 +65,7 @@ function createOauth({ env = process.env, dataDir, jetzt = () => Date.now(), ran
   const pfad = path.join(dir, DATEI);
   const now = () => +jetzt();
   const limited = createLimiter(RATE_LIMIT, now);
+  const limitedReg = createLimiter(REGISTRIERUNGEN_PRO_STUNDE, now, 3600e3);
   const zufall = (n) => Buffer.from(random(n)).toString('base64url');
 
   const freigaben = new Map(); // id -> {clientId, redirectUri, state, challenge, scope, ablauf}
@@ -69,13 +74,25 @@ function createOauth({ env = process.env, dataDir, jetzt = () => Date.now(), ran
   const zugriff = new Map(); // sha(access) -> {clientId, familie, ablauf}
 
   // null = Datei unlesbar/falsch aufgebaut (nie überschreiben); fehlende Datei = leer.
-  function lese() {
+  function leseDatei() {
     let t;
     try { t = fs.readFileSync(pfad, 'utf8'); } catch (e) { return e.code === 'ENOENT' || e.code === 'ENOTDIR' ? { version: 1, clients: [], refresh: [] } : null; }
     try {
       const o = JSON.parse(t);
       return istObjekt(o) && o.version === 1 && Array.isArray(o.clients) && Array.isArray(o.refresh) ? o : null;
     } catch { return null; }
+  }
+  // Nur lesen (Ergebnis nie verändern): gemerkt, solange die Datei unverändert ist (schreibe() ersetzt sie per
+  // rename, also neue inode). Fremde Prozesse (CLI) wirken so beim nächsten Aufruf. aendere() liest immer frisch.
+  let gemerkt = null; // {schluessel, wert}
+  function lese() {
+    let st;
+    try { st = fs.statSync(pfad); } catch { gemerkt = null; return leseDatei(); }
+    const schluessel = `${st.ino}:${st.mtimeMs}:${st.size}`;
+    if (gemerkt && gemerkt.schluessel === schluessel) return gemerkt.wert;
+    const wert = leseDatei();
+    gemerkt = wert === null ? null : { schluessel, wert };
+    return wert;
   }
   function schreibe(o) {
     const tmp = pfad + '.tmp-' + process.pid + '-' + zufall(4);
@@ -92,7 +109,7 @@ function createOauth({ env = process.env, dataDir, jetzt = () => Date.now(), ran
   function aendere(fn) {
     try {
       return mitSperre(dir, () => {
-        const o = lese();
+        const o = leseDatei();
         if (o === null) throw Object.assign(new Error('oauth.json nicht lesbar'), { art: 'nicht_verfuegbar' });
         const t = now();
         o.refresh = o.refresh.filter((r) => r && r.ablauf > t);
@@ -196,7 +213,7 @@ function createOauth({ env = process.env, dataDir, jetzt = () => Date.now(), ran
       if (!cfg) return antwort(res, send, 503, { error: 'oauth_aus' });
       let body;
       try { body = await leseBody(req); } catch (e) { return antwort(res, send, e.status || 400, { error: 'invalid_request' }); }
-      try { return fn(body, res, send); } catch (e) {
+      try { return fn(body, res, send, req); } catch (e) {
         return antwort(res, send, e.art === 'nicht_verfuegbar' ? 503 : 500, { error: e.art === 'nicht_verfuegbar' ? 'temporarily_unavailable' : 'server_error' });
       }
     };
@@ -222,7 +239,8 @@ function createOauth({ env = process.env, dataDir, jetzt = () => Date.now(), ran
     scopes_supported: [SCOPE],
   }));
 
-  const registrieren = post((body, res, send) => {
+  const registrieren = post((body, res, send, req) => {
+    if (limitedReg(ipVon(req))) return antwort(res, send, 429, { error: 'rate_limited' });
     const uris = body.redirect_uris;
     if (!Array.isArray(uris) || !uris.length || uris.length > MAX_URIS || !uris.every(redirectUriOk)) {
       return antwort(res, send, 400, { error: 'invalid_redirect_uri', error_description: 'Nur https (oder http://localhost), ohne Wildcard und Fragment.' });
@@ -232,6 +250,10 @@ function createOauth({ env = process.env, dataDir, jetzt = () => Date.now(), ran
     }
     const name = typeof body.client_name === 'string' && body.client_name.trim() ? body.client_name.trim().slice(0, 80) : 'KI-Client';
     const r = aendere((o) => {
+      // Nie freigegebene Clients verfallen; so kann niemand durch Massenregistrierung dauerhaft blockieren.
+      const t = now();
+      const freigegeben = new Set(o.refresh.map((r) => r.clientId));
+      o.clients = o.clients.filter((c) => freigegeben.has(c.id) || t - Date.parse(c.erstellt) < UNBESTAETIGT_TTL);
       if (o.clients.length >= MAX_CLIENTS) return null;
       const c = { id: zufall(18), name, redirectUris: uris.slice(), erstellt: new Date(now()).toISOString() };
       o.clients.push(c);
@@ -256,12 +278,8 @@ function createOauth({ env = process.env, dataDir, jetzt = () => Date.now(), ran
       return antwort(res, send, 400, { error: 'invalid_request', error_description: 'Unbekannter Client oder redirect_uri nicht registriert.' });
     }
     const state = q.get('state') || '';
-    const fehler = (code) => {
-      const u = new URL(uri);
-      u.searchParams.set('error', code);
-      if (state) u.searchParams.set('state', state);
-      return umleiten(res, send, u.href);
-    };
+    // Protokollfehler nie per Weiterleitung (sonst wäre /oauth/authorize ein offener Redirect für jede registrierte URI).
+    const fehler = (code) => antwort(res, send, 400, { error: code });
     if (q.get('response_type') !== 'code') return fehler('unsupported_response_type');
     const challenge = q.get('code_challenge') || '';
     if (!/^[A-Za-z0-9_-]{43}$/.test(challenge) || q.get('code_challenge_method') !== 'S256') return fehler('invalid_request');
@@ -292,7 +310,14 @@ function createOauth({ env = process.env, dataDir, jetzt = () => Date.now(), ran
       benutzteCodes.set(h, { familie: e.familie, ablauf: now() + BENUTZT_TTL });
       if (e.clientId !== clientId || e.redirectUri !== uri || !/^[A-Za-z0-9._~-]{43,128}$/.test(verifier)
         || crypto.createHash('sha256').update(verifier).digest('base64url') !== e.challenge) return fehlerGrant(res, send);
-      const t = aendere((o) => (clientVon(o, clientId) ? neueTokens(o, clientId, e.familie) : null));
+      const t = aendere((o) => {
+        if (!clientVon(o, clientId)) return null;
+        const neu = neueTokens(o, clientId, e.familie);
+        // Höchstens MAX_KETTEN Ketten je Client: die ältesten (zuerst eingetragenen) werden widerrufen.
+        const ketten = [...new Set(o.refresh.filter((x) => x.clientId === clientId).map((x) => x.familie))];
+        for (const f of ketten.slice(0, Math.max(0, ketten.length - MAX_KETTEN))) widerrufeFamilie(o, f);
+        return neu;
+      });
       return t ? antwort(res, send, 200, t) : fehlerGrant(res, send);
     }
     if (body.grant_type === 'refresh_token') {
@@ -303,7 +328,11 @@ function createOauth({ env = process.env, dataDir, jetzt = () => Date.now(), ran
         if (!r || r.clientId !== clientId || !clientVon(o, clientId)) return null;
         if (r.benutzt) { widerrufeFamilie(o, r.familie); return null; } // Wiederverwendung: ganze Kette weg
         r.benutzt = true;
-        return neueTokens(o, clientId, r.familie);
+        const neu = neueTokens(o, clientId, r.familie);
+        // Nur die letzten verbrauchten Token der Kette bleiben (Wiederverwendungserkennung), sonst wächst die Datei.
+        const verbraucht = o.refresh.filter((x) => x.familie === r.familie && x.benutzt);
+        for (const alt of verbraucht.slice(0, Math.max(0, verbraucht.length - MAX_VERBRAUCHT))) o.refresh.splice(o.refresh.indexOf(alt), 1);
+        return neu;
       });
       return t ? antwort(res, send, 200, t) : fehlerGrant(res, send);
     }
