@@ -26,6 +26,7 @@ const EDITOR_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'uns
 // Case-insensitive: the CSP must not depend on how the URL is spelled (file lookup itself stays case-sensitive).
 const isEditorPath = (p) => /^\/editor(\/|$)/i.test(p);
 const isEditorApi = (u) => /^\/api\/editor(\/|$)/i.test(u);
+const isOauth = (u) => /^\/oauth(\/|$)/i.test(u);
 
 // Headers for every response of a path; /editor gets a strict CSP and no caching.
 function headersFor(pathname) {
@@ -65,7 +66,7 @@ function createServer({ root, version, log, api, seiten }) {
     if (log && req.url !== '/healthz') {
       // Combined log format, the one CrowdSec's http/nginx parsers expect.
       // Editor URLs (invitation codes etc.) must never reach the log: no query for /api/editor, nor when the path can't be parsed.
-      const logUrl = pathname === null || isEditorApi(pathname) ? req.url.split('?')[0] : req.url;
+      const logUrl = pathname === null || isEditorApi(pathname) || isOauth(pathname) ? req.url.split('?')[0] : req.url;
       res.on('finish', () => {
         const h = req.headers;
         const ip = (h['x-forwarded-for'] || req.socket.remoteAddress || '-').split(',')[0].trim();
@@ -170,7 +171,8 @@ if (require.main === module) {
   // Editor login (invitation, passkey, session) and the editor API behind it.
   const sitzung = require('./editor-sitzung').createSitzung({ env: process.env });
   const entwuerfe = inhalte ? require('./entwuerfe').createEntwuerfe({ dataDir: pfadeAusEnv(process.env).dataDir, inhalte }) : null;
-  const editorApi = createEditorApi({ env: process.env, inhalte, seiten, sitzung, entwuerfe, fetch, log: console.log });
+  const oauth = require('./oauth').createOauth({ env: process.env, dataDir: pfadeAusEnv(process.env).dataDir });
+  const editorApi = createEditorApi({ env: process.env, inhalte, seiten, sitzung, entwuerfe, oauth, fetch, log: console.log });
   const server = createServer({
     root,
     version: process.env.APP_VERSION || 'dev',
@@ -181,6 +183,7 @@ if (require.main === module) {
         ...require('./checkout').createApi({ products: require('./products').loadProducts(), env: process.env, fetch }).routes,
         ...sitzung.routes,
         ...editorApi.routes,
+        ...oauth.routes,
         ...require('./webhook').createWebhook({
           env: process.env,
           log: console.log,

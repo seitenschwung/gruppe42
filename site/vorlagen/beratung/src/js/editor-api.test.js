@@ -130,3 +130,15 @@ test('entwuerfe: GET entwuerfe, POST entwurf-uebernehmen und entwurf-verwerfen m
   assert.deepStrictEqual(JSON.parse(verw.init.body), { id: 'abc' });
   for (const a of m.aufrufe) assert.strictEqual(a.init.headers['X-G42-Editor'], '1');
 });
+
+test('freigabe: GET freigabe?id= und POST freigabe-entscheiden mit id und erlauben', async () => {
+  const m = mock(200, { clientName: 'Claude', weiterleitung: 'claude.ai', scope: 'entwuerfe' });
+  const api = A.erstelle(m.fn);
+  await api.freigabeInfo('a b');
+  await api.freigabeEntscheiden('abc', true);
+  const [info, entsch] = m.aufrufe;
+  assert.strictEqual(info.url, '/api/editor/freigabe?id=a%20b');
+  assert.strictEqual(info.init.method, 'GET');
+  assert.strictEqual(entsch.url, '/api/editor/freigabe-entscheiden');
+  assert.deepStrictEqual(JSON.parse(entsch.init.body), { id: 'abc', erlauben: true });
+});

@@ -68,6 +68,8 @@
       entwuerfe: () => anfrage('GET', 'entwuerfe'),
       entwurfUebernehmen: (id) => anfrage('POST', 'entwurf-uebernehmen', { id }),
       entwurfVerwerfen: (id) => anfrage('POST', 'entwurf-verwerfen', { id }),
+      freigabeInfo: (id) => anfrage('GET', 'freigabe?id=' + encodeURIComponent(id)),
+      freigabeEntscheiden: (id, erlauben) => anfrage('POST', 'freigabe-entscheiden', { id, erlauben }),
     };
   }
 

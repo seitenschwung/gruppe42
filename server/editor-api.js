@@ -7,6 +7,8 @@
 //   GET  /api/editor/entwuerfe                (offene KI-Entwürfe, mit veraltet)
 //   POST /api/editor/entwurf-uebernehmen {id} (veröffentlicht, wer = Sitzung + KI-Client)
 //   POST /api/editor/entwurf-verwerfen {id}
+//   GET  /api/editor/freigabe?id=             (OAuth: wer will Zugriff?)
+//   POST /api/editor/freigabe-entscheiden {id, erlauben}  -> {redirect}
 // "wer" kommt immer aus der Sitzung. Nie geloggt oder gemeldet: Texte, Sitzungs-IDs, Meldungs-URL.
 const path = require('node:path');
 const { konfiguration } = require('./editor-sitzung');
@@ -40,7 +42,7 @@ const istObjekt = (v) => v !== null && typeof v === 'object' && !Array.isArray(v
 const formOk = (a) => istObjekt(a) && ['datei', 'pfad', 'alt', 'neu'].every((k) => typeof a[k] === 'string');
 
 // inhalte darf null sein (Start ohne Basis): dann antworten alle Routen mit 503.
-function createEditorApi({ env = process.env, inhalte, seiten, sitzung, entwuerfe = null, fetch: fetchFn = globalThis.fetch, log, jetzt = () => Date.now() }) {
+function createEditorApi({ env = process.env, inhalte, seiten, sitzung, entwuerfe = null, oauth = null, fetch: fetchFn = globalThis.fetch, log, jetzt = () => Date.now() }) {
   const cfg = konfiguration(env);
   const url = meldungUrl(env.EDITOR_MELDUNG_URL);
   const limited = createLimiter(RATE_LIMIT, () => +jetzt());
@@ -76,13 +78,14 @@ function createEditorApi({ env = process.env, inhalte, seiten, sitzung, entwuerf
     return vorgabe;
   }
 
-  function route({ post, fn, braucheEntwuerfe }) {
+  function route({ post, fn, braucheEntwuerfe, braucheOauth }) {
     return async (req, res, send) => {
       const reply = (status, obj) => send(res, status, JSON_HEADERS, JSON.stringify(obj) + '\n');
       if (limited(ipVon(req))) return reply(429, { error: 'rate_limited' });
       const g = grund();
       if (g) return reply(503, { error: 'editor_aus', grund: g });
       if (braucheEntwuerfe && !entwuerfe) return reply(503, { error: 'editor_aus', grund: 'entwuerfe_aus' });
+      if (braucheOauth && !oauth) return reply(503, { error: 'editor_aus', grund: 'oauth_aus' });
       if (req.headers['x-g42-editor'] !== '1' || (post && req.headers.origin !== cfg.origin)) return reply(403, { error: 'herkunft' });
       const s = sitzung.pruefe(req);
       if (!s) return reply(401, { error: 'anmeldung' });
@@ -160,6 +163,20 @@ function createEditorApi({ env = process.env, inhalte, seiten, sitzung, entwuerf
     return reply(200, { ok: true });
   } });
 
+  // Freigabe eines KI-Zugriffs (OAuth): der Editor zeigt, wer Zugriff will, und die angemeldete Person entscheidet.
+  const freigabeInfo = route({ braucheOauth: true, fn: ({ req, reply }) => {
+    const id = new URL(req.url, 'http://localhost').searchParams.get('id');
+    if (!id) return reply(400, { error: 'bad_request' });
+    const info = oauth.freigabeInfo(id);
+    return info ? reply(200, info) : reply(404, { error: 'unbekannt' });
+  } });
+
+  const freigabeEntscheiden = route({ post: true, braucheOauth: true, fn: ({ body, reply }) => {
+    if (typeof body.id !== 'string' || !body.id || typeof body.erlauben !== 'boolean') return reply(400, { error: 'bad_request' });
+    const r = oauth.freigabeEntscheiden(body.id, body.erlauben);
+    return r ? reply(200, { redirect: r.redirect }) : reply(404, { error: 'unbekannt' });
+  } });
+
   return {
     routes: {
       '/api/editor/stand': { method: 'GET', handler: stand },
@@ -169,6 +186,8 @@ function createEditorApi({ env = process.env, inhalte, seiten, sitzung, entwuerf
       '/api/editor/entwuerfe': { method: 'GET', handler: entwuerfeListe },
       '/api/editor/entwurf-uebernehmen': { method: 'POST', handler: entwurfUebernehmen },
       '/api/editor/entwurf-verwerfen': { method: 'POST', handler: entwurfVerwerfen },
+      '/api/editor/freigabe': { method: 'GET', handler: freigabeInfo },
+      '/api/editor/freigabe-entscheiden': { method: 'POST', handler: freigabeEntscheiden },
     },
   };
 }

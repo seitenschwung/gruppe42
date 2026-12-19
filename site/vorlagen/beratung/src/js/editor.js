@@ -860,11 +860,44 @@
     await ladeStand();
     meldung(text || '', 'info');
     zeigeTestwahl();
+    if (freigabeId) { const id = freigabeId; freigabeId = null; zeigeFreigabe(id).catch(fehler); }
+  }
+
+  // --- Freigabe eines KI-Zugriffs (OAuth) -------------------------------------------------------
+  // Die KI hat per Link hierher geleitet (/editor/#freigabe=<id>). Erst nach Anmeldung (Passkey) entscheidet die Person.
+  // Den Weiterleitungsort liefert allein der Server; hier nur http(s) zulassen.
+  const weiterleitungOk = (u) => typeof u === 'string' && /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/])/.test(u);
+  async function zeigeFreigabe(id) {
+    let info;
+    try { info = await api.freigabeInfo(id); } catch (e) {
+      if (e && e.art === 'unbekannt') return meldung('Diese Anfrage ist abgelaufen oder wurde schon beantwortet. Bitte starten Sie die Verbindung in Ihrer KI noch einmal.', 'fehler');
+      throw e;
+    }
+    const entscheide = async (erlauben) => {
+      let r;
+      try { r = await api.freigabeEntscheiden(id, erlauben); } catch (e) {
+        if (e && e.art === 'unbekannt') return meldung('Diese Anfrage ist abgelaufen oder wurde schon beantwortet.', 'fehler');
+        throw e;
+      }
+      if (!weiterleitungOk(r.redirect)) return meldung('Die Weiterleitung zur KI ist nicht möglich.', 'fehler');
+      location.assign(r.redirect);
+    };
+    const erlauben = knopf('Zugriff erlauben', 'knopf-dunkel', () => gesperrt([erlauben, ablehnen], () => entscheide(true)).catch(fehler));
+    const ablehnen = knopf('Ablehnen', 'knopf-rand', () => gesperrt([erlauben, ablehnen], () => entscheide(false)).catch(fehler));
+    ansicht(kopfleiste(),
+      el('h2', { text: 'Zugriff für Ihre KI erlauben?' }),
+      el('p', {}, 'Ein KI-Dienst möchte sich mit dieser Website verbinden. Prüfen Sie, ob Sie diese Verbindung gerade selbst gestartet haben.'),
+      el('dl', { klasse: 'ed-fest' },
+        el('dt', { text: 'Name laut Dienst' }), el('dd', { text: info.clientName }),
+        el('dt', { text: 'Danach weiter zu' }), el('dd', { text: info.weiterleitung })),
+      el('p', { text: 'Erlaubt ist nur: Texte der Selbsttests lesen und Änderungen als Vorschlag ablegen. Auf der Website erscheint erst etwas, wenn Sie einen Vorschlag hier im Editor selbst übernehmen.' }),
+      el('div', { klasse: 'knoepfe' }, erlauben, ablehnen));
   }
 
   // Einladung: Fragment sofort entfernen (Code nur in einer Variablen). Sonst: besteht schon eine Sitzung?
   const frag = new URLSearchParams(location.hash.slice(1));
   const einladung = frag.get('einladung');
+  let freigabeId = /^[A-Za-z0-9_-]{20,64}$/.test(frag.get('freigabe') || '') ? frag.get('freigabe') : null;
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   if (einladung) {
     zeigeEinrichten(einladung);
