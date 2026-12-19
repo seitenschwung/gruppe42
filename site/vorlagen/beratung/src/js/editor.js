@@ -205,7 +205,69 @@
           knopf('Bearbeiten', 'knopf-dunkel', () => { meldung(''); oeffneTest(x.id); }, { 'aria-label': 'Bearbeiten: ' + x.titel }),
           knopf('Verlauf', 'knopf-rand', () => zeigeVerlauf(x.id).catch(fehler), { 'aria-label': 'Verlauf: ' + x.titel })))));
     });
-    ansicht(kopfleiste(), el('h2', { text: 'Welchen Test möchten Sie bearbeiten?' }), liste);
+    const vorschlaege = el('section', { klasse: 'ed-vorschlaege', 'aria-live': 'polite' });
+    ansicht(kopfleiste(), el('h2', { text: 'Welchen Test möchten Sie bearbeiten?' }), liste, vorschlaege);
+    ladeVorschlaege(vorschlaege).catch(fehler);
+  }
+
+  // --- Vorschläge der KI (Entwürfe vom MCP-Connector) ---------------------------------------
+  // Die KI legt nur Entwürfe an; live geht ein Vorschlag erst hier mit „Übernehmen“ (Sitzung + Passkey).
+  // Alle Texte daraus nur per textContent. Ist der Bereich serverseitig aus (503) oder leer, bleibt er unsichtbar.
+  async function ladeVorschlaege(box) {
+    let r;
+    try { r = await api.entwuerfe(); } catch (e) { if (e && e.art === 'anmeldung') throw e; return box.replaceChildren(); }
+    const liste = Array.isArray(r.entwuerfe) ? r.entwuerfe : [];
+    if (!liste.length) return box.replaceChildren();
+    const eintraege = el('ul', { klasse: 'karten ed-wahl' });
+    liste.forEach((e) => {
+      const x = stand.tests.find((y) => y.id === e.testId);
+      if (!x) return;
+      const a = K.entwurfAnsicht(e, K.felder(x.daten, x.eintrag));
+      const knoepfe = () => [ansehen, uebernehmen, verwerfen].filter((b) => !b.disabled);
+      const ansehen = knopf('Ansehen und Vorschau', 'knopf-rand', () => ansehenVorschlag(e, x), { 'aria-label': 'Vorschlag ansehen: ' + x.titel });
+      const uebernehmen = knopf('Übernehmen', 'knopf-dunkel', () => gesperrt(knoepfe(), () => uebernehmeVorschlag(a, x)).catch(fehler),
+        { 'aria-label': 'Vorschlag übernehmen: ' + x.titel, disabled: a.veraltet });
+      const verwerfen = knopf('Verwerfen', 'knopf-rand', () => gesperrt(knoepfe(), () => verwirfVorschlag(a, box)).catch(fehler),
+        { 'aria-label': 'Vorschlag verwerfen: ' + x.titel });
+      eintraege.append(el('li', { klasse: 'karte' }, el('div', { klasse: 'karte-inhalt' },
+        el('ul', { klasse: 'schlagworte' }, el('li', { text: 'Vorschlag von ' + a.clientName }), a.veraltet && el('li', { text: 'Veraltet: Text wurde inzwischen geändert' })),
+        el('h3', { text: x.titel }),
+        a.begruendung && el('p', { text: a.begruendung }),
+        el('ul', { klasse: 'ed-liste' }, ...a.zeilen.map((z) => altNeu({ label: z.label }, z.alt, z.neu))),
+        el('div', { klasse: 'knoepfe' }, ansehen, uebernehmen, verwerfen))));
+    });
+    box.replaceChildren(el('h2', { text: 'Vorschläge der KI' }),
+      el('p', { klasse: 'ed-leise', text: 'Ihre KI hat diese Änderungen vorgeschlagen. Sie sind noch nicht auf der Website. Schauen Sie sich den Vorschlag an und übernehmen Sie ihn nur, wenn er passt.' }),
+      eintraege);
+  }
+
+  // Lädt den Vorschlag als lokalen Entwurf in den Editor (mit Vorschau); eigener, ungespeicherter Entwurf geht nicht verloren.
+  function ansehenVorschlag(e, x) {
+    if (leseEntwurf(x.id)) {
+      return meldung('Für „' + x.titel + '“ gibt es hier schon einen eigenen, ungespeicherten Entwurf. Bitte speichern oder verwerfen Sie ihn zuerst.', 'fehler');
+    }
+    try { localStorage.setItem(SPEICHER + x.id, JSON.stringify(K.entwurfAlsLokal(e))); } catch (err) { /* privater Modus */ }
+    oeffneTest(x.id, ['Der Vorschlag der KI ist geladen. Prüfen Sie die Vorschau; erst „Speichern und veröffentlichen“ macht ihn live.'], undefined, { art: 'info' });
+  }
+
+  async function uebernehmeVorschlag(a, x) {
+    let r;
+    try {
+      r = await api.entwurfUebernehmen(a.id);
+    } catch (e) {
+      if (e.art === 'konflikt') { zeigeTestwahl(); return meldung('Nicht übernommen: Der Text wurde inzwischen geändert. Der Vorschlag ist veraltet.', 'fehler'); }
+      if (e.art === 'ungueltig') return meldung('Nicht übernommen: Der Vorschlag ist nach den aktuellen Regeln nicht mehr gültig.', 'fehler');
+      if (e.art === 'unbekannt') { zeigeTestwahl(); return meldung('Dieser Vorschlag existiert nicht mehr.', 'fehler'); }
+      throw e;
+    }
+    loescheEntwurf(x.id);
+    await nachErfolg(x.id, r.live === true, 'Vorschlag übernommen');
+  }
+
+  async function verwirfVorschlag(a, box) {
+    try { await api.entwurfVerwerfen(a.id); } catch (e) { if (e.art !== 'unbekannt') throw e; }
+    meldung('Vorschlag verworfen.', 'info');
+    await ladeVorschlaege(box);
   }
 
   // --- Test öffnen ------------------------------------------------------------------------

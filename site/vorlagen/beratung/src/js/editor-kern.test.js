@@ -263,3 +263,26 @@ test('drama: Editor-Felder haben lesbare Labels und decken alle Wächter-Textfel
   assert.ok(felder.some((f) => f.label === 'Stärke „Helfen mit Grenzen“: Anregung'));
   assert.ok(felder.some((f) => f.label === 'Antwort „Nicht beurteilbar“'));
 });
+
+test('entwurfAnsicht: Labels, alt/neu, veraltet; HTML bleibt als Text erhalten', () => {
+  const { e, d } = tests[0];
+  const f = K.felder(d, e);
+  const feld = f.find((x) => x.datei === 'test' && x.pfad === 'questions[0].text');
+  const entwurf = {
+    id: 'x1', testId: e.id, client: { id: 'c', name: 'Claude <b>' }, begruendung: '<img src=x onerror=alert(1)>', erstellt: '2026-12-19T10:00:00.000Z',
+    veraltet: true,
+    aenderungen: [{ datei: 'test', pfad: 'questions[0].text', alt: feld.wert, neu: 'Neu' }, { datei: 'test', pfad: 'gibt.es.nicht', alt: 'a', neu: 'b' }],
+  };
+  const a = K.entwurfAnsicht(entwurf, f);
+  assert.strictEqual(a.id, 'x1');
+  assert.strictEqual(a.clientName, 'Claude <b>');
+  assert.strictEqual(a.begruendung, '<img src=x onerror=alert(1)>');
+  assert.strictEqual(a.veraltet, true);
+  assert.deepStrictEqual(a.zeilen[0], { label: feld.label, alt: feld.wert, neu: 'Neu' });
+  assert.strictEqual(a.zeilen[1].label, 'gibt.es.nicht');
+});
+
+test('entwurfAlsLokal: werte und basis je "datei|pfad" für den lokalen Entwurf', () => {
+  const lokal = K.entwurfAlsLokal({ aenderungen: [{ datei: 'test', pfad: 'questions[0].text', alt: 'A', neu: 'B' }] });
+  assert.deepStrictEqual(lokal, { werte: { 'test|questions[0].text': 'B' }, basis: { 'test|questions[0].text': 'A' } });
+});

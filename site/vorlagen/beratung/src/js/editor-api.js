@@ -65,6 +65,9 @@
       speichern: (testId, aenderungen) => anfrage('POST', 'speichern', { testId, aenderungen }),
       verlauf: (testId) => anfrage('GET', 'verlauf?testId=' + encodeURIComponent(testId)),
       rueckgaengig: (nr) => anfrage('POST', 'rueckgaengig', { nr }),
+      entwuerfe: () => anfrage('GET', 'entwuerfe'),
+      entwurfUebernehmen: (id) => anfrage('POST', 'entwurf-uebernehmen', { id }),
+      entwurfVerwerfen: (id) => anfrage('POST', 'entwurf-verwerfen', { id }),
     };
   }
 
