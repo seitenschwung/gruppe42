@@ -363,3 +363,17 @@ test('Veröffentlichung: nur ja/nein, Konflikt bei falschem Ausgangswert, mindes
   assert.match(e.meldungen[0].meldung, /Mindestens zwei/);
   assert.equal(inh.liste().filter((t) => t.sichtbar).length, 2);
 });
+
+test('pruefeAenderungen: gültig -> leer, ungültig -> Meldung, falsches alt -> konflikt, schreibt nie', () => {
+  const { inh, dataDir } = umgebung();
+  const vorher = frage0(inh);
+  assert.deepEqual(inh.pruefeAenderungen(ID, [aend(inh, 'questions[0].text', 'Neu formuliert')]), []);
+  const ungueltig = inh.pruefeAenderungen(ID, [aend(inh, 'questions[0].text', 'Mit <b>HTML</b>')]);
+  assert.equal(ungueltig.length > 0, true);
+  assert.equal(typeof ungueltig[0].meldung, 'string');
+  const alt = { ...aend(inh, 'questions[0].text', 'Neu'), alt: 'war nie so' };
+  assert.equal(fehlerArt(() => inh.pruefeAenderungen(ID, [alt])).art, 'konflikt');
+  assert.equal(fehlerArt(() => inh.pruefeAenderungen('gibt-es-nicht', [aend(inh, 'questions[0].text', 'x')])).art, 'unbekannt');
+  assert.equal(frage0(inh), vorher);
+  assert.equal(fs.existsSync(path.join(dataDir, 'inhalte.json')), false);
+});

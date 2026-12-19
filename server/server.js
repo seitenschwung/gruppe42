@@ -169,7 +169,8 @@ if (require.main === module) {
   }
   // Editor login (invitation, passkey, session) and the editor API behind it.
   const sitzung = require('./editor-sitzung').createSitzung({ env: process.env });
-  const editorApi = createEditorApi({ env: process.env, inhalte, seiten, sitzung, fetch, log: console.log });
+  const entwuerfe = inhalte ? require('./entwuerfe').createEntwuerfe({ dataDir: pfadeAusEnv(process.env).dataDir, inhalte }) : null;
+  const editorApi = createEditorApi({ env: process.env, inhalte, seiten, sitzung, entwuerfe, fetch, log: console.log });
   const server = createServer({
     root,
     version: process.env.APP_VERSION || 'dev',

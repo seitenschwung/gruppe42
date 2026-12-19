@@ -224,8 +224,8 @@ function createInhalte({ basisDir, dataDir, jetzt = () => new Date() }) {
     return gesperrt(() => uebernehmeGesperrt(testId, aenderungen, wer, extraZeile));
   }
 
-  // Synchron: kein await, daher können zwei Aufrufe im Prozess nicht ineinander laufen.
-  function uebernehmeGesperrt(testId, aenderungen, wer, extraZeile) {
+  // Form, Konflikte und Wächter (Schritte 1-3) ohne zu schreiben -> { t, overlay, echte } oder Fehler.
+  function pruefeVorab(testId, aenderungen) {
     const t = finde(testId);
     if (!Array.isArray(aenderungen) || !aenderungen.length) {
       throw fehler('ungueltig', 'Keine Änderungen', { meldungen: [{ pfad: '', meldung: 'Keine Änderungen' }] });
@@ -270,6 +270,12 @@ function createInhalte({ basisDir, dataDir, jetzt = () => new Date() }) {
       }
     }
     if (meldungen.length) throw fehler('ungueltig', 'Wächter', { meldungen });
+    return { t, overlay, echte };
+  }
+
+  // Synchron: kein await, daher können zwei Aufrufe im Prozess nicht ineinander laufen.
+  function uebernehmeGesperrt(testId, aenderungen, wer, extraZeile) {
+    const { t, overlay, echte } = pruefeVorab(testId, aenderungen);
     // 4) Overlay neu aufbauen: nur Abweichungen von der Basis
     const neuOverlay = kopie(overlay);
     for (const a of echte) {
@@ -318,6 +324,25 @@ function createInhalte({ basisDir, dataDir, jetzt = () => new Date() }) {
     },
     speichere(testId, aenderungen, wer) {
       return uebernehme(testId, aenderungen, wer);
+    },
+    // Aktueller wirksamer Text eines änderbaren Felds (als Text, wie in speichere erwartet) oder null.
+    textAn(testId, datei, pfad) {
+      const t = finde(testId);
+      if (datei !== 'test' && datei !== 'eintrag') return null;
+      const st = editierbar(t, datei, pfad);
+      if (!st) return null;
+      const ist = wirksamMit(t, leseOverlay() || leer());
+      return alsText(datei, pfad, hole(datei === 'test' ? ist.daten : ist.eintrag, st));
+    },
+    // Probelauf von speichere: [] = ok, sonst Meldungen {pfad, meldung}; unbekannt/konflikt werfen. Schreibt nie.
+    pruefeAenderungen(testId, aenderungen) {
+      try {
+        pruefeVorab(testId, aenderungen);
+        return [];
+      } catch (e) {
+        if (e && e.art === 'ungueltig') return e.meldungen;
+        throw e;
+      }
     },
     verlauf(testId, max = 50) {
       finde(testId);
