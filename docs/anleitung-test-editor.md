@@ -58,6 +58,21 @@ steht auf dem Knopf „Noch … Hinweise offen“.
 | Dieser Einladungslink ist ungültig, abgelaufen oder wurde schon verwendet. | Neuen Link bei Seitenschwung anfordern. |
 | Der Editor ist derzeit nicht eingeschaltet / Speichern ist gerade nicht möglich … | Seitenschwung Bescheid geben; Ihr Entwurf bleibt erhalten. |
 
+## Ihre KI als Helferin einbinden (optional)
+Sie können Ihre KI (z. B. Claude) mit dem Editor verbinden. Sie formuliert dann Texte für Sie und legt sie als **Vorschlag** ab.
+Auf der Website erscheint nichts, bis Sie den Vorschlag selbst übernehmen.
+
+**Einmal einrichten**
+1. In Ihrer KI einen „eigenen Connector“ hinzufügen (in Claude: Einstellungen → Connectors → eigenen hinzufügen) mit der Adresse `https://gruppe42.seitenschwung.com/mcp`.
+2. Die KI öffnet den Editor und fragt: „Zugriff für Ihre KI erlauben?“. Melden Sie sich mit Ihrem Passkey an und wählen Sie **Zugriff erlauben**. Erlaubt ist nur: Texte lesen und Vorschläge ablegen.
+
+**Vorschläge prüfen**
+- Im Editor erscheint unter der Testwahl der Bereich **Vorschläge der KI** mit dem alten und neuen Text.
+- **Ansehen und Vorschau** öffnet den Vorschlag im Editor, **Übernehmen** macht ihn sofort live, **Verwerfen** löscht ihn.
+- „Veraltet“ heißt: Der Text wurde inzwischen anders geändert. Bitten Sie die KI dann um einen neuen Vorschlag.
+
+**Zugriff beenden:** Schreiben Sie an Seitenschwung; der Zugriff wird entfernt und ist sofort gesperrt. Die KI darf Tests weder veröffentlichen noch zurückziehen.
+
 ## Was hier nicht geht
 Fragen hinzufügen oder entfernen, die Auswertung oder die Stufengrenzen ändern, den Namen und Titel eines Tests ändern, Bilder tauschen oder
 neue Tests anlegen ist im Editor nicht möglich. Schreiben Sie dafür bitte an Seitenschwung.
