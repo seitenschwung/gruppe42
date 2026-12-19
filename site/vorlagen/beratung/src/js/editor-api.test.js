@@ -114,3 +114,31 @@ test('fetch_festgehalten: spätere Änderung an globalThis.fetch wirkt nicht', a
   try { await api.stand(); } finally { globalThis.fetch = vorher; }
   assert.strictEqual(m.aufrufe.length, 1);
 });
+
+test('entwuerfe: GET entwuerfe, POST entwurf-uebernehmen und entwurf-verwerfen mit id', async () => {
+  const m = mock(200, { entwuerfe: [] });
+  const api = A.erstelle(m.fn);
+  await api.entwuerfe();
+  await api.entwurfUebernehmen('abc');
+  await api.entwurfVerwerfen('abc');
+  const [liste, ueber, verw] = m.aufrufe;
+  assert.strictEqual(liste.url, '/api/editor/entwuerfe');
+  assert.strictEqual(liste.init.method, 'GET');
+  assert.strictEqual(ueber.url, '/api/editor/entwurf-uebernehmen');
+  assert.deepStrictEqual(JSON.parse(ueber.init.body), { id: 'abc' });
+  assert.strictEqual(verw.url, '/api/editor/entwurf-verwerfen');
+  assert.deepStrictEqual(JSON.parse(verw.init.body), { id: 'abc' });
+  for (const a of m.aufrufe) assert.strictEqual(a.init.headers['X-G42-Editor'], '1');
+});
+
+test('freigabe: GET freigabe?id= und POST freigabe-entscheiden mit id und erlauben', async () => {
+  const m = mock(200, { clientName: 'Claude', weiterleitung: 'claude.ai', scope: 'entwuerfe' });
+  const api = A.erstelle(m.fn);
+  await api.freigabeInfo('a b');
+  await api.freigabeEntscheiden('abc', true);
+  const [info, entsch] = m.aufrufe;
+  assert.strictEqual(info.url, '/api/editor/freigabe?id=a%20b');
+  assert.strictEqual(info.init.method, 'GET');
+  assert.strictEqual(entsch.url, '/api/editor/freigabe-entscheiden');
+  assert.deepStrictEqual(JSON.parse(entsch.init.body), { id: 'abc', erlauben: true });
+});

@@ -12,6 +12,8 @@ const { createSitzung } = require('./editor-sitzung');
 const { createInhalte } = require('./inhalte');
 const { createSeiten } = require('./seiten');
 const { createEditorApi } = require('./editor-api');
+const { createEntwuerfe } = require('./entwuerfe');
+const { createOauth } = require('./oauth');
 const { neuerAuthenticator } = require('./passkey-testhilfe');
 const Testseite = require('../site/lib/testseite.js');
 
@@ -56,7 +58,7 @@ function anfrage(base, ip, methode, pfad, body, extra = {}) {
 }
 
 // Eine vollständige Umgebung: Basis-Kopie, Datenverzeichnis, echter Server, angemeldete Sitzung.
-async function starte({ env = ENV, vorher, meldung, distDir = dist } = {}) {
+async function starte({ env = ENV, vorher, meldung, distDir = dist, ohneEntwuerfe = false, ohneOauth = false } = {}) {
   const n = zaehler++;
   const basisDir = path.join(tmp, 'basis' + n);
   fs.cpSync(FIXTURE, basisDir, { recursive: true });
@@ -70,13 +72,15 @@ async function starte({ env = ENV, vorher, meldung, distDir = dist } = {}) {
   const sitzung = createSitzung({ env, dataDir });
   const e = { ...env };
   if (meldung) e.EDITOR_MELDUNG_URL = meldung;
-  const api = createEditorApi({ env: e, inhalte, seiten, sitzung, log });
-  const server = createServer({ root: distDir, version: 't', log, seiten, api: { routes: { ...sitzung.routes, ...api.routes } } });
+  const entwuerfe = ohneEntwuerfe ? null : createEntwuerfe({ dataDir, inhalte });
+  const oauth = ohneOauth ? null : createOauth({ env: e, dataDir });
+  const api = createEditorApi({ env: e, inhalte, seiten, sitzung, entwuerfe, oauth, log });
+  const server = createServer({ root: distDir, version: 't', log, seiten, api: { routes: { ...sitzung.routes, ...api.routes, ...(oauth ? oauth.routes : {}) } } });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   const ip = `10.1.0.${++ipZaehler}`;
   const s = {
-    base, dataDir, basisDir, inhalte, lines, ip,
+    base, dataDir, basisDir, inhalte, entwuerfe, oauth, lines, ip,
     get: (p, extra) => anfrage(base, ip, 'GET', p, undefined, extra),
     post: (p, b, extra) => anfrage(base, ip, 'POST', p, b, extra),
     stop: () => new Promise((r) => server.close(r)),
@@ -524,4 +528,106 @@ test('GET verlauf ohne Sitzung: 401 mit Body', async () => {
     assert.strictEqual(r.status, 401);
     assert.deepStrictEqual(r.json, { error: 'anmeldung' });
   } finally { await s.stop(); }
+});
+
+const CLIENT = { id: 'client-a', name: 'Claude' };
+const entwurf = (s, neu = 'Vorschlag der KI') => s.entwuerfe.anlegen({ testId: ID, aenderungen: [{ datei: 'test', pfad: 'questions[0].text', neu }], begruendung: 'kürzer', client: CLIENT });
+
+test('Entwürfe: ohne Sitzung 401, ohne Header 403', async () => {
+  const s = await starte();
+  try {
+    assert.deepStrictEqual((await s.get('/api/editor/entwuerfe')).json, { error: 'anmeldung' });
+    for (const p of ['/api/editor/entwurf-uebernehmen', '/api/editor/entwurf-verwerfen']) {
+      assert.strictEqual((await s.post(p, { id: 'x' })).status, 401, p);
+      assert.strictEqual((await s.post(p, { id: 'x' }, { Origin: 'https://boese.test' })).status, 403, p);
+    }
+  } finally { await s.stop(); }
+});
+
+test('Entwürfe: Liste, Übernehmen (wer mit Client), Verwerfen, 404, 409, 400', async () => {
+  await mitUmgebung(async (s) => {
+    const a = entwurf(s);
+    const liste = await getA(s, '/api/editor/entwuerfe');
+    assert.strictEqual(liste.status, 200);
+    assert.strictEqual(liste.json.entwuerfe.length, 1);
+    assert.strictEqual(liste.json.entwuerfe[0].id, a.id);
+    assert.strictEqual(liste.json.entwuerfe[0].veraltet, false);
+    assert.strictEqual(liste.json.entwuerfe[0].client.name, 'Claude');
+
+    assert.strictEqual((await postA(s, '/api/editor/entwurf-uebernehmen', { id: 5 })).status, 400);
+    assert.strictEqual((await postA(s, '/api/editor/entwurf-uebernehmen', { id: 'gibt-es-nicht' })).status, 404);
+    const ok = await postA(s, '/api/editor/entwurf-uebernehmen', { id: a.id });
+    assert.strictEqual(ok.status, 200, ok.text);
+    assert.strictEqual(ok.json.live, true);
+    assert.strictEqual(alt(s, 'questions[0].text'), 'Vorschlag der KI');
+    assert.strictEqual(s.inhalte.verlauf(ID)[0].wer, 'Ingrid (Vorschlag von KI-Client Claude)');
+    assert.strictEqual((await getA(s, '/api/editor/entwuerfe')).json.entwuerfe.length, 0);
+
+    const b = entwurf(s, 'Zweiter Vorschlag');
+    s.inhalte.speichere(ID, [aend(s, 'questions[0].text', 'Direkt im Editor')], 'Ingrid');
+    assert.strictEqual((await getA(s, '/api/editor/entwuerfe')).json.entwuerfe[0].veraltet, true);
+    assert.strictEqual((await postA(s, '/api/editor/entwurf-uebernehmen', { id: b.id })).status, 409);
+
+    assert.strictEqual((await postA(s, '/api/editor/entwurf-verwerfen', { id: b.id })).status, 200);
+    assert.strictEqual((await postA(s, '/api/editor/entwurf-verwerfen', { id: b.id })).status, 404);
+    assert.strictEqual(alt(s, 'questions[0].text'), 'Direkt im Editor');
+  });
+});
+
+test('Entwürfe: ohne Entwurfsspeicher 503 grund entwuerfe_aus', async () => {
+  await mitUmgebung(async (s) => {
+    assert.deepStrictEqual((await getA(s, '/api/editor/entwuerfe')).json, { error: 'editor_aus', grund: 'entwuerfe_aus' });
+    assert.strictEqual((await postA(s, '/api/editor/entwurf-verwerfen', { id: 'x' })).status, 503);
+    assert.strictEqual((await getA(s, '/api/editor/stand')).status, 200);
+  }, { ohneEntwuerfe: true });
+});
+
+const REDIRECT = 'https://claude.ai/api/mcp/auth_callback';
+async function freigabeAnfrage(s, state = 'zustand') {
+  const reg = await s.post('/oauth/register', { client_name: 'Claude <b>', redirect_uris: [REDIRECT] });
+  assert.strictEqual(reg.status, 201, reg.text);
+  const challenge = crypto.createHash('sha256').update('v'.repeat(43)).digest('base64url');
+  const q = new URLSearchParams({ response_type: 'code', client_id: reg.json.client_id, redirect_uri: REDIRECT, code_challenge: challenge, code_challenge_method: 'S256', state });
+  const a = await s.get('/oauth/authorize?' + q);
+  assert.strictEqual(a.status, 302);
+  return new URL(a.headers.location).hash.replace('#freigabe=', '');
+}
+
+test('Freigabe: ohne Sitzung 401, ohne Header/Origin 403', async () => {
+  const s = await starte();
+  try {
+    assert.strictEqual((await s.get('/api/editor/freigabe?id=x')).status, 401);
+    assert.strictEqual((await s.post('/api/editor/freigabe-entscheiden', { id: 'x', erlauben: true })).status, 401);
+    assert.strictEqual((await s.post('/api/editor/freigabe-entscheiden', { id: 'x', erlauben: true }, { Origin: 'https://boese.test' })).status, 403);
+  } finally { await s.stop(); }
+});
+
+test('Freigabe: Info, Erlauben (einmalig, redirect mit code), Ablehnen, 404, 400', async () => {
+  await mitUmgebung(async (s) => {
+    const id = await freigabeAnfrage(s);
+    assert.strictEqual((await getA(s, '/api/editor/freigabe?id=gibt-es-nicht')).status, 404);
+    assert.strictEqual((await getA(s, '/api/editor/freigabe')).status, 400);
+    const info = await getA(s, '/api/editor/freigabe?id=' + id);
+    assert.deepStrictEqual(info.json, { clientName: 'Claude <b>', weiterleitung: 'claude.ai', scope: 'entwuerfe' });
+
+    assert.strictEqual((await postA(s, '/api/editor/freigabe-entscheiden', { id, erlauben: 'ja' })).status, 400);
+    assert.strictEqual((await postA(s, '/api/editor/freigabe-entscheiden', { id: 5, erlauben: true })).status, 400);
+    const ok = await postA(s, '/api/editor/freigabe-entscheiden', { id, erlauben: true });
+    assert.strictEqual(ok.status, 200, ok.text);
+    const u = new URL(ok.json.redirect);
+    assert.strictEqual(u.origin + u.pathname, REDIRECT);
+    assert.ok(u.searchParams.get('code'));
+    assert.strictEqual(u.searchParams.get('state'), 'zustand');
+    assert.strictEqual((await postA(s, '/api/editor/freigabe-entscheiden', { id, erlauben: true })).status, 404);
+
+    const id2 = await freigabeAnfrage(s, 'z2');
+    const nein = await postA(s, '/api/editor/freigabe-entscheiden', { id: id2, erlauben: false });
+    assert.strictEqual(new URL(nein.json.redirect).searchParams.get('error'), 'access_denied');
+  });
+});
+
+test('Freigabe: ohne OAuth 503 grund oauth_aus', async () => {
+  await mitUmgebung(async (s) => {
+    assert.deepStrictEqual((await getA(s, '/api/editor/freigabe?id=x')).json, { error: 'editor_aus', grund: 'oauth_aus' });
+  }, { ohneOauth: true });
 });

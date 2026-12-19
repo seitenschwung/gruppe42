@@ -205,7 +205,69 @@
           knopf('Bearbeiten', 'knopf-dunkel', () => { meldung(''); oeffneTest(x.id); }, { 'aria-label': 'Bearbeiten: ' + x.titel }),
           knopf('Verlauf', 'knopf-rand', () => zeigeVerlauf(x.id).catch(fehler), { 'aria-label': 'Verlauf: ' + x.titel })))));
     });
-    ansicht(kopfleiste(), el('h2', { text: 'Welchen Test möchten Sie bearbeiten?' }), liste);
+    const vorschlaege = el('section', { klasse: 'ed-vorschlaege', 'aria-live': 'polite' });
+    ansicht(kopfleiste(), el('h2', { text: 'Welchen Test möchten Sie bearbeiten?' }), liste, vorschlaege);
+    ladeVorschlaege(vorschlaege).catch(fehler);
+  }
+
+  // --- Vorschläge der KI (Entwürfe vom MCP-Connector) ---------------------------------------
+  // Die KI legt nur Entwürfe an; live geht ein Vorschlag erst hier mit „Übernehmen“ (Sitzung + Passkey).
+  // Alle Texte daraus nur per textContent. Ist der Bereich serverseitig aus (503) oder leer, bleibt er unsichtbar.
+  async function ladeVorschlaege(box) {
+    let r;
+    try { r = await api.entwuerfe(); } catch (e) { if (e && e.art === 'anmeldung') throw e; return box.replaceChildren(); }
+    const liste = Array.isArray(r.entwuerfe) ? r.entwuerfe : [];
+    if (!liste.length) return box.replaceChildren();
+    const eintraege = el('ul', { klasse: 'karten ed-wahl' });
+    liste.forEach((e) => {
+      const x = stand.tests.find((y) => y.id === e.testId);
+      if (!x) return;
+      const a = K.entwurfAnsicht(e, K.felder(x.daten, x.eintrag));
+      const knoepfe = () => [ansehen, uebernehmen, verwerfen].filter((b) => !b.disabled);
+      const ansehen = knopf('Ansehen und Vorschau', 'knopf-rand', () => ansehenVorschlag(e, x), { 'aria-label': 'Vorschlag ansehen: ' + x.titel });
+      const uebernehmen = knopf('Übernehmen', 'knopf-dunkel', () => gesperrt(knoepfe(), () => uebernehmeVorschlag(a, x)).catch(fehler),
+        { 'aria-label': 'Vorschlag übernehmen: ' + x.titel, disabled: a.veraltet });
+      const verwerfen = knopf('Verwerfen', 'knopf-rand', () => gesperrt(knoepfe(), () => verwirfVorschlag(a, box)).catch(fehler),
+        { 'aria-label': 'Vorschlag verwerfen: ' + x.titel });
+      eintraege.append(el('li', { klasse: 'karte' }, el('div', { klasse: 'karte-inhalt' },
+        el('ul', { klasse: 'schlagworte' }, el('li', { text: 'Vorschlag von ' + a.clientName }), a.veraltet && el('li', { text: 'Veraltet: Text wurde inzwischen geändert' })),
+        el('h3', { text: x.titel }),
+        a.begruendung && el('p', { text: a.begruendung }),
+        el('ul', { klasse: 'ed-liste' }, ...a.zeilen.map((z) => altNeu({ label: z.label }, z.alt, z.neu))),
+        el('div', { klasse: 'knoepfe' }, ansehen, uebernehmen, verwerfen))));
+    });
+    box.replaceChildren(el('h2', { text: 'Vorschläge der KI' }),
+      el('p', { klasse: 'ed-leise', text: 'Ihre KI hat diese Änderungen vorgeschlagen. Sie sind noch nicht auf der Website. Schauen Sie sich den Vorschlag an und übernehmen Sie ihn nur, wenn er passt.' }),
+      eintraege);
+  }
+
+  // Lädt den Vorschlag als lokalen Entwurf in den Editor (mit Vorschau); eigener, ungespeicherter Entwurf geht nicht verloren.
+  function ansehenVorschlag(e, x) {
+    if (leseEntwurf(x.id)) {
+      return meldung('Für „' + x.titel + '“ gibt es hier schon einen eigenen, ungespeicherten Entwurf. Bitte speichern oder verwerfen Sie ihn zuerst.', 'fehler');
+    }
+    try { localStorage.setItem(SPEICHER + x.id, JSON.stringify(K.entwurfAlsLokal(e))); } catch (err) { /* privater Modus */ }
+    oeffneTest(x.id, ['Der Vorschlag der KI ist geladen. Prüfen Sie die Vorschau; erst „Speichern und veröffentlichen“ macht ihn live.'], undefined, { art: 'info' });
+  }
+
+  async function uebernehmeVorschlag(a, x) {
+    let r;
+    try {
+      r = await api.entwurfUebernehmen(a.id);
+    } catch (e) {
+      if (e.art === 'konflikt') { zeigeTestwahl(); return meldung('Nicht übernommen: Der Text wurde inzwischen geändert. Der Vorschlag ist veraltet.', 'fehler'); }
+      if (e.art === 'ungueltig') return meldung('Nicht übernommen: Der Vorschlag ist nach den aktuellen Regeln nicht mehr gültig.', 'fehler');
+      if (e.art === 'unbekannt') { zeigeTestwahl(); return meldung('Dieser Vorschlag existiert nicht mehr.', 'fehler'); }
+      throw e;
+    }
+    loescheEntwurf(x.id);
+    await nachErfolg(x.id, r.live === true, 'Vorschlag übernommen');
+  }
+
+  async function verwirfVorschlag(a, box) {
+    try { await api.entwurfVerwerfen(a.id); } catch (e) { if (e.art !== 'unbekannt') throw e; }
+    meldung('Vorschlag verworfen.', 'info');
+    await ladeVorschlaege(box);
   }
 
   // --- Test öffnen ------------------------------------------------------------------------
@@ -798,11 +860,44 @@
     await ladeStand();
     meldung(text || '', 'info');
     zeigeTestwahl();
+    if (freigabeId) { const id = freigabeId; freigabeId = null; zeigeFreigabe(id).catch(fehler); }
+  }
+
+  // --- Freigabe eines KI-Zugriffs (OAuth) -------------------------------------------------------
+  // Die KI hat per Link hierher geleitet (/editor/#freigabe=<id>). Erst nach Anmeldung (Passkey) entscheidet die Person.
+  // Den Weiterleitungsort liefert allein der Server; hier nur http(s) zulassen.
+  const weiterleitungOk = (u) => typeof u === 'string' && /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/])/.test(u);
+  async function zeigeFreigabe(id) {
+    let info;
+    try { info = await api.freigabeInfo(id); } catch (e) {
+      if (e && e.art === 'unbekannt') return meldung('Diese Anfrage ist abgelaufen oder wurde schon beantwortet. Bitte starten Sie die Verbindung in Ihrer KI noch einmal.', 'fehler');
+      throw e;
+    }
+    const entscheide = async (erlauben) => {
+      let r;
+      try { r = await api.freigabeEntscheiden(id, erlauben); } catch (e) {
+        if (e && e.art === 'unbekannt') return meldung('Diese Anfrage ist abgelaufen oder wurde schon beantwortet.', 'fehler');
+        throw e;
+      }
+      if (!weiterleitungOk(r.redirect)) return meldung('Die Weiterleitung zur KI ist nicht möglich.', 'fehler');
+      location.assign(r.redirect);
+    };
+    const erlauben = knopf('Zugriff erlauben', 'knopf-dunkel', () => gesperrt([erlauben, ablehnen], () => entscheide(true)).catch(fehler));
+    const ablehnen = knopf('Ablehnen', 'knopf-rand', () => gesperrt([erlauben, ablehnen], () => entscheide(false)).catch(fehler));
+    ansicht(kopfleiste(),
+      el('h2', { text: 'Zugriff für Ihre KI erlauben?' }),
+      el('p', {}, 'Ein KI-Dienst möchte sich mit dieser Website verbinden. Prüfen Sie, ob Sie diese Verbindung gerade selbst gestartet haben.'),
+      el('dl', { klasse: 'ed-fest' },
+        el('dt', { text: 'Name laut Dienst' }), el('dd', { text: info.clientName }),
+        el('dt', { text: 'Danach weiter zu' }), el('dd', { text: info.weiterleitung })),
+      el('p', { text: 'Erlaubt ist nur: Texte der Selbsttests lesen und Änderungen als Vorschlag ablegen. Auf der Website erscheint erst etwas, wenn Sie einen Vorschlag hier im Editor selbst übernehmen.' }),
+      el('div', { klasse: 'knoepfe' }, erlauben, ablehnen));
   }
 
   // Einladung: Fragment sofort entfernen (Code nur in einer Variablen). Sonst: besteht schon eine Sitzung?
   const frag = new URLSearchParams(location.hash.slice(1));
   const einladung = frag.get('einladung');
+  let freigabeId = /^[A-Za-z0-9_-]{20,64}$/.test(frag.get('freigabe') || '') ? frag.get('freigabe') : null;
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   if (einladung) {
     zeigeEinrichten(einladung);

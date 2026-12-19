@@ -363,3 +363,29 @@ test('Veröffentlichung: nur ja/nein, Konflikt bei falschem Ausgangswert, mindes
   assert.match(e.meldungen[0].meldung, /Mindestens zwei/);
   assert.equal(inh.liste().filter((t) => t.sichtbar).length, 2);
 });
+
+test('pruefeAenderungen: gültig -> leer, ungültig -> Meldung, falsches alt -> konflikt, schreibt nie', () => {
+  const { inh, dataDir } = umgebung();
+  const vorher = frage0(inh);
+  assert.deepEqual(inh.pruefeAenderungen(ID, [aend(inh, 'questions[0].text', 'Neu formuliert')]), []);
+  const ungueltig = inh.pruefeAenderungen(ID, [aend(inh, 'questions[0].text', 'Mit <b>HTML</b>')]);
+  assert.equal(ungueltig.length > 0, true);
+  assert.equal(typeof ungueltig[0].meldung, 'string');
+  const alt = { ...aend(inh, 'questions[0].text', 'Neu'), alt: 'war nie so' };
+  assert.equal(fehlerArt(() => inh.pruefeAenderungen(ID, [alt])).art, 'konflikt');
+  assert.equal(fehlerArt(() => inh.pruefeAenderungen('gibt-es-nicht', [aend(inh, 'questions[0].text', 'x')])).art, 'unbekannt');
+  assert.equal(frage0(inh), vorher);
+  assert.equal(fs.existsSync(path.join(dataDir, 'inhalte.json')), false);
+});
+
+test('felder: alle änderbaren Textfelder mit wirksamem Text, ohne feste Felder', () => {
+  const { inh } = umgebung();
+  const f = inh.felder(ID);
+  assert.deepEqual(f.find((x) => x.pfad === 'questions[0].text'), { datei: 'test', pfad: 'questions[0].text', text: frage0(inh) });
+  assert.equal(f.some((x) => x.pfad === 'name' || x.pfad === 'id'), false);
+  assert.equal(f.every((x) => (x.datei === 'test' || x.datei === 'eintrag') && typeof x.text === 'string'), true);
+  assert.equal(new Set(f.map((x) => x.datei + '|' + x.pfad)).size, f.length);
+  inh.speichere(ID, [aend(inh, 'questions[0].text', 'Geändert')], 'Ingrid');
+  assert.equal(inh.felder(ID).find((x) => x.pfad === 'questions[0].text').text, 'Geändert');
+  assert.equal(fehlerArt(() => inh.felder('gibt-es-nicht')).art, 'unbekannt');
+});

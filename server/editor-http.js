@@ -31,15 +31,15 @@ function leseJson(req, max) {
   });
 }
 
-// limited(ip) zählt einen Zugriff und sagt, ob das Limit pro Minute überschritten ist.
-function createLimiter(limit, now) {
+// limited(ip) zählt einen Zugriff und sagt, ob das Limit im Zeitfenster (Standard: eine Minute) überschritten ist.
+function createLimiter(limit, now, fenster = 60_000) {
   const hits = new Map(); // ip -> [timestamps]
   return function limited(ip) {
     const t = now();
-    const list = (hits.get(ip) || []).filter((x) => t - x < 60_000);
+    const list = (hits.get(ip) || []).filter((x) => t - x < fenster);
     list.push(t);
     hits.set(ip, list);
-    if (hits.size > 5000) for (const [k, v] of hits) if (t - v[v.length - 1] > 60_000) hits.delete(k);
+    if (hits.size > 5000) for (const [k, v] of hits) if (t - v[v.length - 1] > fenster) hits.delete(k);
     return list.length > limit;
   };
 }

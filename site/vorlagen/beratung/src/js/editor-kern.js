@@ -234,6 +234,30 @@
     return { daten, angewendet, verworfen };
   }
 
+  // Ein KI-Entwurf vom Server für die Anzeige: Label je Feld, alt/neu. Alles bleibt Text (Anzeige nur per textContent).
+  function entwurfAnsicht(entwurf, felderListe) {
+    const aend = Array.isArray(entwurf.aenderungen) ? entwurf.aenderungen : [];
+    return {
+      id: entwurf.id,
+      testId: entwurf.testId,
+      clientName: (entwurf.client && entwurf.client.name) || 'KI',
+      begruendung: typeof entwurf.begruendung === 'string' ? entwurf.begruendung : '',
+      erstellt: entwurf.erstellt,
+      veraltet: entwurf.veraltet === true,
+      zeilen: aend.map((a) => {
+        const f = felderListe.find((x) => x.datei === a.datei && x.pfad === a.pfad);
+        return { label: f ? f.label : a.pfad, alt: a.alt, neu: a.neu };
+      }),
+    };
+  }
+
+  // Entwurf als lokalen Browser-Entwurf ({werte, basis}, Schlüssel "datei|pfad"): zum Ansehen mit Vorschau im Editor.
+  function entwurfAlsLokal(entwurf) {
+    const werte = {}, basis = {};
+    for (const a of entwurf.aenderungen) { werte[a.datei + '|' + a.pfad] = a.neu; basis[a.datei + '|' + a.pfad] = a.alt; }
+    return { werte, basis };
+  }
+
   // Meldung nach Speichern/Rückgängig. live:false heißt: gespeichert, aber die öffentliche Seite zeigt noch den alten Text.
   function erfolgText(vorne, live) {
     return live ? vorne + '. Ist live.' : vorne + ', aber die Website zeigt noch den alten Text. Bitte wenden Sie sich an Seitenschwung.';
@@ -263,5 +287,5 @@
       : 'Der Editor ist gerade nicht verfügbar. Bitte versuchen Sie es in ein paar Minuten erneut.';
   }
 
-  return { felder, setze, aenderungen, entwurfAnwenden, zeilen, passt, erfolgText, ordneMeldungen, ausText };
+  return { felder, setze, aenderungen, entwurfAnwenden, entwurfAnsicht, entwurfAlsLokal, zeilen, passt, erfolgText, ordneMeldungen, ausText };
 });
