@@ -861,8 +861,7 @@ ${demo || noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
 ${seitenUrl ? `<link rel="canonical" href="${esc(seitenUrl)}">` : ''}
 <meta name="theme-color" content="#FFFBF5">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/raleway-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${zusatzHead}
 ${og}
 <meta name="twitter:card" content="summary_large_image">

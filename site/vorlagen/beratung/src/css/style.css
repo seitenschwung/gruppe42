@@ -1,9 +1,9 @@
 /* Beratung-Vorlage – klar, warm, professionell. Honiggelb, Creme, Espresso, Waldgrün.
-   Schriften: Newsreader (Überschriften), Figtree (Text), beide selbst gehostet (SIL OFL). */
+   Schrift: Raleway (Titel Fein 200, Text Leicht 300), selbst gehostet (SIL OFL). */
 
-@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-wght-normal.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin-wght-italic.woff2") format("woff2"); font-weight: 400 600; font-style: italic; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Raleway"; src: url("fonts/raleway-latin-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Raleway"; src: url("fonts/raleway-latin-wght-italic.woff2") format("woff2"); font-weight: 200 700; font-style: italic; font-display: swap; }
+
 
 :root {
   --honig: #F2B33D;
@@ -20,8 +20,10 @@
   --salbei-2: #B5C4B9;
   --linie: #EADFCF;
   --linie-2: #E0D2BE;
-  --titel: "Newsreader", Georgia, serif;
-  --text: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --titel: "Raleway", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --text: "Raleway", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --fein: 200;
+  --leicht: 300;
   --breite: 1200px;
   --rand: clamp(20px, 5vw, 64px);
   --abstand: clamp(64px, 8vw, 112px);
@@ -30,7 +32,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--creme); color: var(--espresso); font-family: var(--text); font-size: 17px; line-height: 1.65; }
+body { margin: 0; background: var(--creme); color: var(--espresso); font-family: var(--text); font-weight: var(--leicht); font-size: 17px; line-height: 1.65; }
 img { max-width: 100%; height: auto; display: block; }
 picture { display: contents; }
 a { color: var(--espresso); text-underline-offset: 4px; }
@@ -45,7 +47,7 @@ em { font-style: italic; color: var(--terrakotta); }
 .abschnitt { padding-block: var(--abstand); }
 .sand { background: var(--sand); }
 .kicker { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--terrakotta); margin-bottom: 14px; }
-.titel-gross, .titel { font-family: var(--titel); font-weight: 400; letter-spacing: -.01em; }
+.titel-gross, .titel { font-family: var(--titel); font-weight: var(--fein); letter-spacing: -.01em; }
 .titel { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.08; }
 .leise { color: var(--text-2); }
 .kopfzeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 48px; }
@@ -89,13 +91,13 @@ em { font-style: italic; color: var(--terrakotta); }
 .hero-text { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 64px; padding-block: clamp(48px, 8vw, 112px) clamp(36px, 5vw, 64px); }
 .hero-text > div:first-child { flex: 2 1 560px; min-width: 0; }
 .hero-text > div:last-child { flex: 1 1 300px; min-width: 0; max-width: 420px; }
-.hero h1 { font-family: var(--titel); font-weight: 400; font-size: clamp(46px, 7.2vw, 100px); line-height: 1; letter-spacing: -.02em; }
+.hero h1 { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(46px, 7.2vw, 100px); line-height: 1; letter-spacing: -.02em; }
 .hero-lead { font-size: 18px; color: var(--text-2); margin-bottom: 28px; }
 .hero-bild { max-width: 1360px; margin: 0 auto; padding-inline: clamp(12px, 3vw, 40px); }
 .hero-bild img { width: 100%; height: clamp(300px, 46vw, 640px); object-fit: cover; border-radius: 32px; }
 .zahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid var(--linie); margin-top: 48px; list-style: none; padding: 0; }
 .zahlen li { padding: 24px 24px 0 0; }
-.zahlen strong { display: block; font-family: var(--titel); font-weight: 400; font-size: 44px; line-height: 1; }
+.zahlen strong { display: block; font-family: var(--titel); font-weight: var(--fein); font-size: 44px; line-height: 1; }
 .zahlen span { display: block; margin-top: 6px; font-size: 14px; color: var(--stein); }
 
 /* Referenzen */
@@ -109,7 +111,7 @@ em { font-style: italic; color: var(--terrakotta); }
 .haltung .container { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-end; }
 .haltung .kicker { color: var(--honig); }
 .haltung-zitat { flex: 2 1 520px; min-width: 0; }
-.haltung-zitat p:not(.kicker) { font-family: var(--titel); font-size: clamp(32px, 4.2vw, 54px); line-height: 1.12; }
+.haltung-zitat p:not(.kicker) { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(32px, 4.2vw, 54px); line-height: 1.12; }
 .haltung-zitat em { color: var(--honig); }
 .haltung-neben { flex: 1 1 300px; min-width: 0; color: var(--salbei); }
 
@@ -126,7 +128,7 @@ em { font-style: italic; color: var(--terrakotta); }
 .zeitleiste li::before { content: ""; position: absolute; left: -7px; top: 10px; width: 12px; height: 12px; border-radius: 999px; background: var(--linie-2); }
 .zeitleiste li.hervor::before { left: -9px; top: 8px; width: 16px; height: 16px; background: var(--honig); }
 .zeitleiste li:last-child::before { left: -9px; top: 8px; width: 16px; height: 16px; background: var(--wald); }
-.zeitleiste-jahr { flex: 0 0 96px; font-family: var(--titel); font-size: 34px; line-height: 1.1; color: var(--terrakotta); }
+.zeitleiste-jahr { flex: 0 0 96px; font-family: var(--titel); font-weight: var(--fein); font-size: 34px; line-height: 1.1; color: var(--terrakotta); }
 .zeitleiste li:last-child .zeitleiste-jahr { color: var(--wald); }
 .zeitleiste-text { flex: 1 1 260px; min-width: 0; }
 .zeitleiste-text strong { display: block; font-size: 18px; }
@@ -148,7 +150,7 @@ em { font-style: italic; color: var(--terrakotta); }
 .zielgruppe a { display: flex; flex-direction: column; gap: 14px; padding: 28px 0 32px; text-decoration: none; color: var(--espresso); border-bottom: 1px solid var(--linie); height: 100%; }
 .zielgruppe img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
 .zielgruppe-titel { font-size: 20px; font-weight: 700; }
-.zielgruppe-teaser { font-family: var(--titel); font-size: 24px; line-height: 1.2; color: var(--text-2); }
+.zielgruppe-teaser { font-family: var(--titel); font-weight: var(--fein); font-size: 24px; line-height: 1.2; color: var(--text-2); }
 .zielgruppe-info { font-size: 14px; color: var(--stein); }
 .zielgruppe a:hover .zielgruppe-titel { color: var(--terrakotta); }
 .plakette { align-self: flex-start; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--honig); color: var(--espresso); }
@@ -164,7 +166,7 @@ em { font-style: italic; color: var(--terrakotta); }
 /* Stimmen */
 .stimmen { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
 .stimme-haupt { flex: 3 1 520px; min-width: 0; }
-.stimme-haupt blockquote { font-family: var(--titel); font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; }
+.stimme-haupt blockquote { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; }
 .stimme-weitere { flex: 2 1 340px; min-width: 0; display: grid; gap: 16px; }
 .stimme-karte { padding: 24px; border-radius: 20px; background: var(--sand); }
 .stimme-karte blockquote { font-size: 16px; line-height: 1.6; }
@@ -189,7 +191,7 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .kontaktband { background: var(--honig); }
 .kontaktband .container { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center; justify-content: space-between; }
 .kontaktband-text { flex: 2 1 480px; min-width: 0; }
-.kontaktband h2 { font-family: var(--titel); font-weight: 400; font-size: clamp(36px, 5vw, 62px); line-height: 1.04; }
+.kontaktband h2 { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(36px, 5vw, 62px); line-height: 1.04; }
 .kontaktband h2 em { color: var(--espresso); }
 .kontaktband p { margin-top: 18px; max-width: 560px; font-size: 18px; }
 .kontaktband .knoepfe { flex: 1 1 260px; min-width: 0; flex-direction: column; }
@@ -203,7 +205,7 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .brotkrumen a { color: var(--stein); }
 .seitenkopf-inhalt { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; padding-bottom: clamp(56px, 7vw, 88px); }
 .seitenkopf-text { flex: 2 1 520px; min-width: 0; }
-.seitenkopf h1 { font-family: var(--titel); font-weight: 400; font-size: clamp(42px, 5.6vw, 74px); line-height: 1.04; letter-spacing: -.01em; }
+.seitenkopf h1 { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(42px, 5.6vw, 74px); line-height: 1.04; letter-spacing: -.01em; }
 .seitenkopf-text > p:last-child { margin-top: 28px; max-width: 620px; font-size: clamp(18px, 1.6vw, 20px); color: var(--text-2); }
 .seitenkopf-bild { flex: 1 1 360px; min-width: 0; position: relative; padding: 0 0 24px 24px; }
 .seitenkopf-bild::before { content: ""; position: absolute; left: 0; bottom: 0; width: 60%; height: 70%; border-radius: 28px; background: var(--honig); }
@@ -222,24 +224,24 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .workshop-fuss { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--linie); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
 .workshop-fuss span { color: var(--stein); }
 .foerderung { display: flex; gap: 16px; align-items: center; margin-top: 32px; padding: 18px 22px; border-radius: 16px; background: var(--honig-hell); }
-.foerderung strong { font-family: var(--titel); font-weight: 400; font-size: 34px; line-height: 1; white-space: nowrap; }
+.foerderung strong { font-family: var(--titel); font-weight: var(--fein); font-size: 34px; line-height: 1; white-space: nowrap; }
 .rahmen { background: var(--wald); color: #fff; }
 .rahmen .titel em { color: var(--honig); }
 .rahmen ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; list-style: none; padding: 0; margin-top: 40px; }
 .rahmen li { border-top: 2px solid var(--honig); padding-top: 18px; color: var(--salbei); }
 .rahmen strong { display: block; font-size: 18px; color: #fff; margin-bottom: 8px; }
-.zitat-gross blockquote { max-width: 900px; font-family: var(--titel); font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; }
+.zitat-gross blockquote { max-width: 900px; font-family: var(--titel); font-weight: var(--fein); font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; }
 .abschnitte { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; list-style: none; padding: 0; counter-reset: abschnitt; }
 .abschnitte li { padding: 28px; border-radius: 24px; background: var(--creme); border: 1px solid var(--linie); counter-increment: abschnitt; }
-.abschnitte li::before { content: "0" counter(abschnitt); display: block; font-family: var(--titel); font-size: 34px; color: var(--terrakotta); margin-bottom: 8px; }
+.abschnitte li::before { content: "0" counter(abschnitt); display: block; font-family: var(--titel); font-weight: var(--fein); font-size: 34px; color: var(--terrakotta); margin-bottom: 8px; }
 .abschnitte h2 { font-size: 22px; font-weight: 700; }
-.abschnitte .untertitel { font-family: var(--titel); font-style: italic; font-size: 20px; margin: 6px 0 12px; }
+.abschnitte .untertitel { font-family: var(--titel); font-weight: var(--fein); font-style: italic; font-size: 20px; margin: 6px 0 12px; }
 .abschnitte p:last-child { color: var(--text-2); }
 
 /* Rechtliches */
-.rechtliches h1 { font-family: var(--titel); font-weight: 400; font-size: clamp(40px, 5vw, 60px); margin-bottom: 32px; }
+.rechtliches h1 { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(40px, 5vw, 60px); margin-bottom: 32px; }
 .rechtstext { max-width: 760px; }
-.rechtstext h2 { font-family: var(--titel); font-weight: 500; font-size: 26px; margin: 36px 0 12px; }
+.rechtstext h2 { font-family: var(--titel); font-weight: var(--fein); font-size: 26px; margin: 36px 0 12px; }
 .rechtstext p, .rechtstext ul { margin-bottom: 14px; }
 
 /* Fuß */
@@ -274,7 +276,7 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .test-teaser .knopf { flex: 0 0 auto; }
 .test [hidden], .test-ergebnis[hidden] { display: none; }
 .test-karte { scroll-margin-top: 0; max-width: 760px; margin: 0 auto; padding: clamp(24px, 5vw, 48px); background: var(--creme); border: 1px solid var(--linie-2); border-radius: 28px; }
-.test-titel { font-family: var(--titel); font-weight: 400; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.12; margin-bottom: 20px; }
+.test-titel { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(28px, 3.4vw, 38px); line-height: 1.12; margin-bottom: 20px; }
 .test-hinweise { list-style: none; padding: 0; display: grid; gap: 14px; margin-bottom: 24px; }
 .test-hinweise li { padding-left: 22px; position: relative; color: var(--text-2); }
 .test-hinweise li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--honig); }
@@ -286,7 +288,7 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .test-balken { height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; }
 .test-balken span { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--wald); transition: width .35s ease; }
 .test-frage { border: 0; padding: 0; margin: 0; min-width: 0; }
-.test-frage legend { padding: 0; font-family: var(--titel); font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 28px; outline-offset: 6px; }
+.test-frage legend { padding: 0; font-family: var(--titel); font-weight: var(--fein); font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 28px; outline-offset: 6px; }
 .test-optionen { display: grid; gap: 10px; }
 .test-option { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 12px 18px; border: 1.5px solid var(--linie-2); border-radius: 16px; background: #fff; cursor: pointer; transition: border-color .15s, background-color .15s; }
 .test-option:hover { border-color: var(--wald-linie); }
@@ -314,7 +316,7 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .test-bestaetigung { margin-top: 24px; padding: 20px 24px; background: #fff; border: 1.5px solid var(--espresso); border-radius: 16px; }
 .test-bestaetigung p { font-weight: 600; margin-bottom: 14px; outline-offset: 4px; }
 .drama-zahlen { color: var(--text-2); }
-.drama-zahlen strong { font-family: var(--titel); font-size: 32px; line-height: 1; color: var(--espresso); margin-right: 4px; }
+.drama-zahlen strong { font-family: var(--titel); font-weight: var(--fein); font-size: 32px; line-height: 1; color: var(--espresso); margin-right: 4px; }
 .drama-hinweis { padding: 12px 16px; background: var(--honig-hell); border-radius: 12px; }
 .drama-skala { padding-top: 4px; }
 .drama-skala-spur { position: relative; height: 8px; border-radius: 999px; background: var(--salbei); }
@@ -329,7 +331,7 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .drama-staerke h4 { font-family: var(--text); font-size: 16px; font-weight: 600; }
 /* Drama-Dreieck 2.0: Bereichswahl, Dreieck mit Ringen, aufklappbare Rollenkarten, Übungen, Vergleich */
 .drama-bereiche { border: 0; padding: 0; margin: 24px 0 8px; min-width: 0; }
-.drama-bereiche legend { font-family: var(--titel); font-size: clamp(22px, 2.6vw, 28px); padding: 0; margin-bottom: 6px; }
+.drama-bereiche legend { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(22px, 2.6vw, 28px); padding: 0; margin-bottom: 6px; }
 .drama-bereiche .test-optionen { margin-top: 14px; }
 .drama-bereich-zeile { font-weight: 600; color: var(--text-2); margin: 0 0 6px; }
 .drama-diagramm { display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: 16px 40px; align-items: center; margin: 32px 0 8px; }
@@ -338,7 +340,7 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .drama-ecke { cursor: pointer; }
 .drama-ring-spur { fill: #fff; stroke: var(--salbei-2); stroke-width: 10; }
 .drama-ring { fill: none; stroke-width: 10; stroke-linecap: butt; }
-.drama-ring-zahl { font-family: var(--titel); font-size: 22px; fill: var(--espresso); }
+.drama-ring-zahl { font-family: var(--titel); font-weight: var(--fein); font-size: 22px; fill: var(--espresso); }
 .drama-ring-name { font-size: 15px; font-weight: 600; }
 .drama-werte { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .drama-werte li { display: flex; align-items: center; gap: 12px; }
@@ -346,15 +348,15 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .drama-punkt { flex: none; width: 14px; height: 14px; border-radius: 50%; }
 @media (max-width: 720px) { .drama-diagramm { grid-template-columns: 1fr; } .drama-dreieck { max-width: 380px; margin-inline: auto; } }
 .drama-einordnung { display: grid; gap: 12px; margin: 24px 0; max-width: 720px; }
-.drama-einordnung h3 { font-family: var(--titel); font-weight: 400; font-size: clamp(24px, 3vw, 32px); }
+.drama-einordnung h3 { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(24px, 3vw, 32px); }
 .drama-verweise { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .drama-karte { display: block; padding: 0; border-top: 6px solid var(--linie-2); }
-.drama-karte summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 20px clamp(20px, 3vw, 32px); cursor: pointer; font-family: var(--titel); font-size: clamp(24px, 3vw, 30px); list-style-position: inside; }
+.drama-karte summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 20px clamp(20px, 3vw, 32px); cursor: pointer; font-family: var(--titel); font-weight: var(--fein); font-size: clamp(24px, 3vw, 30px); list-style-position: inside; }
 .drama-karte summary:focus-visible { outline: 3px solid var(--espresso); outline-offset: -3px; border-radius: 16px; }
 .drama-karte-wert { font-family: var(--text); font-size: 16px; color: var(--text-2); }
 .drama-karte-text { display: grid; gap: 12px; padding: 0 clamp(20px, 3vw, 32px) 28px; max-width: 720px; }
 .drama-hinweis-pruefen { font-style: italic; color: var(--text-2); }
-.drama-zitat { font-family: var(--titel); font-size: clamp(20px, 2.4vw, 24px); line-height: 1.3; }
+.drama-zitat { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(20px, 2.4vw, 24px); line-height: 1.3; }
 .drama-frage-box { padding: 14px 18px; background: var(--salbei); border-radius: 12px; }
 .drama-szene { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--linie); }
 .drama-szene-frage { font-weight: 600; }
@@ -368,7 +370,7 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .drama-vergleichstabelle th, .drama-vergleichstabelle td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linie); }
 .drama-vergleich-druck { display: flex; gap: 10px; align-items: center; }
 .drama-cta { margin: 32px 0 8px; padding: clamp(24px, 4vw, 40px); background: var(--creme); border: 1px solid var(--linie); border-radius: 24px; max-width: 720px; display: grid; gap: 12px; justify-items: start; }
-.drama-cta h3 { font-family: var(--titel); font-weight: 400; font-size: clamp(26px, 3vw, 34px); }
+.drama-cta h3 { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(26px, 3vw, 34px); }
 .drama-druck { display: none; }
 @media print {
   body.drama-druckt > :not(.drama-druck) { display: none !important; }
@@ -386,9 +388,9 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .test-details > .test-lead { margin-top: 0; }
 .test-thema { padding: clamp(24px, 4vw, 40px); background: var(--creme); border: 1px solid var(--linie); border-radius: 24px; display: grid; gap: 16px; scroll-margin-top: 24px; }
 .test-thema-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.test-thema h3 { font-family: var(--titel); font-weight: 400; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; }
+.test-thema h3 { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; }
 .test-marke { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--honig-hell); }
-.test-headline { font-family: var(--titel); font-style: italic; font-size: clamp(20px, 2vw, 24px); color: var(--terrakotta); }
+.test-headline { font-family: var(--titel); font-weight: var(--fein); font-style: italic; font-size: clamp(20px, 2vw, 24px); color: var(--terrakotta); }
 .test-thema p { color: var(--text-2); max-width: 760px; }
 .test-thema p strong { color: var(--espresso); }
 .test-spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -396,7 +398,7 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .test-spalte-druck { background: var(--sand); }
 .test-spalte h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--espresso); }
 .test-erlaubnis { margin: 8px 0; padding: 4px 0 4px 22px; border-left: 4px solid var(--honig); }
-.test .test-erlaubnis p, .test-thema .test-erlaubnis p { font-family: var(--titel); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; color: var(--espresso); }
+.test .test-erlaubnis p, .test-thema .test-erlaubnis p { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; color: var(--espresso); }
 .test-outro { margin-top: 48px; }
 .test-ergebnis > .container > .test-note { margin-top: 20px; }
 .test-ende { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -409,14 +411,14 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 }
 .test-stufe { margin: 36px 0 8px; padding: clamp(24px, 4vw, 40px); background: var(--creme); border: 1px solid var(--linie); border-left: 6px solid var(--terrakotta); border-radius: 24px; max-width: 820px; }
 .test-stufe[hidden] { display: none; }
-.test-stufe-wert { font-family: var(--titel); font-size: clamp(44px, 6vw, 72px); line-height: 1; color: var(--terrakotta); }
-.test-stufe h3 { font-family: var(--titel); font-weight: 400; font-size: clamp(26px, 3vw, 34px); margin: 8px 0 12px; }
+.test-stufe-wert { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(44px, 6vw, 72px); line-height: 1; color: var(--terrakotta); }
+.test-stufe h3 { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(26px, 3vw, 34px); margin: 8px 0 12px; }
 .test-stufe p:last-child { color: var(--text-2); }
 @media print { .test-stufe { break-inside: avoid; } }
 /* FAQ */
 .faq-liste { margin-top: 40px; max-width: 820px; border-top: 1px solid var(--linie-2); }
 .faq details { border-bottom: 1px solid var(--linie-2); }
-.faq summary { cursor: pointer; list-style: none; padding: 20px 48px 20px 0; position: relative; font-family: var(--titel); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; color: var(--espresso); min-height: 44px; }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 48px 20px 0; position: relative; font-family: var(--titel); font-weight: var(--fein); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; color: var(--espresso); min-height: 44px; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-family: var(--text); font-size: 28px; color: var(--terrakotta); }
 .faq details[open] summary::after { content: "\2212"; }
@@ -426,7 +428,7 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .impuls-meta { font-size: 14px; color: var(--stein); }
 .karte h2 a { text-decoration: none; }
 .karte h2 a:hover { text-decoration: underline; }
-.impuls-kopf h1 { font-family: var(--titel); font-weight: 400; }
+.impuls-kopf h1 { font-family: var(--titel); font-weight: var(--fein); }
 .impuls-text { max-width: 68ch; margin-inline: auto; font-size: 19px; line-height: 1.75; }
 .impuls-text p { margin-bottom: 1.2em; color: var(--espresso); }
 .impuls-zurueck { max-width: 68ch; margin: 32px auto 0; }
@@ -438,12 +440,12 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .fall-kunde strong { color: var(--espresso); }
 .fall-teil h4 { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--terrakotta); margin-bottom: 4px; }
 .fall-zahl { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--linie-2); }
-.fall-zahl strong { display: block; font-family: var(--titel); font-weight: 400; font-size: 48px; line-height: 1; color: var(--espresso); }
+.fall-zahl strong { display: block; font-family: var(--titel); font-weight: var(--fein); font-size: 48px; line-height: 1; color: var(--espresso); }
 .fall-zahl span { display: block; margin-top: 6px; font-size: 14px; color: var(--stein); }
 
 /* Test-Auswertung: Balkendiagramm und Stufenskala */
 .test-chart { margin: 40px 0 56px; max-width: 880px; padding: clamp(20px, 3vw, 32px); background: var(--creme); border: 1px solid var(--linie); border-radius: 24px; }
-.test-chart-kopf h3 { color: var(--espresso); font-family: var(--titel); font-weight: 400; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.15; }
+.test-chart-kopf h3 { color: var(--espresso); font-family: var(--titel); font-weight: var(--fein); font-size: clamp(24px, 2.6vw, 30px); line-height: 1.15; }
 .test-chart-kopf p { margin-top: 6px; font-size: 15px; color: var(--stein); max-width: 620px; }
 .test-chart-plot { position: relative; margin-top: 28px; }
 .test-chart-zeilen { list-style: none; padding: 0; display: grid; gap: 10px; }
@@ -452,7 +454,7 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .test-zeile-label { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .test-platz { flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sand); font-size: 13px; font-weight: 600; color: var(--text-2); }
 .ist-spitze .test-platz { background: var(--espresso); color: #fff; }
-.test-zeile-name { font-family: var(--titel); font-size: clamp(18px, 1.9vw, 21px); line-height: 1.2; text-decoration: none; color: var(--espresso); }
+.test-zeile-name { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(18px, 1.9vw, 21px); line-height: 1.2; text-decoration: none; color: var(--espresso); }
 .test-zeile-name:hover { text-decoration: underline; }
 .ist-spitze .test-zeile-name { font-weight: 600; }
 .test-spur { height: 22px; background: repeating-linear-gradient(to right, var(--linie) 0 1px, transparent 1px 20%); background-size: calc(100% - 1px) 100%; background-repeat: no-repeat; border-bottom: 1px solid var(--linie-2); display: flex; align-items: center; }
@@ -506,10 +508,10 @@ figcaption strong { color: var(--espresso); font-weight: 700; }
 .gkarten-buehne { display: grid; align-content: center; justify-items: center; gap: 20px; min-height: clamp(280px, 48vh, 460px); padding: clamp(24px, 6vw, 72px); position: relative; overflow: hidden; background: #fff; border: 1px solid var(--linie-2); border-radius: 28px; box-shadow: 0 10px 30px #2e25201a; text-align: center; }
 .gkarten-buehne::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; background: var(--honig); }
 .gkarten-zaehler { font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--stein); }
-.gkarten-text { font-family: var(--titel); font-size: clamp(26px, 4.4vw, 52px); line-height: 1.18; color: var(--espresso); max-width: 22em; overflow-wrap: anywhere; outline: none; }
+.gkarten-text { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(26px, 4.4vw, 52px); line-height: 1.18; color: var(--espresso); max-width: 22em; overflow-wrap: anywhere; outline: none; }
 .gkarten-aktionen { justify-content: center; }
 .gkarten-liste { display: grid; gap: 32px; max-width: 760px; margin: 0 auto; }
-.gkarten-liste h2 { font-family: var(--titel); font-weight: 400; font-size: clamp(26px, 3vw, 34px); margin-bottom: 12px; }
+.gkarten-liste h2 { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(26px, 3vw, 34px); margin-bottom: 12px; }
 .gkarten-liste ul { display: grid; gap: 10px; padding-left: 20px; list-style: disc; }
 .gkarten-app:fullscreen { max-width: none; width: 100%; height: 100%; padding: clamp(16px, 3vw, 40px); background: var(--sand); grid-template-rows: auto 1fr auto auto; overflow: auto; }
 .gkarten-app:fullscreen .gkarten-buehne { min-height: 0; }
@@ -541,12 +543,12 @@ button.knopf:disabled { opacity: .4; cursor: not-allowed; }
 
 /* Methodik */
 .methodik-text { max-width: 720px; display: grid; gap: 36px; }
-.methodik-teil h2 { font-family: var(--titel); font-weight: 400; font-size: clamp(24px, 2.8vw, 32px); line-height: 1.15; margin-bottom: 10px; }
+.methodik-teil h2 { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(24px, 2.8vw, 32px); line-height: 1.15; margin-bottom: 10px; }
 .methodik-teil p { color: var(--text-2); }
 .methodik-teil a { color: var(--espresso); }
 .methodik-tabelle { margin-top: 48px; overflow-x: auto; max-width: 880px; border: 1px solid var(--linie); border-radius: 20px; background: #fff; padding: 8px 16px; }
 .methodik-tabelle .test-tabelle { margin-top: 0; min-width: 560px; }
-.methodik-tabelle caption { text-align: left; padding: 14px 12px 6px; font-family: var(--titel); font-size: 22px; }
+.methodik-tabelle caption { text-align: left; padding: 14px 12px 6px; font-family: var(--titel); font-weight: var(--fein); font-size: 22px; }
 .methodik-tabelle th:first-child, .methodik-tabelle td:last-child { text-align: left; }
 .methodik-link { margin-top: 28px; }
 
@@ -603,8 +605,8 @@ button.knopf:disabled { opacity: .4; cursor: not-allowed; }
 
 /* Test-Editor (/editor/) */
 .ed { padding-block: 40px 80px; }
-.ed-titel { font-family: var(--titel); font-weight: 400; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin-bottom: 24px; }
-.ed h2 { font-family: var(--titel); font-weight: 400; font-size: 28px; line-height: 1.2; margin-block: 8px 20px; }
+.ed-titel { font-family: var(--titel); font-weight: var(--fein); font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin-bottom: 24px; }
+.ed h2 { font-family: var(--titel); font-weight: var(--fein); font-size: 28px; line-height: 1.2; margin-block: 8px 20px; }
 .ed h2:focus { outline: none; }
 .ed [hidden] { display: none !important; }
 .ed-leise { color: var(--text-2); font-size: 15px; }
