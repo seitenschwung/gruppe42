@@ -18,7 +18,7 @@ Website für Beratung, Training und Coaching – klar, warm, professionell. Erst
 - Name mit Zahl am Ende (z. B. „Gruppe 42“) wird als Wortmarke mit runder Zahl gesetzt.
 - Bilder der Vorlage (`images/`) sind Unsplash-Fotos (lizenzfrei, Nachweis über `credit`); Kundenfotos wie
   das Porträt liegen im Objektspeicher (`kunden/<ordner>/images/`).
-- Schriften Newsreader und Figtree liegen in `fonts/` (SIL OFL, Lizenztexte daneben).
+- Schrift Raleway (Titel Fein 200, Text Leicht 300) liegt in `fonts/` (SIL OFL, Lizenztext daneben). Die früheren Schriften Newsreader und Figtree liegen noch dort, werden aber nicht mehr geladen.
 - `demo_modus: true` → noindex und Hinweisleiste „Entwurf“.
 
 Einzeln bauen: `node build.js ../../kunden/gruppe42/gruppe42.json` → `dist/`
