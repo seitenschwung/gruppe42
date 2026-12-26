@@ -80,6 +80,7 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), `<!doctype html>
 <title>Gruppe 42 – Hier wird gerade ent-wickelt</title>
 <meta name="description" content="Diesmal sind wir selbst dran: Unsere Website ist gerade im Coaching. Unternehmensberatung, Coaching, Mediation und Workshops in Wien. Wir sind telefonisch und per E-Mail für Sie da.">
 <link rel="canonical" href="${s.website_url}/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#2E2520">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">

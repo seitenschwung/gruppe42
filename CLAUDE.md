@@ -28,6 +28,7 @@ needs `cwebp` (libwebp-tools) for WebP variants; AVIF is skipped when `avifenc` 
 - Build writes to `vorlagen/beratung/dist` and `.bildcache`; both git-ignored
 - Deploy: only the CI job `Deploy (Coolify)` on push to `main` (needs repo var `COOLIFY_APP_UUID`, which sets `IMAGE`).
   Coolify "Auto Deploy" must stay off, else compose fails with "required variable IMAGE is missing"
+- Construction page: while `UMBAU_ROOT` is set (Dockerfile), `/` shows `site/kunden/gruppe42/umbau/` and the built site lives under `/entwurf/` (`X-Robots-Tag: noindex`); old page URLs redirect there with 302. `/editor/`, `/api/*`, `/mcp` and assets stay at the root. Undo: remove the two umbau instructions from the Dockerfile. Page is generated: `node site/kunden/gruppe42/umbau/bauen.js`. CI browser tests then only see `/`; test `/entwurf/` by hand
 - Shop plan: `docs/shop-architektur.md`
 - Shop data: `server/products.json` (only source of prices, cents; `entwurf:true` = placeholder, not buyable), `server/products.js` validates; `.env.example` lists Stripe vars
 - Shop images in `site/vorlagen/beratung/images/shop/` (`bild.datei: shop/x.jpg` in products.json) (Unsplash, credit in products.json); `images.unsplash.com` needs `dev allow`

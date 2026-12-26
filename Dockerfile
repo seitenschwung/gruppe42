@@ -16,7 +16,7 @@ FROM node:20-alpine AS test
 WORKDIR /app
 COPY server/ server/
 COPY site/ site/
-RUN node --test site/lib/testwaechter.test.js site/lib/struktur.test.js site/lib/testseite.test.js site/lib/einpflegen.test.js server/server.test.js server/products.test.js server/checkout.test.js server/webhook.test.js server/orders.test.js server/inhalte.test.js server/seiten.test.js server/passkey.test.js server/editor-sitzung.test.js server/editor-api.test.js server/entwuerfe.test.js server/oauth.test.js server/mcp.test.js site/vorlagen/beratung/src/js/antreiber.test.js site/vorlagen/beratung/src/js/editor-kern.test.js site/vorlagen/beratung/src/js/editor-api.test.js site/vorlagen/beratung/src/js/editor-passkey.test.js
+RUN node --test site/lib/testwaechter.test.js site/lib/struktur.test.js site/lib/testseite.test.js site/lib/einpflegen.test.js server/server.test.js server/umbau.test.js server/products.test.js server/checkout.test.js server/webhook.test.js server/orders.test.js server/inhalte.test.js server/seiten.test.js server/passkey.test.js server/editor-sitzung.test.js server/editor-api.test.js server/entwuerfe.test.js server/oauth.test.js server/mcp.test.js site/vorlagen/beratung/src/js/antreiber.test.js site/vorlagen/beratung/src/js/editor-kern.test.js site/vorlagen/beratung/src/js/editor-api.test.js site/vorlagen/beratung/src/js/editor-passkey.test.js
 
 # --- 3) Serve: Node server for static files and later /api/* ---
 FROM node:20-alpine
@@ -28,6 +28,9 @@ COPY site/lib/testwaechter.js site/lib/testseite.js site/lib/
 COPY site/kunden/gruppe42/gruppe42.json /app/inhalte/gruppe42.json
 COPY site/kunden/gruppe42/tests/ /app/inhalte/tests/
 COPY --from=build /out/ /app/html/
+# Construction page at /, the real site under /entwurf/. Going live again: delete these two instructions.
+COPY site/kunden/gruppe42/umbau/index.html site/kunden/gruppe42/umbau/teilen.png site/kunden/gruppe42/umbau/robots.txt site/kunden/gruppe42/umbau/sitemap.xml /app/umbau/
+ENV UMBAU_ROOT=/app/umbau
 # /data is the volume for orders.jsonl (compose mounts it; the root fs is read-only)
 RUN mkdir /data && chown node:node /data
 USER node
