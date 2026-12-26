@@ -52,8 +52,8 @@ const ziel = kurve(ZUG);
 if (knaeuel.length !== ziel.length) throw new Error(`Punktzahl passt nicht: ${knaeuel.length} / ${ziel.length}`);
 
 const figur = (x, spiegeln, brille) => `<g transform="translate(${x} 402)${spiegeln ? ' scale(-1 1)' : ''}"><g class="wippt">
-<path d="M-2-190c4 32 3 64-2 98M-4-92c-10 20-20 32-22 48-2 16-8 30-18 42l22 3M-4-92c14 14 24 30 24 48 0 16 4 30 8 42l22 2M-1-168c22 20 46 26 78 26M-1-160c18 26 48 32 84 20"/><circle cx="84" cy="-139" r="9" fill="#fff"/>
-<circle cx="0" cy="-222" r="34" fill="#fff"/>${brille ? '<path d="M-12-206Q1-190 14-206" stroke-width="4"/>' : '<path d="M-12-206Q1-190 14-206" stroke-width="4"/>'}
+<path d="M-2-190c4 32 3 64-2 98M-4-92c-10 20-20 32-22 48-2 16-8 30-18 42l22 3M-4-92c14 14 24 30 24 48 0 16 4 30 8 42l22 2M-1-168c22 20 46 26 78 26M-1-160c18 26 48 32 84 20"/><circle cx="84" cy="-139" r="9" fill="#FFFBF5"/>
+<circle cx="0" cy="-222" r="34" fill="#FFFBF5"/>${brille ? '<path d="M-12-206Q1-190 14-206" stroke-width="4"/>' : '<path d="M-12-206Q1-190 14-206" stroke-width="4"/>'}
 ${brille ? '<g stroke-width="3"><circle cx="-12" cy="-223" r="10.5"/><circle cx="15" cy="-223" r="10.5"/><path d="M-1.5-224.5q3-2.5 6 0M-22.5-225l-9-2"/></g><circle cx="-10.5" cy="-222.5" r="3.2" fill="currentColor" stroke="none"/><circle cx="16.5" cy="-222.5" r="3.2" fill="currentColor" stroke="none"/>' : '<circle cx="-10" cy="-223" r="4.2" fill="currentColor" stroke="none"/><circle cx="15" cy="-223" r="4.2" fill="currentColor" stroke="none"/>'}
 <path d="M-33-240c-1-24 13-39 34-39s35 14 34 38Z" fill="#FFCB04"/><path d="M-38-240c26-4 58-4 86 1M-5-278c-3 11-3 22-2 35M11-277c4 10 4 21 3 34"/></g></g>`;
 
@@ -81,7 +81,7 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), `<!doctype html>
 <meta name="description" content="Unternehmensberatung in Wien. Diesmal sind wir selbst dran: Unsere Website wird umgebaut. Wir sind telefonisch und per E-Mail für Sie da.">
 <link rel="canonical" href="${s.website_url}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFBF5">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">
 <meta property="og:url" content="https://gruppe42.seitenschwung.com/">
@@ -97,7 +97,7 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), `<!doctype html>
 @font-face{font-family:Raleway;src:${schrift('italic')};font-weight:200 700;font-style:italic}
 @font-face{font-family:Handschrift;src:url(data:font/woff2;base64,${b64('handschrift.woff2')}) format("woff2")}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#FFFFFF;color:#2E2520;font:300 18px/1.6 Raleway,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#FFFBF5;color:#2E2520;font:300 18px/1.6 Raleway,"Helvetica Neue",Arial,sans-serif}
 .innen{width:100%;max-width:1100px;margin:0 auto;padding-inline:clamp(20px,5vw,64px)}
 main{flex:1;padding-block:clamp(24px,4vh,44px) 12px}
 .strich{display:flex;height:44px;margin-top:-4px;fill:none;stroke:#FFCB04;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
