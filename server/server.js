@@ -26,6 +26,7 @@ const EDITOR_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'uns
 // Case-insensitive: the CSP must not depend on how the URL is spelled (file lookup itself stays case-sensitive).
 const isEditorPath = (p) => /^\/editor(\/|$)/i.test(p);
 const isEditorApi = (u) => /^\/api\/editor(\/|$)/i.test(u);
+const ENTWURF = '/entwurf'; // address of the real site while the construction page is up
 const isOauth = (u) => /^\/oauth(\/|$)/i.test(u);
 
 // Headers for every response of a path; /editor gets a strict CSP and no caching.
@@ -51,8 +52,11 @@ function send(res, status, headers, body) {
 
 // api: optional { routes: { '/api/x': { method, handler(req, res, send) } } } (see checkout.js)
 // seiten: optional { seite(pathname) -> {html, etag} | null } (see seiten.js): Live-Fassung statt Datei.
-function createServer({ root, version, log, api, seiten }) {
+// umbau: optional folder of the "under construction" page. If set, its files answer at the root, the real site
+// moves to /entwurf/ (noindex) and its old page addresses redirect there. Assets, /editor and /api stay at the root.
+function createServer({ root, version, log, api, seiten, umbau }) {
   const rootDir = path.resolve(root);
+  const umbauDir = umbau ? path.resolve(umbau) : null;
 
   return http.createServer((req, res) => {
     // Decode and normalize once: headers, routing, log redaction and file lookup all see the same path
@@ -99,11 +103,31 @@ function createServer({ root, version, log, api, seiten }) {
       return send(res, 404, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, '{"error":"not_found"}\n');
     }
 
-    const live = seiten && seiten.seite(pathname);
+    if (pathname.includes('\0')) return send(res, 400, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Bad Request\n');
+
+    let sitePath = pathname; // path inside the built site
+    if (umbauDir) {
+      const search = new URL(req.url, 'http://localhost').search;
+      if (pathname === ENTWURF) return send(res, 301, { Location: ENTWURF + '/' + search }, undefined);
+      if (pathname.startsWith(ENTWURF + '/')) {
+        sitePath = pathname.slice(ENTWURF.length);
+        if (isEditorPath(sitePath)) return send(res, 302, { Location: '/editor/' }, undefined);
+        res.pathHeaders = { ...SECURITY_HEADERS, 'X-Robots-Tag': 'noindex' };
+      } else {
+        const own = path.join(umbauDir, pathname === '/' ? 'index.html' : pathname);
+        const st = own.startsWith(umbauDir + path.sep) && fs.statSync(own, { throwIfNoEntry: false });
+        if (st && st.isFile()) return serve(req, res, own, st, head);
+        // 302: the pages come back to their old addresses once the new site is up.
+        if (pathname.endsWith('.html') && !isEditorPath(pathname) && fs.existsSync(path.join(rootDir, pathname))) {
+          return send(res, 302, { Location: ENTWURF + encodeURI(pathname) + search, 'Cache-Control': 'no-store' }, undefined);
+        }
+      }
+    }
+
+    const live = seiten && seiten.seite(sitePath);
     if (live) return serveHtml(req, res, live, head);
 
-    if (pathname.includes('\0')) return send(res, 400, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Bad Request\n');
-    let file = path.join(rootDir, pathname);
+    let file = path.join(rootDir, sitePath);
     if (file !== rootDir && !file.startsWith(rootDir + path.sep)) {
       return send(res, 404, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Not Found\n');
     }
@@ -179,6 +203,7 @@ if (require.main === module) {
     version: process.env.APP_VERSION || 'dev',
     log: console.log,
     seiten,
+    umbau: process.env.UMBAU_ROOT || null,
     api: {
       routes: {
         ...require('./checkout').createApi({ products: require('./products').loadProducts(), env: process.env, fetch }).routes,
