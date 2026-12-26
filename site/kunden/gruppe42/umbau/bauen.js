@@ -95,15 +95,23 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), `<!doctype html>
 <style>
 @font-face{font-family:Raleway;src:${schrift('normal')};font-weight:200 700}
 @font-face{font-family:Raleway;src:${schrift('italic')};font-weight:200 700;font-style:italic}
+@font-face{font-family:Handschrift;src:url(data:font/woff2;base64,${b64('handschrift.woff2')}) format("woff2")}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#FFFFFF;color:#2E2520;font:300 18px/1.6 Raleway,"Helvetica Neue",Arial,sans-serif}
 .innen{width:100%;max-width:1100px;margin:0 auto;padding-inline:clamp(20px,5vw,64px)}
 main{flex:1;padding-block:clamp(24px,4vh,44px) 12px}
-.kopf{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 40px}
-.kopf p{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:500}
+.strich{display:flex;height:44px;margin-top:-4px;fill:none;stroke:#FFCB04;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.strich svg{display:block;height:44px;overflow:visible}
+.strich svg:first-child{flex:1;min-width:0}
+.strich svg:last-child{flex:none;width:76px}
 .logo{display:block;width:150px;height:auto}
-h1{margin:clamp(24px,5vh,52px) 0 0;font-weight:200;font-size:clamp(46px,8.2vw,108px);line-height:1;letter-spacing:-.02em}
-em{color:#2E2520;font-weight:500;white-space:nowrap}
+h1{margin:clamp(24px,5vh,52px) 0 0;font-weight:700;font-size:clamp(34px,10.6vw,92px);line-height:1.08;letter-spacing:-.02em}
+em{position:relative;z-index:0;display:inline-block;font:400 1.22em/1 Handschrift,cursive;letter-spacing:0;white-space:nowrap;transform:rotate(-2deg)}
+em svg{position:absolute;z-index:-1;left:-4%;bottom:-2%;width:108%;height:46%;overflow:visible}
+.kreis{position:relative;display:inline-block;margin-inline:.2em}
+.kreis svg{position:absolute;left:-14%;top:-22%;width:128%;height:150%;overflow:visible}
+.kontakt .ruf{display:flex;align-items:flex-end;gap:8px;width:100%;margin:0 0 -4px 24px;font:400 27px/1 Handschrift,cursive;transform:rotate(-2deg)}
+.ruf svg{width:44px;height:36px;margin-bottom:-12px}
 .zeile{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px;margin-top:clamp(20px,3vh,32px)}
 .zeile>div:first-child{flex:1 1 380px}
 .zeile p{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.45}
@@ -112,9 +120,9 @@ em{color:#2E2520;font-weight:500;white-space:nowrap}
 .zeile .text{margin-top:8px;max-width:30em}
 .bild{display:block;width:100%;height:auto;margin:clamp(20px,3.5vh,40px) 0 0;color:#2E2520;overflow:visible}
 .faden{fill:none;stroke:#FFCB04;stroke-width:8}
-.kontakt{display:flex;flex-wrap:wrap;gap:12px}
+.kontakt{display:flex;flex-wrap:wrap;gap:12px;flex:0 1 470px}
 .kontakt a{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border:1.5px solid #2E2520;border-radius:99px;color:#2E2520;font-size:19px;font-weight:600;text-decoration:none;font-feature-settings:"lnum"}
-.kontakt a:first-child,.kontakt a:hover{background:#FFCB04;border-color:#FFCB04}
+.kontakt a:first-of-type,.kontakt a:hover{background:#FFCB04;border-color:#FFCB04}
 .band{height:22px;background:repeating-linear-gradient(-45deg,#FFCB04 0 26px,#2E2520 26px 52px)}
 footer{padding-block:18px 28px;font-size:16px}
 details{border-bottom:1px solid #D9D2CA}
@@ -125,21 +133,19 @@ a{color:inherit}
 .spielt .wippt{animation:wippen 2.4s ease-in-out 2}
 .nochmal{visibility:hidden;display:block;min-height:44px;margin:4px auto 0;padding:0 16px;border:0;background:none;color:inherit;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @keyframes wippen{50%{transform:rotate(-4deg)}}
-@media(max-width:640px){h1{font-weight:300}.kontakt{width:100%}.faden{stroke-width:11}.bild{stroke-width:7}.kontakt a{width:100%;justify-content:center}}
+@media(max-width:640px){.kontakt{width:100%}.faden{stroke-width:11}.bild{stroke-width:7}.kontakt a{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
 <main><div class="innen">
-<div class="kopf">
 <img class="logo" src="data:image/png;base64,${b64('logo-schwarz.png')}" alt="Gruppe 42" width="150" height="55">
-<p>Unternehmensberatung</p>
-</div>
-<h1>Hier wird gerade <em>ent-wickelt.</em></h1>
+<div class="strich" aria-hidden="true"><svg viewBox="0 0 1000 44" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M1 27C160 20 300 33 480 29S840 32 1000 32"/></svg><svg viewBox="0 0 76 44"><path d="M0 32c18 0 38 8 53 4 18-5 23-24 8-31-14-6-32 5-29 19 3 13 25 16 34 5 8-11-4-24-17-21-13 2-17 17-8 25 9 7 23 0 23-11 0-9-13-13-21-7-9 6-4 20 7 20 9 0 14-8 12-15"/></svg></div>
+<h1>Hier wird gerade <em>ent-wickelt.<svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22C90 8 300 6 396 14c-40 6-250 10-372 22 90-4 250-6 350-2" fill="none" stroke="#FFCB04" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
 <div class="zeile"><div>
-<p class="angebot">Diesmal sind wir selbst dran.</p>
+<p class="angebot">Diesmal sind wir <span class="kreis">selbst<svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M70 5C30 1 4 14 4 31c0 18 28 25 60 24 30-1 53-10 52-28C115 10 82 3 44 9" fill="none" stroke="#FFCB04" stroke-width="4" stroke-linecap="round"/></svg></span> dran.</p>
 <p class="text">Wir sind weiterhin gerne für Sie da.</p>
 </div>
-<div class="kontakt" id="kontakt"><a href="${tel}">${h.esc(k.telefon)}</a><a href="mailto:${h.esc(k.email)}">${h.esc(k.email)}</a></div>
+<div class="kontakt" id="kontakt"><p class="ruf">Einfach anrufen!<svg viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c18-6 32 2 33 22M27 23l9 8 6-11"/></svg></p><a href="${tel}">${h.esc(k.telefon)}</a><a href="mailto:${h.esc(k.email)}">${h.esc(k.email)}</a></div>
 </div>
 <svg class="bild" id="bild" viewBox="66 112 868 296" role="img" aria-label="Zeichnung: Zwei lachende Strichmännchen mit gelben Bauhelmen formen aus einem Faden die Zahl 42" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path class="faden" id="faden" d="${pfad(ziel)}"/>${figur(114, false, false)}${figur(886, true, true)}</svg>
 <button class="nochmal" id="nochmal" type="button">Faden ent-wickeln</button>
