@@ -78,15 +78,15 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gruppe 42 – Hier wird gerade ent-wickelt</title>
-<meta name="description" content="Diesmal sind wir selbst dran: Unsere Website ist gerade im Coaching. Unternehmensberatung, Coaching, Mediation und Workshops in Wien. Wir sind telefonisch und per E-Mail für Sie da.">
+<meta name="description" content="Unternehmensberatung in Wien. Diesmal sind wir selbst dran: Unsere Website wird umgebaut. Wir sind telefonisch und per E-Mail für Sie da.">
 <link rel="canonical" href="${s.website_url}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#2E2520">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">
 <meta property="og:url" content="https://gruppe42.seitenschwung.com/">
 <meta property="og:title" content="Gruppe 42 – Hier wird gerade ent-wickelt">
-<meta property="og:description" content="Diesmal sind wir selbst dran: Unsere Website ist gerade im Coaching. Unternehmensberatung, Coaching, Mediation und Workshops in Wien. Wir sind telefonisch und per E-Mail für Sie da.">
+<meta property="og:description" content="Unternehmensberatung in Wien. Diesmal sind wir selbst dran: Unsere Website wird umgebaut. Wir sind telefonisch und per E-Mail für Sie da.">
 <meta property="og:image" content="https://gruppe42.seitenschwung.com/teilen.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -99,23 +99,25 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), `<!doctype html>
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#FFFFFF;color:#2E2520;font:300 18px/1.6 Raleway,"Helvetica Neue",Arial,sans-serif}
 .innen{width:100%;max-width:1100px;margin:0 auto;padding-inline:clamp(20px,5vw,64px)}
 main{flex:1;padding-block:clamp(24px,4vh,44px) 12px}
+.kopf{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 40px}
+.kopf p{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:500}
 .logo{display:block;width:150px;height:auto}
 h1{margin:clamp(24px,5vh,52px) 0 0;font-weight:200;font-size:clamp(46px,8.2vw,108px);line-height:1;letter-spacing:-.02em}
-em{color:#FFCB04;white-space:nowrap}
+em{color:#2E2520;font-weight:500;white-space:nowrap}
 .zeile{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px;margin-top:clamp(20px,3vh,32px)}
 .zeile>div:first-child{flex:1 1 380px}
 .zeile p{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.45}
 .zeile p{text-wrap:balance}
 .zeile .angebot{margin-bottom:8px;font-size:clamp(23px,2.2vw,30px);line-height:1.2;font-weight:600}
 .zeile .text{margin-top:8px;max-width:30em}
-.bild{display:block;width:100%;height:auto;margin:clamp(20px,3.5vh,40px) 0 0;color:#4e4e4e;overflow:visible}
+.bild{display:block;width:100%;height:auto;margin:clamp(20px,3.5vh,40px) 0 0;color:#2E2520;overflow:visible}
 .faden{fill:none;stroke:#FFCB04;stroke-width:8}
 .kontakt{display:flex;flex-wrap:wrap;gap:12px}
 .kontakt a{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border:1.5px solid #2E2520;border-radius:99px;color:#2E2520;font-size:19px;font-weight:600;text-decoration:none;font-feature-settings:"lnum"}
-.kontakt a:first-child,.kontakt a:hover{background:#2E2520;color:#fff}
-.band{height:22px;background:repeating-linear-gradient(-45deg,#FFCB04 0 26px,#000 26px 52px)}
+.kontakt a:first-child,.kontakt a:hover{background:#FFCB04;border-color:#FFCB04}
+.band{height:22px;background:repeating-linear-gradient(-45deg,#FFCB04 0 26px,#2E2520 26px 52px)}
 footer{padding-block:18px 28px;font-size:16px}
-details{border-bottom:1px solid #EADFCF}
+details{border-bottom:1px solid #D9D2CA}
 summary{padding-block:12px;font-weight:600;cursor:pointer}
 details div{max-width:720px;padding-bottom:16px}
 a{color:inherit}
@@ -124,17 +126,18 @@ a{color:inherit}
 .nochmal{visibility:hidden;display:block;min-height:44px;margin:4px auto 0;padding:0 16px;border:0;background:none;color:inherit;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @keyframes wippen{50%{transform:rotate(-4deg)}}
 @media(max-width:640px){h1{font-weight:300}.kontakt{width:100%}.faden{stroke-width:11}.bild{stroke-width:7}.kontakt a{width:100%;justify-content:center}}
-body{background:#2E2520;color:#fff}.bild{color:#fff}.bild circle[fill="#fff"]{fill:#2E2520}.kontakt a{border-color:#fff;color:#fff}.kontakt a:first-child,.kontakt a:hover{background:#FFCB04;border-color:#FFCB04;color:#2E2520}details{border-color:#6B5B50}:focus-visible{outline-color:#FFCB04}
-
 </style>
 </head>
 <body>
 <main><div class="innen">
-<img class="logo" src="data:image/png;base64,${b64('logo-hell.png')}" alt="Gruppe 42" width="150" height="55">
+<div class="kopf">
+<img class="logo" src="data:image/png;base64,${b64('logo-schwarz.png')}" alt="Gruppe 42" width="150" height="55">
+<p>Unternehmensberatung</p>
+</div>
 <h1>Hier wird gerade <em>ent-wickelt.</em></h1>
 <div class="zeile"><div>
 <p class="angebot">Diesmal sind wir selbst dran.</p>
-<p class="text">Unsere Website ist gerade im Coaching.<br>Wir sind weiterhin gerne für Sie da: mit Unternehmensberatung, Coaching, Mediation und Workshops.</p>
+<p class="text">Wir sind weiterhin gerne für Sie da.</p>
 </div>
 <div class="kontakt" id="kontakt"><a href="${tel}">${h.esc(k.telefon)}</a><a href="mailto:${h.esc(k.email)}">${h.esc(k.email)}</a></div>
 </div>
