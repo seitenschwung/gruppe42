@@ -110,7 +110,7 @@ em{position:relative;z-index:0;display:inline-block;font:400 1.22em/1 Handschrif
 em svg{position:absolute;z-index:-1;left:-4%;bottom:-2%;width:108%;height:46%;overflow:visible}
 .kreis{position:relative;display:inline-block;margin-inline:.2em}
 .kreis svg{position:absolute;left:-14%;top:-22%;width:128%;height:150%;overflow:visible}
-.kontakt .ruf{display:flex;align-items:flex-end;gap:8px;width:100%;margin:0 0 -4px 24px;font:400 27px/1 Handschrift,cursive;transform:rotate(-2deg)}
+.kontakt .ruf{display:flex;align-items:flex-end;gap:2px;width:100%;margin:0 0 -4px 4px;font:400 25px/1 Handschrift,cursive;transform:rotate(-2deg)}
 .ruf svg{width:44px;height:36px;margin-bottom:-12px}
 .zeile{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px;margin-top:clamp(20px,3vh,32px)}
 .zeile>div:first-child{flex:1 1 380px}
@@ -145,7 +145,7 @@ a{color:inherit}
 <p class="angebot">Diesmal sind wir <span class="kreis">selbst<svg viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M70 5C30 1 4 14 4 31c0 18 28 25 60 24 30-1 53-10 52-28C115 10 82 3 44 9" fill="none" stroke="#FFCB04" stroke-width="4" stroke-linecap="round"/></svg></span> dran.</p>
 <p class="text">Wir sind weiterhin gerne für Sie da.</p>
 </div>
-<div class="kontakt" id="kontakt"><p class="ruf">Einfach anrufen!<svg viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c18-6 32 2 33 22M27 23l9 8 6-11"/></svg></p><a href="${tel}">${h.esc(k.telefon)}</a><a href="mailto:${h.esc(k.email)}">${h.esc(k.email)}</a></div>
+<div class="kontakt" id="kontakt"><p class="ruf">Einfach anrufen!<svg viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c12-7 22-2 23 18M17 23l9 8 6-11"/></svg></p><a href="${tel}">${h.esc(k.telefon)}</a><a href="mailto:${h.esc(k.email)}">${h.esc(k.email)}</a></div>
 </div>
 <svg class="bild" id="bild" viewBox="66 112 868 296" role="img" aria-label="Zeichnung: Zwei lachende Strichmännchen mit gelben Bauhelmen formen aus einem Faden die Zahl 42" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path class="faden" id="faden" d="${pfad(ziel)}"/>${figur(114, false, false)}${figur(886, true, true)}</svg>
 <button class="nochmal" id="nochmal" type="button">Faden ent-wickeln</button>
