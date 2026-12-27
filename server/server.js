@@ -27,6 +27,8 @@ const EDITOR_CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'uns
 const isEditorPath = (p) => /^\/editor(\/|$)/i.test(p);
 const isEditorApi = (u) => /^\/api\/editor(\/|$)/i.test(u);
 const ENTWURF = '/entwurf'; // address of the real site while the construction page is up
+const VERSION1 = '/version1'; // address of the new homepage while it is being developed
+const VERSION1_SPELLINGS = /^\/version[ _-]?1(\/.*)?$/i; // people type "/Version 1"
 const isOauth = (u) => /^\/oauth(\/|$)/i.test(u);
 
 // Headers for every response of a path; /editor gets a strict CSP and no caching.
@@ -54,9 +56,11 @@ function send(res, status, headers, body) {
 // seiten: optional { seite(pathname) -> {html, etag} | null } (see seiten.js): Live-Fassung statt Datei.
 // umbau: optional folder of the "under construction" page. If set, its files answer at the root, the real site
 // moves to /entwurf/ (noindex) and its old page addresses redirect there. Assets, /editor and /api stay at the root.
-function createServer({ root, version, log, api, seiten, umbau }) {
+// version1: optional folder of the new homepage (static, work in progress). Answers under /version1/ (noindex).
+function createServer({ root, version, log, api, seiten, umbau, version1 }) {
   const rootDir = path.resolve(root);
   const umbauDir = umbau ? path.resolve(umbau) : null;
+  const version1Dir = version1 ? path.resolve(version1) : null;
 
   return http.createServer((req, res) => {
     // Decode and normalize once: headers, routing, log redaction and file lookup all see the same path
@@ -104,6 +108,20 @@ function createServer({ root, version, log, api, seiten, umbau }) {
     }
 
     if (pathname.includes('\0')) return send(res, 400, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Bad Request\n');
+
+    if (version1Dir) {
+      const m = VERSION1_SPELLINGS.exec(pathname);
+      if (m && !pathname.startsWith(VERSION1 + '/')) {
+        const search = new URL(req.url, 'http://localhost').search;
+        return send(res, 302, { Location: VERSION1 + encodeURI(m[1] || '/') + search }, undefined);
+      }
+      if (m) {
+        res.pathHeaders = { ...SECURITY_HEADERS, 'X-Robots-Tag': 'noindex' };
+        const own = path.join(version1Dir, m[1] === '/' ? 'index.html' : m[1]);
+        const st = own.startsWith(version1Dir + path.sep) && fs.statSync(own, { throwIfNoEntry: false });
+        return st && st.isFile() ? serve(req, res, own, st, head) : notFound(res);
+      }
+    }
 
     let sitePath = pathname; // path inside the built site
     if (umbauDir) {
@@ -204,6 +222,7 @@ if (require.main === module) {
     log: console.log,
     seiten,
     umbau: process.env.UMBAU_ROOT || null,
+    version1: process.env.VERSION1_ROOT || null,
     api: {
       routes: {
         ...require('./checkout').createApi({ products: require('./products').loadProducts(), env: process.env, fetch }).routes,
