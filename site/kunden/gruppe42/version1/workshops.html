@@ -89,6 +89,8 @@ main .kontaktband h2{font-size:clamp(28px,2.9vw,38px)}main .kontaktband{padding-
 .labor-hell .roboter-labor{stroke:#2E2520}.labor-hell .roboter-labor path[fill="#fff"]{fill:#FFFBF5}.labor-hell .roboter-labor circle[fill="#4e4e4e"]{fill:#2E2520}
 .test-karte{border:0;padding:8px 0 24px}
 .test-balken-fuell{background:#D3C2AC}.ist-spitze .test-balken-fuell,.test-balken span{background:#FFCB04}
+main .kontaktband .anfrage-thema{margin:14px 0 0;font-weight:700}
+@media (max-width:345px){.marke-logo{width:118px}}
 .v3{position:relative;overflow:clip}
 .v3 .innen{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding-inline:var(--rand)}
 .v3 ul,.v3 ol{list-style:none;padding:0;margin:0}
@@ -123,6 +125,18 @@ main .kontaktband h2{font-size:clamp(28px,2.9vw,38px)}main .kontaktband{padding-
 .faden-unter{position:absolute;z-index:-1;left:-6%;top:84%;width:128%;height:auto;fill:none;stroke:#FFCB04;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .blase>h2{margin-top:0}
 .v-szene svg{overflow:visible}@media (max-width:700px){.blasen text{font-size:52px}}
+.s-angebot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 36px;margin-top:clamp(18px,2vw,26px)}
+.s-angebot p{margin:0;font-size:clamp(18px,1.6vw,20px);line-height:1.5;font-weight:450}.s-angebot p:first-child{flex:1 1 440px;max-width:32em;text-wrap:balance}
+.s-angebot p:first-child a{font-weight:700;color:inherit;text-decoration:underline;text-decoration-color:#FFCB04;text-decoration-thickness:3px;text-underline-offset:4px}
+.s-angebot .s-knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.s-link{display:inline-block;padding-block:8px;font-weight:700;color:inherit;text-decoration:underline;text-decoration-color:#FFCB04;text-decoration-thickness:3px;text-underline-offset:5px}
+.s-ich .innen{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px 56px;align-items:center;padding-block:0 clamp(56px,7vw,90px);background:var(--creme)}
+.s-ich h2{margin:0;font-size:clamp(30px,3.4vw,42px)}.s-ich p{margin:14px 0 0;max-width:36em;font-size:18px;line-height:1.55}
+.s-foto img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:55% 30%;border-radius:50%;border:5px solid #FFCB04}
+.v3 .s-logos{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 34px;margin-top:14px}
+.s-logos img{display:block;width:auto;height:auto;max-width:130px;max-height:46px;mix-blend-mode:multiply}
+@media (min-width:701px){.v-start .v-szene{max-width:900px;margin-inline:auto}.v3 .v-start h1{font-size:clamp(46px,7.4vw,88px)}}
+@media (max-width:700px){.s-ich .innen{grid-template-columns:minmax(0,1fr)}.s-foto{max-width:200px}.s-logos img{max-width:88px;max-height:36px}.v3 .s-logos{gap:20px 14px}.v3 .s-logos{justify-content:flex-start}}
 .b-seite{overflow:clip}
 .b-seite h1{font-size:clamp(38px,5vw,62px);line-height:1.14;margin:0 0 clamp(22px,2.6vw,34px)}
 .b-seite h2{text-align:center;margin:0}
@@ -295,6 +309,7 @@ section:last-child:has([data-zug])>.innen{padding-bottom:52px}
 @media (max-width:620px){.l-kopf{justify-content:flex-start;gap:14px}.l-band .l-kopf .v-bild{width:104px}}
 .b-seite .c-offen.innen{padding-block:18px 26px;text-align:center}.c-offen p{margin:0 auto;max-width:none;font-size:22px;line-height:1.5}.c-offen strong{display:block;font:400 38px/1.25 var(--hand);margin-bottom:6px}@media (max-width:620px){.c-offen strong{font-size:31px}.c-offen p{font-size:19px}}
 </style>
+<script src="js/anfrage.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -316,7 +331,7 @@ section:last-child:has([data-zug])>.innen{padding-bottom:52px}
         <li><a href="zukunftslabor.html">Zukunftslabor</a></li>
         <li class="nav-gruppe"><details>
           <summary>Lernen</summary>
-          <div class="nav-panel nav-schmal"><ul><li><a href="shop.html">Seminare</a></li><li><a href="selbsttests.html">Selbsttests</a></li><li><a href="gespraechskarten.html">Gesprächskarten</a></li></ul></div>
+          <div class="nav-panel nav-schmal"><ul><li><a href="selbsttests.html">Selbsttests</a></li><li><a href="gespraechskarten.html">Gesprächskarten</a></li></ul></div>
         </details></li>
         <li><a href="ueber-uns.html">Über uns</a></li>
         <li><a class="knopf knopf-dunkel" href="#kontakt">Reden wir</a></li>
@@ -348,7 +363,7 @@ section:last-child:has([data-zug])>.innen{padding-bottom:52px}
       <p>Vereinbaren Sie ein unverbindliches Gespräch. Wir hören zu, stellen Fragen und sagen Ihnen ehrlich, ob wir die Richtigen für Sie sind.</p>
     </div>
     <div class="knoepfe">
-      <a class="knopf knopf-dunkel" href="mailto:info@gruppe42.at?subject=Anfrage%20Erstgespr%C3%A4ch"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg>Erstgespräch vereinbaren</a>
+      <a class="knopf knopf-dunkel" href="mailto:info@gruppe42.at?subject=Anfrage%20Erstgespr%C3%A4ch"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg>Erstgespräch anfragen</a>
       <a class="knopf knopf-rand" href="tel:+4369911159870"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+43 699 111 59 870</a>
     </div>
   </div>
