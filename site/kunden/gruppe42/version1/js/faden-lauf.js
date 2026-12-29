@@ -3,14 +3,14 @@
 (function () {
 'use strict';
 var d = document, seite = d.querySelector('main > .v3'), ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!seite || !seite.querySelector('[data-blase]')) return;
+if (!seite || !seite.querySelector('[data-blase],[data-zug]')) return;
 var NS = 'http://www.w3.org/2000/svg', svg = d.createElementNS(NS, 'svg'), pfad = d.createElementNS(NS, 'path');
 svg.setAttribute('class', 'lauf'); svg.setAttribute('aria-hidden', 'true'); svg.appendChild(pfad); seite.insertBefore(svg, seite.firstChild); seite.classList.add('faden-an');
 var laenge = 0, tab = [], gezeigt = 0, laeuft = false;
 function k(el) { var r = el.getBoundingClientRect(), s = seite.getBoundingClientRect(); return { l: r.left - s.left, r: r.right - s.left, o: r.top - s.top, u: r.bottom - s.top, b: r.width }; }
 function lege() {
   var br = seite.clientWidth, klein = br <= 760, inn = seite.querySelector('.innen'), rand = parseFloat(getComputedStyle(inn).paddingLeft), kante = k(inn).l + rand;
-  var m = klein ? 11 : Math.max(16, Math.min(kante / 2, kante - 40)), L = m, R = br - m, hand = k(seite.querySelector('[data-hand]')), x = R, y = hand.o, p = 'M' + [hand.l, y], h = 40, w = 1;
+  var m = klein ? 11 : Math.max(16, Math.min(kante / 2, kante - 40)), L = m, R = br - m, griff = seite.querySelector('[data-hand]'), hand = griff ? k(griff) : { l: k(inn).r - rand - 22, o: 0 }, x = R, y = hand.o, p = 'M' + [hand.l, y], h = 40, w = 1;
   // senkrecht, leicht von Hand gezogen
   function nach(yy) {
     var n = Math.max(1, Math.round((yy - y) / 260)), s = (yy - y) / n, a = klein ? 2 : 5;
@@ -25,7 +25,8 @@ function lege() {
     else p += 'C' + [x, yy + a, x + ri * zug, yy + a, mx, yy] + 'C' + [xx - ri * zug, yy - a, xx, yy - a, xx, yy + hub];
     x = xx; y = yy + hub;
   }
-  p += 'C' + [(hand.l + R) / 2, y - 26, R, y - 10, R, y + h * 2]; y += h * 2;
+  if (griff) p += 'C' + [(hand.l + R) / 2, y - 26, R, y - 10, R, y + h * 2];
+  else p += 'C' + [hand.l + 4, 26, R, 24, R, h * 2]; y += h * 2;
   var reihen = Array.prototype.slice.call(seite.querySelectorAll('[data-quer]'));
   if (klein) reihen.forEach(function (q, i) { quer(q.dataset.quer === 'l' ? L : R, k(q).o - 20, i > 0); });
   else if (reihen.length) {
@@ -53,13 +54,17 @@ function lege() {
     var s0 = zuege[0].k, yy = s0.o + 62 * s0.b / 250;
     nach(yy - 60); p += 'C' + [x, yy - 10, x + 20, yy, s0.l, yy];
     zuege.forEach(function (z) { var f = z.k.b / 250, i = 0; p += z.d.replace(/^M[-\d.]+ [-\d.]+/, '').replace(/-?\d+(\.\d+)?/g, function (v) { return (i++ % 2 ? z.k.o : z.k.l) + v * f; }); });
-    x = R; p += 'C' + [R - 20, yy, R, yy + 10, R, yy + 60]; y = yy + 60;
+    if (seite.querySelector('[data-blase]')) { x = R; p += 'C' + [R - 20, yy, R, yy + 10, R, yy + 60]; y = yy + 60; }
   }
+  var ende2 = seite.querySelector('[data-blase]');
+  if (!ende2 && !reihe) nach(k(seite).u);
+  if (ende2) {
   var c = k(seite.querySelector('[data-blase]')), e = 28, g = x === R ? -1 : 1, st = g < 0 ? c.r - e - 60 : c.l + e + 60; c.l += 3; c.r -= 3; c.o += 3; c.u -= 3;
   function X(v) { return g > 0 ? v : c.l + c.r - v; }
   nach(c.o - 70);
   p += 'C' + [x, c.o - 20, st - g * 50, c.o, st, c.o] + 'L' + [X(c.r - e), c.o] + 'Q' + [X(c.r), c.o, X(c.r), c.o + e] + 'L' + [X(c.r), c.u - e] + 'Q' + [X(c.r), c.u, X(c.r - e), c.u];
   p += 'L' + [X(c.l + e), c.u] + 'Q' + [X(c.l), c.u, X(c.l), c.u - e] + 'L' + [X(c.l), c.o + e] + 'Q' + [X(c.l), c.o, X(c.l + e), c.o] + 'L' + [st, c.o];
+  }
   svg.setAttribute('width', br); svg.setAttribute('height', seite.offsetHeight); pfad.setAttribute('d', p);
   laenge = pfad.getTotalLength(); tab = []; var t = 0;
   for (var n = 0; n <= 400; n++) { t = Math.max(t, pfad.getPointAtLength(laenge * n / 400).y); tab.push(t); }

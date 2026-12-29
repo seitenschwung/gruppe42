@@ -42,7 +42,7 @@
 </style>
 <style data-stil3>
 @font-face{font-family:Handschrift;src:url(fonts/handschrift.woff2) format("woff2");font-display:swap}
-:root{--creme:#FAF4EA;--terrakotta:#2E2520;--sand:#FFF5DC;--fein:700;--wald:#2E2520;--breite:1100px;--hand:Handschrift,"Comic Sans MS",cursive}
+:root{--creme:#FAF4EA;--terrakotta:#2E2520;--sand:#FAF4EA;--honig-hell:#F3E9D9;--salbei:#F3E9D9;--salbei-2:#DCCDB9;--wald-linie:#5A4B41;--fein:700;--wald:#2E2520;--breite:1100px;--hand:Handschrift,"Comic Sans MS",cursive}
 .kopf{background:var(--creme);border:0}
 .kopf-innen{padding-block:16px 6px}
 .marke-logo{width:140px;height:auto}
@@ -64,7 +64,31 @@ main em{font:400 1.18em/1 var(--hand);letter-spacing:0;color:var(--espresso)}
 .seitenkopf-bild:has(.v-bild){padding:clamp(20px,3vw,34px)}.seitenkopf-bild:has(.v-bild)::before{display:none}
 .karte .v-bild{width:100%;aspect-ratio:16/10;padding:18px 18px 10px;background:#FFE58A}.karte .v-bild .kopf-f{fill:#fff}
 .zielgruppe .v-bild{aspect-ratio:4/3;padding:14px;background:#FFE58A;border-radius:20px}.zielgruppe .v-bild .kopf-f{fill:#fff}
-.pinsel{fill:currentColor;stroke:none}.v-bild .fahne,.v-bild .fuell,.v-bild .fuellg,.herz{fill:url(#schraff)}
+.pinsel{fill:currentColor;stroke:none}.v-bild .fahne,.v-bild .fuell,.v-bild .fuellg,.herz{fill:#FFCB04}
+
+.hl,.seitenkopf h1 em,.labor-hell h1 em{position:relative;z-index:0;display:inline-block}
+.hl .marker,.seitenkopf .marker,.labor-hell .marker{position:absolute;z-index:-1;left:-4%;bottom:-2%;width:108%;height:46%;fill:none;stroke:#FFCB04;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.seitenkopf .marker,.labor-hell .marker{stroke-width:16}.seitenkopf h1 em{transform:rotate(-2deg);white-space:nowrap}
+.seitenkopf h1,.seitenkopf-kompakt h1,.labor-hell h1{font-size:clamp(32px,3.5vw,44px);line-height:1.16;letter-spacing:-.02em}
+.seitenkopf-inhalt{padding-bottom:28px;gap:28px 56px}.seitenkopf-text>p:last-child{margin-top:14px;font-size:18px}.seitenkopf .brotkrumen{padding-top:14px;margin-bottom:12px}
+.seitenkopf .kicker,.labor-hell .kicker,.neu .kicker{margin-bottom:6px;color:#2E2520;font-size:18px;font-weight:700;letter-spacing:0;text-transform:none}
+.seitenkopf-bild:has(.v-bild){flex:0 1 350px;padding:0}.seitenkopf-bild .v-rahmen{display:none}
+.abschnitt{padding-block:44px}.titel{font-size:clamp(26px,2.6vw,34px)}
+main .kontaktband h2{font-size:clamp(28px,2.9vw,38px)}main .kontaktband{padding-block:46px}main .kontaktband p{margin-top:12px}
+.karten{gap:44px 48px}.karten .karte,.karten .karte:has(.knopf-dunkel):not(:has(img)){background:none;border:0;border-radius:0;overflow:visible;box-shadow:none}
+.karten .karte:hover{box-shadow:none!important}.karte-inhalt{gap:10px;padding:0}.karte h2,.abschnitte h2,.neu-liste h3{font:400 30px/1.2 var(--hand);letter-spacing:0}
+.karte .schlagworte li{padding:0;background:none;font-size:16px;font-weight:700;color:#2E2520}.karte p{font-size:17px;font-weight:450;line-height:1.5;color:#2E2520}
+.karte .schlagworte{order:1}.karte h2~*{order:2}
+.karte .v-bild{width:210px;aspect-ratio:auto;padding:0;margin-bottom:10px;background:none}.karte .v-bild .kopf-f{fill:var(--creme)}
+.abschnitte{gap:36px 48px}.abschnitte li{padding:0;border:0;background:none}.abschnitte li::before{display:none}.abschnitte .untertitel{margin:8px 0 6px;font-style:normal;font-size:18.500px;font-weight:700;line-height:1.35}
+.labor-hell .container{padding-block:22px 6px}.labor-hell .labor-kopf{align-items:center;margin:0}.labor-hell .labor-kopf p:not(.kicker){margin-top:12px}
+.labor.abschnitt{padding-block:42px}.szenen{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 34px}.szene{padding:0;background:none;border-radius:0}.szene-zeit{font:400 34px/1 var(--hand)}.szene h3{margin-top:8px}
+@media (max-width:980px){.szenen{grid-template-columns:1fr 1fr}}@media (max-width:560px){.szenen{grid-template-columns:minmax(0,1fr)}}
+.labor-hell .container{padding-bottom:26px}.labor-hell .roboter{position:static;margin:0;transform:none;height:150px;width:auto}.labor-hell .roboter-labor [stroke="#fff"],.labor-hell .roboter-labor [stroke="#FFFFFF"]{stroke:#2E2520}
+.shop-hinweis{padding:0;background:none;border:0;font-weight:700}
+.labor-hell .roboter-labor{stroke:#2E2520}.labor-hell .roboter-labor path[fill="#fff"]{fill:#FFFBF5}.labor-hell .roboter-labor circle[fill="#4e4e4e"]{fill:#2E2520}
+.test-karte{border:0;padding:8px 0 24px}
+.test-balken-fuell{background:#D3C2AC}.ist-spitze .test-balken-fuell,.test-balken span{background:#FFCB04}
 </style>
 </head>
 <body>
@@ -103,7 +127,7 @@ main em{font:400 1.18em/1 var(--hand);letter-spacing:0;color:var(--espresso)}
     <div class="seitenkopf-inhalt">
       <div class="seitenkopf-text">
         <p class="kicker">Teamklima-Schnellcheck</p>
-        <h1>Wie ist das <em>Klima</em> in Ihrem Team?</h1>
+        <h1>Wie ist das <em>Klima<svg class="marker" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22C90 8 300 6 396 14c-40 6-250 10-372 22 90-4 250-6 350-2"/></svg></em> in Ihrem Team?</h1>
         <p>Zwanzig Aussagen, fünf Minuten: Wie erleben Sie das Klima in Ihrem Team? Am Ende bekommen Sie Gesprächsfragen für das nächste Teammeeting.</p>
       </div>
       
