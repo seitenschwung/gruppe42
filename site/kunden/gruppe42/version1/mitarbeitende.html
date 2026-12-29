@@ -42,7 +42,7 @@
 </style>
 <style data-stil3>
 @font-face{font-family:Handschrift;src:url(fonts/handschrift.woff2) format("woff2");font-display:swap}
-:root{--creme:#FAF4EA;--terrakotta:#2E2520;--sand:#FFF5DC;--fein:700;--wald:#2E2520;--breite:1100px;--hand:Handschrift,"Comic Sans MS",cursive}
+:root{--creme:#FAF4EA;--terrakotta:#2E2520;--sand:#FAF4EA;--honig-hell:#F3E9D9;--salbei:#F3E9D9;--salbei-2:#DCCDB9;--wald-linie:#5A4B41;--fein:700;--wald:#2E2520;--breite:1100px;--hand:Handschrift,"Comic Sans MS",cursive}
 .kopf{background:var(--creme);border:0}
 .kopf-innen{padding-block:16px 6px}
 .marke-logo{width:140px;height:auto}
@@ -64,7 +64,220 @@ main em{font:400 1.18em/1 var(--hand);letter-spacing:0;color:var(--espresso)}
 .seitenkopf-bild:has(.v-bild){padding:clamp(20px,3vw,34px)}.seitenkopf-bild:has(.v-bild)::before{display:none}
 .karte .v-bild{width:100%;aspect-ratio:16/10;padding:18px 18px 10px;background:#FFE58A}.karte .v-bild .kopf-f{fill:#fff}
 .zielgruppe .v-bild{aspect-ratio:4/3;padding:14px;background:#FFE58A;border-radius:20px}.zielgruppe .v-bild .kopf-f{fill:#fff}
-.pinsel{fill:currentColor;stroke:none}.v-bild .fahne,.v-bild .fuell,.v-bild .fuellg,.herz{fill:url(#schraff)}
+.pinsel{fill:currentColor;stroke:none}.v-bild .fahne,.v-bild .fuell,.v-bild .fuellg,.herz{fill:#FFCB04}
+
+.hl,.seitenkopf h1 em,.labor-hell h1 em{position:relative;z-index:0;display:inline-block}
+.hl .marker,.seitenkopf .marker,.labor-hell .marker{position:absolute;z-index:-1;left:-4%;bottom:-2%;width:108%;height:46%;fill:none;stroke:#FFCB04;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.seitenkopf .marker,.labor-hell .marker{stroke-width:16}.seitenkopf h1 em{transform:rotate(-2deg);white-space:nowrap}
+.seitenkopf h1,.seitenkopf-kompakt h1,.labor-hell h1{font-size:clamp(32px,3.5vw,44px);line-height:1.16;letter-spacing:-.02em}
+.seitenkopf-inhalt{padding-bottom:28px;gap:28px 56px}.seitenkopf-text>p:last-child{margin-top:14px;font-size:18px}.seitenkopf .brotkrumen{padding-top:14px;margin-bottom:12px}
+.seitenkopf .kicker,.labor-hell .kicker,.neu .kicker{margin-bottom:6px;color:#2E2520;font-size:18px;font-weight:700;letter-spacing:0;text-transform:none}
+.seitenkopf-bild:has(.v-bild){flex:0 1 350px;padding:0}.seitenkopf-bild .v-rahmen{display:none}
+.abschnitt{padding-block:44px}.titel{font-size:clamp(26px,2.6vw,34px)}
+main .kontaktband h2{font-size:clamp(28px,2.9vw,38px)}main .kontaktband{padding-block:46px}main .kontaktband p{margin-top:12px}
+.karten{gap:44px 48px}.karten .karte,.karten .karte:has(.knopf-dunkel):not(:has(img)){background:none;border:0;border-radius:0;overflow:visible;box-shadow:none}
+.karten .karte:hover{box-shadow:none!important}.karte-inhalt{gap:10px;padding:0}.karte h2,.abschnitte h2,.neu-liste h3{font:400 30px/1.2 var(--hand);letter-spacing:0}
+.karte .schlagworte li{padding:0;background:none;font-size:16px;font-weight:700;color:#2E2520}.karte p{font-size:17px;font-weight:450;line-height:1.5;color:#2E2520}
+.karte .schlagworte{order:1}.karte h2~*{order:2}
+.karte .v-bild{width:210px;aspect-ratio:auto;padding:0;margin-bottom:10px;background:none}.karte .v-bild .kopf-f{fill:var(--creme)}
+.abschnitte{gap:36px 48px}.abschnitte li{padding:0;border:0;background:none}.abschnitte li::before{display:none}.abschnitte .untertitel{margin:8px 0 6px;font-style:normal;font-size:18.500px;font-weight:700;line-height:1.35}
+.labor-hell .container{padding-block:22px 6px}.labor-hell .labor-kopf{align-items:center;margin:0}.labor-hell .labor-kopf p:not(.kicker){margin-top:12px}
+.labor.abschnitt{padding-block:42px}.szenen{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 34px}.szene{padding:0;background:none;border-radius:0}.szene-zeit{font:400 34px/1 var(--hand)}.szene h3{margin-top:8px}
+@media (max-width:980px){.szenen{grid-template-columns:1fr 1fr}}@media (max-width:560px){.szenen{grid-template-columns:minmax(0,1fr)}}
+.labor-hell .container{padding-bottom:26px}.labor-hell .roboter{position:static;margin:0;transform:none;height:150px;width:auto}.labor-hell .roboter-labor [stroke="#fff"],.labor-hell .roboter-labor [stroke="#FFFFFF"]{stroke:#2E2520}
+.shop-hinweis{padding:0;background:none;border:0;font-weight:700}
+.labor-hell .roboter-labor{stroke:#2E2520}.labor-hell .roboter-labor path[fill="#fff"]{fill:#FFFBF5}.labor-hell .roboter-labor circle[fill="#4e4e4e"]{fill:#2E2520}
+.test-karte{border:0;padding:8px 0 24px}
+.test-balken-fuell{background:#D3C2AC}.ist-spitze .test-balken-fuell,.test-balken span{background:#FFCB04}
+.v3{position:relative;overflow:clip}
+.v3 .innen{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding-inline:var(--rand)}
+.v3 ul,.v3 ol{list-style:none;padding:0;margin:0}
+.v3 h1,.v3 h2{font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+.v3 h1{font-size:clamp(46px,10.4vw,108px)}
+.v3 h2{font-size:clamp(34px,5.4vw,60px)}
+.v3 h3{font-size:22px;font-weight:700;line-height:1.25}
+.v3 em{position:relative;z-index:0;display:inline-block;white-space:nowrap;transform:rotate(-2deg)}
+.marker,.welle,.kreis svg{position:absolute;z-index:-1;fill:none;stroke:#FFCB04;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.marker{left:-4%;bottom:-2%;width:108%;height:46%;stroke-width:17}
+.welle{left:-4%;bottom:-16%;width:108%;height:24%;stroke-width:5}
+.v-start .innen{padding-block:clamp(20px,3.4vw,44px) 40px}
+.v-szene{position:relative;margin-top:clamp(20px,3vw,36px)}
+.v-szene svg{display:block;width:100%;height:auto;overflow:visible}
+.zug{stroke:#FFCB04;stroke-width:8}
+.kopf-f{fill:var(--creme)}.auge circle{fill:currentColor;stroke:none}
+.v-zahlen .innen{padding-block:clamp(40px,5vw,64px) clamp(64px,8vw,110px)}
+.v-start .innen{padding-bottom:clamp(30px,4vw,56px)}
+.v-vision .innen{padding-block:clamp(56px,7vw,90px) clamp(90px,11vw,150px)}
+.blase{position:relative;padding:clamp(56px,7vw,88px) clamp(24px,8vw,110px);border:5px solid #FFCB04;border-radius:28px;text-align:center}
+.gans{position:absolute;width:clamp(56px,7vw,84px);fill:#FFCB04;background:var(--creme);box-sizing:content-box;padding:0 12px}
+.gans:first-child{left:clamp(18px,5vw,56px);top:-28px}.gans:last-child{right:clamp(18px,5vw,56px);bottom:-28px;transform:rotate(180deg)}
+.blase p{max-width:33em;margin:22px auto 0;font-size:clamp(19px,1.8vw,23px);line-height:1.55;text-wrap:pretty}
+.blase .warum{display:inline-block;margin:0 0 26px;padding:9px 24px;background:#FFCB04;border:1.5px solid #2E2520;border-radius:16px;font-size:18px;font-weight:700;line-height:1.3}
+.blase .hand{margin-top:34px;font:400 clamp(30px,3vw,38px)/1 var(--hand);transform:rotate(-2deg)}
+.blasen text{font-family:var(--hand);fill:currentColor;stroke:none;text-anchor:middle}
+.blase .kern{font-size:clamp(22px,2.3vw,29px);font-weight:700;line-height:1.35;max-width:25em}
+@media (max-width:700px){.zug{stroke-width:11}.v-szene svg{stroke-width:6.5}.v-szene{margin-inline:-8px}.v-szene{margin-block:36px 20px}.blase{border-width:4px}.gans:first-child{top:-20px}.gans:last-child{bottom:-20px}}
+.blase h2{margin-bottom:clamp(22px,2.4vw,32px)}
+@media (max-width:700px){.v-szene{overflow:hidden;margin-inline:calc(var(--rand)*-1)}.v-szene svg{width:112%;max-width:none;margin-left:-6%;stroke-width:6}}
+.seil{stroke:#FFCB04}.holz{fill:#fff}
+.faden-unter{position:absolute;z-index:-1;left:-6%;top:84%;width:128%;height:auto;fill:none;stroke:#FFCB04;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.blase>h2{margin-top:0}
+.v-szene svg{overflow:visible}@media (max-width:700px){.blasen text{font-size:52px}}
+.b-seite{overflow:clip}
+.b-seite h1{font-size:clamp(38px,5vw,62px);line-height:1.14;margin:0 0 clamp(22px,2.6vw,34px)}
+.b-seite h2{text-align:center;margin:0}
+.b-seite p{line-height:1.55}
+.b-kopf .innen{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,5vw,70px);align-items:center;padding-block:clamp(36px,5vw,64px) clamp(40px,5vw,70px)}
+.b-kopf p{margin:0 0 16px;font-size:clamp(19px,1.7vw,22px);max-width:27em}
+.b-kopf .b-rolle{font-weight:700;margin-bottom:10px}
+.b-sagen .innen{padding-block:clamp(44px,6vw,80px)}
+.b-sagen ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:clamp(40px,5vw,60px)}
+.b-sagen li{display:flex;flex-direction:column;align-items:center}
+.b-sagen li p{position:relative;flex:1;display:grid;place-content:center;width:100%;min-height:150px;margin:0 0 36px;padding:20px 18px;border:4px solid #2E2520;border-radius:60px 52px 64px 50px/54px 62px 50px 60px;background:#fff;text-align:center;font-size:20px;font-weight:700;line-height:1.35;text-wrap:balance}
+.b-sagen li:nth-child(even) p{background:#FFCB04;border-radius:52px 64px 50px 60px/60px 50px 62px 54px}
+.b-zipf{position:absolute;left:50%;top:calc(100% - 1px);width:44px;margin-left:-22px;fill:#fff;stroke:#2E2520;stroke-width:4;stroke-linejoin:round;overflow:visible}
+.b-sagen li:nth-child(even) .b-zipf{fill:#FFCB04}
+.b-wer{width:150px;height:auto;color:#2E2520}
+.b-dann{margin:34px 0 0;text-align:center;font:400 clamp(30px,3.4vw,42px)/1.2 var(--hand)}
+.b-seite .b-dann{line-height:1.2}
+.b-weg .innen{padding-block:clamp(50px,6vw,90px) clamp(20px,3vw,40px)}
+.b-weg ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,4vw,52px)}
+.b-weg svg{display:block;width:100%;fill:none;stroke:#FFCB04;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.b-weg li div{padding:18px 16px 0;text-align:center}
+.b-weg h3{margin:0 0 8px}.b-weg p{margin:0;font-size:18px}
+.b-stimme figure{margin:0}.b-stimme blockquote{margin:0}
+.b-stimme blockquote p{margin:0 auto;font-size:clamp(25px,3vw,36px);font-weight:700;line-height:1.3;text-wrap:balance}
+.b-stimme figcaption{margin-top:22px;font-size:18px;line-height:1.5}.b-stimme strong{display:block}
+.b-nutzen h2{text-align:left;margin-bottom:26px}
+.b-nutzen p{margin:0 0 16px;font-size:clamp(19px,1.7vw,22px);max-width:27em}
+.b-nutzen .b-quelle{font-size:17px;color:#5F5148}.b-quelle a{color:inherit}
+@media (max-width:900px){.b-sagen ul{grid-template-columns:1fr 1fr}.b-weg ol{grid-template-columns:minmax(0,1fr);gap:22px;max-width:520px;margin-inline:auto}.b-weg li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;align-items:center}.b-weg li div{padding:0;text-align:left}}
+@media (max-width:760px){.b-kopf .innen{grid-template-columns:minmax(0,1fr)}.b-kopf .v-bild{max-width:360px;margin-inline:auto}}
+@media (max-width:560px){.b-sagen ul{grid-template-columns:minmax(0,1fr);gap:18px}
+.b-sagen li{flex-direction:row-reverse;gap:22px}.b-sagen li:nth-child(even){flex-direction:row}
+.b-sagen li p{min-height:104px;margin:0;font-size:18px}.b-wer{width:96px;flex:none}
+.b-zipf{left:-33px;top:50%;margin:-14px 0 0;width:38px;transform:rotate(90deg)}
+.b-sagen li:nth-child(even) .b-zipf{left:auto;right:-33px;transform:rotate(-90deg)}}
+.b-seite h3,.b-motto{text-wrap:balance}.b-stimme figcaption{color:#2E2520}
+.b-kopf .innen{padding-bottom:clamp(20px,2.4vw,34px)}
+
+
+.b-angebot .innen{padding-block:clamp(14px,2vw,26px) clamp(34px,4vw,54px)}
+.b-angebot h2{text-align:left}
+.b-reihe{display:grid;grid-template-columns:1fr 1fr;scroll-margin-top:90px}
+.b-dunkel{position:relative;color:#FFFBF5}
+.b-dunkel,.b-hell{display:flex;align-items:center;min-height:clamp(340px,33vw,440px)}
+.rechts .b-dunkel{order:2}
+.b-halb{position:relative;z-index:1;box-sizing:border-box;width:100%;max-width:calc(var(--breite)/2);padding:clamp(56px,6vw,84px) clamp(40px,5vw,72px)}
+.links .b-dunkel,.rechts .b-hell{justify-content:flex-end}
+.links .b-dunkel .b-halb,.rechts .b-hell .b-halb{padding-left:var(--rand)}
+.links .b-hell .b-halb,.rechts .b-dunkel .b-halb{padding-right:var(--rand)}
+.b-angebot h3{margin:0 0 12px;color:#FFCB04;font:400 clamp(40px,4.2vw,58px)/1.05 var(--hand)}
+.b-angebot .b-motto{font-size:clamp(21px,1.9vw,25px);font-weight:700;line-height:1.35}
+.b-angebot p{margin:0 0 14px;font-size:clamp(18px,1.5vw,20px)}
+.b-dunkel a{display:inline-block;padding-block:6px;color:#fff;font-weight:700;text-decoration-color:#FFCB04;text-decoration-thickness:3px;text-underline-offset:6px}.b-dunkel a:hover{color:#FFCB04}
+.b-dunkel .kopf-f{fill:#5A4A1E}.b-dunkel .v-bild{color:#FFFBF5}
+.b-angebot .b-hell .v-bild{max-width:380px;margin-inline:auto}
+.lauf{position:absolute;left:0;top:0;z-index:0;fill:none;stroke:#FFCB04;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;overflow:visible}
+.faden-an .blase{border-color:transparent}.zug-an ol svg{visibility:hidden}
+@media (max-width:760px){.b-reihe{grid-template-columns:minmax(0,1fr)}.b-reihe .b-dunkel{order:0}.b-dunkel,.b-hell{min-height:0;justify-content:flex-start!important}
+.b-halb{max-width:none;padding:44px calc(var(--rand) + 14px)!important}.b-angebot .b-hell .b-halb{padding-block:26px 48px!important}.b-angebot .b-hell .v-bild{max-width:270px}.b-nutzen .v-bild{max-width:280px;margin-inline:auto}.lauf{stroke-width:4}.b-seite .innen{padding-inline:calc(var(--rand) + 8px)}}
+.b-dunkel p{font-weight:400}.b-nutzen h2{font-size:clamp(34px,3.8vw,48px)}
+.b-nutzen .v-bild{max-width:420px}.b-nutzen .b-halb{padding-block:clamp(48px,5vw,70px)}
+/* fließende Flächen, Angebote als Handschrift ohne Rahmen */
+.b-seite{isolation:isolate}
+.b-sprung{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:30px!important}
+.b-sprung a{position:relative;z-index:0;display:block;padding:6px 0;font:400 clamp(25px,2vw,28px)/1.1 var(--hand);color:#2E2520;text-decoration:none;white-space:nowrap}
+.b-sprung .welle{bottom:-4px;height:12px;stroke-width:4}.b-sprung a:hover .welle{stroke-width:8}
+
+.b-dunkel{--r:36px;background-color:#2E2520;border-radius:0 var(--r) var(--r) 0;background-image:radial-gradient(75% 85% at 100% 0,rgba(255,203,4,.28),rgba(255,203,4,.1) 45%,transparent 75%),radial-gradient(60% 70% at 0 100%,rgba(255,203,4,.21),rgba(255,203,4,.07) 45%,transparent 75%)}
+.rechts .b-dunkel{border-radius:var(--r) 0 0 var(--r);background-image:radial-gradient(75% 85% at 0 0,rgba(255,203,4,.28),rgba(255,203,4,.1) 45%,transparent 75%),radial-gradient(60% 70% at 100% 100%,rgba(255,203,4,.21),rgba(255,203,4,.07) 45%,transparent 75%)}
+#fuehrung .b-dunkel,.b-nutzen .b-dunkel{background-image:radial-gradient(58% 72% at 50% 50%,rgba(255,203,4,.27),rgba(255,203,4,.11) 50%,transparent 100%)}
+.b-dunkel,.b-hell{min-height:clamp(400px,36vw,500px)}
+.b-angebot .b-reihe+.b-reihe{margin-top:72px}
+@media (max-width:760px){.b-angebot .b-reihe+.b-reihe{margin-top:44px}.b-dunkel{--r:28px;margin-left:24px;border-radius:var(--r) 0 0 var(--r)}.rechts .b-dunkel{margin:0 24px 0 0;border-radius:0 var(--r) var(--r) 0}.b-dunkel,.b-hell{min-height:0}.b-dunkel .b-halb{padding:46px 24px 44px!important}}
+
+.b-seite h1{font-size:clamp(32px,3.5vw,44px);margin-bottom:16px}
+.b-seite h2,.b-nutzen h2{font-size:clamp(26px,2.6vw,34px)}
+.b-kopf .innen{padding-block:clamp(20px,2.4vw,32px) 14px;gap:clamp(28px,4vw,56px)}
+.b-kopf p{font-size:18px;margin-bottom:10px}.b-kopf .b-rolle{margin-bottom:6px}
+.b-kopf .v-bild{max-width:350px;margin-inline:auto}
+.b-sprung{gap:8px 24px;margin-top:18px!important}.b-sprung a{font-size:23px}.b-sprung .welle{height:10px}
+.b-angebot .innen{padding-block:14px 26px}
+.b-dunkel{--r:28px}.b-dunkel,.b-hell{min-height:270px}
+.b-halb{padding-block:28px}
+.b-angebot h3{font-size:clamp(31px,2.8vw,38px);margin-bottom:6px}
+.b-angebot .b-motto{font-size:20px;margin-bottom:8px}.b-angebot p{font-size:17px;margin-bottom:8px}
+.b-angebot .b-hell .v-bild{max-width:270px}
+.b-angebot .b-reihe+.b-reihe{margin-top:44px}
+.b-sagen .innen{padding-block:clamp(38px,4vw,54px) clamp(30px,3vw,42px)}.b-sagen ul{margin-top:28px;gap:18px}
+.b-sagen li p{min-height:92px;margin-bottom:28px;padding:12px 14px;font-size:17px;border-width:3px}.b-zipf{width:34px;margin-left:-17px;stroke-width:4.500}.b-wer{width:104px}
+.b-nutzen h2{margin-bottom:14px}.b-nutzen p{font-size:18px;margin-bottom:10px}.b-nutzen .b-quelle{font-size:16px}
+.b-nutzen .v-bild{max-width:290px;margin-inline:auto}.b-nutzen .b-halb{padding-block:28px}
+.b-weg .innen{padding-block:clamp(36px,4vw,50px) 14px}.b-weg ol{margin-top:22px}.b-weg svg{max-width:none}
+.b-weg h3{font-size:19px;margin-bottom:4px}.b-weg p{font-size:16.500px;line-height:1.5}.b-weg li div{padding-top:8px}
+.b-stimme.v-vision .innen{padding-block:44px 60px}.b-stimme .blase{padding-block:38px 32px}
+.b-stimme blockquote p{font-size:clamp(20px,2vw,25px)}.b-stimme figcaption{margin-top:12px;font-size:17px}
+
+@media (max-width:760px){.b-kopf .v-bild{max-width:235px}.b-kopf .innen{gap:12px}.b-dunkel{--r:24px}.b-dunkel,.b-hell{min-height:0}.b-dunkel .b-halb{padding:26px 22px 24px!important}
+.b-angebot .b-hell .b-halb{padding-block:14px 30px!important}.b-angebot .b-hell .v-bild{max-width:185px}.b-angebot .b-reihe+.b-reihe{margin-top:32px}.b-nutzen .v-bild{max-width:200px}.b-nutzen .b-hell .b-halb{padding-block:24px 10px!important}
+.b-sagen li p{min-height:72px}}
+@media (max-width:560px){.b-sagen ul{gap:12px}.b-sagen li p{margin:0;font-size:17px}.b-wer{width:72px}.b-zipf{left:-27px;width:32px}.b-sagen li:nth-child(even) .b-zipf{right:-27px}}
+.b-seite p{text-wrap:pretty}
+main:has(.b-seite) .kontaktband h2{font-size:clamp(28px,2.9vw,38px)}main:has(.b-seite) .kontaktband{padding-block:46px}
+@media (max-width:560px){.b-zipf{margin:-13px 0 0}}
+.b-angebot .b-dach{max-width:36em;margin:14px 0 0;font-size:18px}
+#employer-branding .b-dunkel{background-image:radial-gradient(75% 85% at 100% 100%,rgba(255,203,4,.28),rgba(255,203,4,.1) 45%,transparent 75%),radial-gradient(60% 70% at 0 0,rgba(255,203,4,.21),rgba(255,203,4,.07) 45%,transparent 75%)}
+.b-kopf .b-rolle{max-width:none;text-wrap:balance}
+
+.b-hell .kopf-f,.b-kopf .kopf-f{fill:var(--creme)}
+.b-sagen li p,.b-sagen li:nth-child(odd) p{background-color:#fff}.b-zipf{fill:#fff}.b-sagen li:nth-child(even) p{background-color:#FFCB04}
+.b-dunkel{box-shadow:0 10px 44px rgba(46,37,32,.2)}
+@media (min-width:761px){.b-dunkel{--r:40px}.links .b-dunkel{margin-right:46px}.rechts .b-dunkel{margin-left:46px}.b-dunkel .b-halb{max-width:calc(var(--breite)/2 - 46px)}.links .b-dunkel .b-halb{padding-right:20px}.rechts .b-dunkel .b-halb{padding-left:44px}}
+
+.b-seite .b-netz.innen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 48px;padding-block:4px 30px}
+.b-an{scroll-margin-top:90px}.b-an .v-bild{width:210px;max-width:100%;margin:0 0 10px}
+.b-seite .b-an p{margin:0 0 6px;font-size:17px;font-weight:450;line-height:1.5}
+.b-an h3{color:#2E2520;font-size:32px}.b-seite .b-an .b-motto{font-size:18.500px;font-weight:700;line-height:1.35}
+.b-an a{display:inline-block;padding-block:6px;color:inherit;font-weight:700;text-decoration-color:#FFCB04;text-decoration-thickness:3px;text-underline-offset:6px}
+.b-offen{align-self:center}.b-seite .b-offen .b-hand{font:400 30px/1.15 var(--hand);margin-bottom:10px;text-wrap:balance}
+.b-nutzen{position:relative;color:#FFFBF5}.b-nutzen::before{content:"";position:absolute;inset:0;background:#2E2520;z-index:-1}
+.b-nutzen .b-dunkel{background:none;box-shadow:none;margin:0}.b-nutzen .b-quelle{color:#E6DACB}.b-nutzen h2,.b-nutzen h2 em{color:#FFFBF5}.b-nutzen .b-dunkel .kopf-f{fill:#2E2520}
+.b-nutzen .b-dunkel,.b-nutzen .b-hell{min-height:0}
+@media (max-width:900px){.b-seite .b-netz.innen{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.b-nutzen .b-dunkel .b-halb{padding-bottom:0!important}.b-nutzen .b-hell .b-halb{padding-bottom:26px!important}}
+@media (max-width:620px){.b-seite .b-netz.innen{grid-template-columns:minmax(0,1fr);gap:34px}.b-an:not(.b-offen){display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}.b-an .v-bild{width:104px;max-width:none;margin:4px 0 0 -8px}.b-an h3{font-size:29px}.b-offen{padding-left:106px}}
+
+.b-an h3,.z-gruppe h3{line-height:1.2;margin-bottom:10px}
+.b-seite .b-vier.innen{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 30px}.b-vier .v-bild{width:190px}.b-vier h3{font-size:28px}
+.b-angebot>.innen:not(.b-netz){padding-block:16px 22px}
+.m-ichdu .innen{padding-block:40px 36px}.m-ichdu .m-wir{display:block;width:100%;max-width:380px;height:auto;margin:20px auto 0;color:#2E2520}
+.m-ichdu ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:900px;margin:18px auto 0;text-align:center}.m-ichdu h3{margin:0 0 4px;font-size:19px}.m-ichdu p{margin:0;font-size:17px;text-wrap:balance}
+.w-sagen li p{gap:6px;padding:16px 14px;min-height:150px}.w-sagen small{font-size:14.500px;font-weight:400;line-height:1.35}
+.z-angebote .innen{padding-block:18px 44px}.z-angebote h2{text-align:left}
+.z-gruppe{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px 40px;padding-top:34px}
+.z-gruppe h3{font:400 30px/1.2 var(--hand);margin:0}
+.z-gruppe ul{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}
+.z-gruppe h4{margin:0 0 3px;font-size:18.500px;font-weight:700;line-height:1.35}
+.b-seite .z-gruppe p{margin:0;font-size:16.500px;font-weight:450;line-height:1.5}.b-seite .z-gruppe .z-fuss{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
+.z-fuss a{padding-block:5px;color:inherit;font-weight:700;text-decoration-color:#FFCB04;text-decoration-thickness:3px;text-underline-offset:6px}
+.z-band{position:relative;color:#FFFBF5}.z-band::before{content:"";position:absolute;inset:0;background:#2E2520;z-index:-1}
+.z-band .innen{padding-block:42px 46px}.z-band h2,.z-band h2 em{color:#FFFBF5}.z-band ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;margin-top:24px}
+.z-band h3{margin:0 0 4px;font-size:19px}.z-band p{margin:0;font-size:17px;line-height:1.5}
+@media (max-width:900px){.b-seite .b-vier.innen{grid-template-columns:1fr 1fr}.z-gruppe{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media (max-width:760px){.m-ichdu ul,.z-band ul{grid-template-columns:minmax(0,1fr);gap:16px}.m-ichdu .m-wir{max-width:300px}}
+@media (max-width:620px){.b-seite .b-vier.innen,.z-gruppe ul{grid-template-columns:minmax(0,1fr)}.z-gruppe ul{gap:20px}.b-vier .v-bild{width:104px}}
+@media (max-width:560px){.w-sagen li p{min-height:104px}}
+.z-gruppe[data-wechsel]{margin-top:62px}.z-angebote+.z-band[data-wechsel]{margin-top:34px}
+.b-kopf+.b-angebot[data-wechsel]{margin-top:62px}.w-sagen[data-wechsel]{margin-top:50px}
+@media (max-width:760px){.z-gruppe[data-wechsel],.b-kopf+.b-angebot[data-wechsel]{margin-top:40px}}
+.b-schritte:last-child{padding-bottom:26px}
+.b-seite .z-foerderung{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 40px;margin:38px 0 0;font-size:17px}.z-foerderung strong{font:400 30px/1.2 var(--hand)}
+@media (max-width:900px){.b-seite .z-foerderung{grid-template-columns:minmax(0,1fr)}}
+.z-gruppe.z-eine{display:block;padding-top:24px}.z-eine h4{font:400 28px/1.2 var(--hand);margin-bottom:8px}
+@media (min-width:761px){.z-eine ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+section:last-child:has([data-zug])>.innen{padding-bottom:52px}
+.b-seite .b-frage .b-hand{font:400 30px/1.15 var(--hand);margin-bottom:10px;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -95,107 +308,20 @@ main em{font:400 1.18em/1 var(--hand);letter-spacing:0;color:var(--espresso)}
     </nav>
   </div>
 <div class="kopf-strich" aria-hidden="true"><svg viewBox="0 0 1000 44" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M1 27C160 20 300 33 480 29S840 32 1000 32"/></svg><svg viewBox="0 0 76 44"><path d="M0 32c18 0 38 8 53 4 18-5 23-24 8-31-14-6-32 5-29 19 3 13 25 16 34 5 8-11-4-24-17-21-13 2-17 17-8 25 9 7 23 0 23-11 0-9-13-13-21-7-9 6-4 20 7 20 9 0 14-8 12-15"/></svg></div></header>
-<main id="inhalt">
-
-<section class="seitenkopf">
-  <div class="container">
-    <nav class="brotkrumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Start</a></li><li aria-current="page">Mitarbeitende</li></ol></nav>
-    <div class="seitenkopf-inhalt">
-      <div class="seitenkopf-text">
-        <p class="kicker">Mitarbeitende</p>
-        <h1>Kommen, um zu <em>bleiben</em>.</h1>
-        <p>Entwicklungsmöglichkeiten und Weiterbildung entscheiden über Engagement und darüber, wie lange Menschen bleiben, gerade bei jungen Talenten. Geben Sie Ihren Mitarbeitenden die Chance, ihr volles Potenzial zu entfalten.</p>
-      </div>
-      <div class="seitenkopf-bild"><svg class="maxerl v-bild" viewBox="0 0 300 220" role="img" aria-label="Zeichnung: Zwei Maxerl arbeiten fröhlich an einem Tisch" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="schraff" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path d="M0 0h9v9H0Z" fill="#FFCB04" stroke="none"/><path d="M0 2.500h9M0 6.800h6" stroke="#FFFBF5" stroke-width=".9"/></pattern></defs><g fill="currentColor" stroke="none" opacity=".055"><path d="M15 204L270 202l1 9L15 213Z"/><path d="M39 208L291 207l-1 9L42 217Z"/><path d="M6 212L240 211l2 7L6 217Z"/></g><g transform="translate(96 222) scale(0.72 0.72)"><path class="pinsel" d="M-8.2 -169.6L-14.6 -165.4L-20.2 -160.7L-24.7 -155.6L-28.2 -150.2L-30.6 -144.4L-31.9 -138.4L-32.1 -132.2L-31.2 -125.8L-29.2 -119.4L-26.1 -113.1A2.3 2.3 0 0 0 -21.9 -114.9L-24.3 -121.2L-25.7 -127L-26.3 -132.4L-26 -137.6L-24.9 -142.6L-22.9 -147.4L-20.1 -152.2L-16.3 -156.9L-11.6 -161.6L-5.8 -166.4A2 2 0 0 0 -8.2 -169.6Z"/><ellipse class="kopf-f" stroke-width="4" cx="0" cy="0" rx="9" ry="7.2" transform="translate(-20.9 -107.7) rotate(63.4)"/><path class="pinsel" d="M0.8 -186.4L-1.2 -178.2L-2.3 -169.2L-2.7 -159.8L-2.5 -150.2L-2 -140.5L-1.4 -131L-0.9 -121.8L-0.8 -113.1L-1.2 -105L-2.4 -97.5A2.5 2.5 0 0 0 2.4 -96.5L4.4 -104.2L5.4 -112.8L5.7 -121.9L5.5 -131.4L5 -141L4.4 -150.5L3.8 -159.9L3.7 -168.9L4 -177.5L5.2 -185.6A2.3 2.3 0 0 0 0.8 -186.4Z"/><path class="pinsel" d="M7.8 -166.4L13.6 -161.6L18.3 -156.9L22.1 -152.2L24.9 -147.4L26.9 -142.6L28 -137.6L28.3 -132.4L27.7 -127L26.3 -121.2L23.9 -114.9A2.3 2.3 0 0 0 28.1 -113.1L31.2 -119.4L33.2 -125.8L34.1 -132.2L33.9 -138.4L32.6 -144.4L30.2 -150.2L26.7 -155.6L22.2 -160.7L16.6 -165.4L10.2 -169.6A2 2 0 0 0 7.8 -166.4Z"/><ellipse class="kopf-f" stroke-width="4" cx="0" cy="0" rx="9" ry="7.2" transform="translate(22.9 -107.7) rotate(116.6)"/><path class="pinsel" d="M-21.1 -243.2L-24.5 -248.9L-28.6 -253.6L-33.1 -257.1L-38 -259.4L-43.2 -260.4L-48.5 -260.2L-53.7 -258.8L-58.8 -256.2L-63.7 -252.6L-68.8 -246.9L-63.5 -242.9L-61.2 -242.5L-59.2 -241.8L-57.2 -240.7L-55.3 -239.4L-53.5 -237.7L-51.6 -235.6L-49.8 -233.1L-48 -230.2L-45.7 -226.4L-42.6 -225.3L-40.6 -225.2L-38.7 -225.5L-36.9 -226.1L-35.3 -227L-33.9 -228L-32.7 -229.1L-31.5 -230.4L-30.5 -231.7L-29.6 -232.9A1.8 1.8 0 0 0 -32.4 -235.1L-33.3 -234L-34.3 -232.9L-35.3 -232L-36.4 -231.2L-37.4 -230.5L-38.5 -230.1L-39.6 -229.8L-40.7 -229.7L-41.9 -229.8L-42.3 -229.6L-43.6 -232.6L-45.5 -235.9L-47.4 -238.8L-49.4 -241.4L-51.7 -243.6L-54.1 -245.5L-56.8 -247L-59.7 -248.1L-62.7 -248.7L-63.2 -245.1L-59.7 -248L-55.6 -251.1L-51.5 -253.2L-47.5 -254.3L-43.6 -254.6L-39.7 -254L-35.9 -252.3L-32.1 -249.7L-28.5 -245.9L-24.9 -240.8A2.3 2.3 0 0 0 -21.1 -243.2Z"/><g transform="translate(0 -222) rotate(-7)"><ellipse class="kopf-f" stroke="none" rx="35" ry="31.5"/><path class="pinsel" d="M-22.5 -22.2L-17 -25.6L-11.1 -28L-4.8 -29.2L1.7 -29.4L8 -28.4L14 -26.4L19.4 -23.4L24.1 -19.5L27.8 -15L30.5 -9.9L32 -4.5L32.4 1.1L31.5 6.5L29.5 11.8L26.4 16.6L22.3 20.9L17.4 24.4L11.7 26.9L5.6 28.5L-0.8 29L-7.1 28.4L-13.2 26.6L-18.9 23.9L-23.8 20.3L-27.8 15.9L-30.9 10.8L-32.8 5.4L-33.5 -0.3L-32.9 -6.1L-31.2 -11.7L-28.2 -16.9L-24.2 -21.6L-19.1 -25.6L-13.2 -28.7A1.6 1.6 0 0 0 -14.6 -31.6L-21 -28.7L-26.8 -24.6L-31.6 -19.5L-35.3 -13.6L-37.6 -7.1L-38.5 -0.3L-38 6.5L-35.9 13.1L-32.5 19.2L-27.8 24.6L-22 29L-15.5 32.4L-8.3 34.5L-0.9 35.3L6.6 34.8L13.8 33L20.5 29.9L26.5 25.7L31.4 20.6L35.1 14.6L37.5 8.1L38.4 1.3L37.9 -5.6L35.9 -12.1L32.5 -18.1L27.9 -23.4L22.3 -27.8L15.9 -31L9 -33L1.8 -33.8L-5.4 -33.3L-12.3 -31.5L-18.7 -28.6L-24.2 -24.7A1.5 1.5 0 0 0 -22.5 -22.2Z"/><path class="pinsel" d="M-19.7 -25.9L-15.7 -22.9L-11.4 -20.6L-6.8 -19L-2.1 -18L2.6 -17.6L7.2 -17.9L11.6 -18.7L15.7 -20L19.4 -21.8L22.6 -24A1.2 1.2 0 0 0 21.4 -26L18.1 -24.4L14.6 -23.1L10.8 -22.2L6.8 -21.7L2.7 -21.6L-1.6 -21.9L-5.8 -22.7L-10 -23.9L-14.2 -25.7L-18.3 -28.1A1.3 1.3 0 0 0 -19.7 -25.9Z"/><path class="pinsel" d="M-6.5 -14.1L-7.5 -13.2L-8.5 -12L-9.3 -10.8L-9.9 -9.4L-10.3 -8L-10.4 -6.5L-10.4 -4.9L-10.1 -3.4L-9.6 -1.9L-8.9 -0.5A2 2 0 0 0 -5.1 -1.5L-5.1 -2.9L-5 -4L-4.9 -5.1L-4.9 -6.1L-4.7 -7L-4.6 -8L-4.4 -8.9L-4.2 -9.8L-3.9 -10.8L-3.5 -11.9A1.8 1.8 0 0 0 -6.5 -14.1Z"/><path class="pinsel" d="M14.5 -14.1L13.5 -13.2L12.5 -12L11.7 -10.8L11.1 -9.4L10.7 -8L10.6 -6.5L10.6 -4.9L10.9 -3.4L11.4 -1.9L12.1 -0.5A2 2 0 0 0 15.9 -1.5L15.9 -2.9L16 -4L16.1 -5.1L16.1 -6.1L16.3 -7L16.4 -8L16.6 -8.9L16.8 -9.8L17.1 -10.8L17.5 -11.9A1.8 1.8 0 0 0 14.5 -14.1Z"/><path class="pinsel" d="M-12 12.1L-9.6 14.9L-6.7 17.3L-3.4 19L0.2 20.2L3.8 20.6L7.5 20.4L11 19.4L14.2 17.6L17.1 15.1L19.3 12.1A1.7 1.7 0 0 0 16.7 9.9L14.3 12.2L11.9 13.8L9.3 14.9L6.7 15.5L3.9 15.6L1.1 15.4L-1.7 14.7L-4.5 13.6L-7.3 12L-10 9.9A1.5 1.5 0 0 0 -12 12.1Z"/><path class="pinsel" d="M14.8 11.2L15.4 11.2L16 11.3L16.5 11.4L17 11.6L17.5 11.7L18 11.9L18.6 12.1L19.2 12.3L19.9 12.6L20.8 12.9A1.2 1.2 0 0 0 22.2 11.1L21.7 10.3L21 9.6L20.2 9L19.4 8.6L18.5 8.3L17.6 8.1L16.7 8.1L15.8 8.2L15 8.5L14.2 8.8A1.2 1.2 0 0 0 14.8 11.2Z"/><path class="pinsel" d="M1.9 18.8L2.2 20.7L3.1 22.4L4.4 23.7L6 24.3L7.7 24.3L9.3 23.7L10.7 22.5L11.6 20.8L12.1 18.8L12.1 16.6A1.1 1.1 0 0 0 9.9 16.4L9.5 18.3L8.9 19.6L8.3 20.5L7.6 21L7.1 21.2L6.5 21.2L6 21.1L5.3 20.6L4.7 19.7L4.1 18.2A1.1 1.1 0 0 0 1.9 18.8Z"/></g></g><g transform="translate(216 222) scale(0.72 0.72)"><path class="pinsel" d="M-8.3 -168.6L-15.8 -163.1L-22 -157.4L-27 -151.6L-30.6 -145.8L-32.9 -139.8L-33.7 -133.7L-33.1 -127.7L-30.9 -122L-27.4 -116.5L-22.7 -111.5A2.3 2.3 0 0 0 -19.3 -114.5L-23.3 -119.6L-25.9 -124.3L-27.4 -129L-27.8 -133.6L-27.1 -138.2L-25.3 -143.1L-22.3 -148.3L-18 -153.7L-12.5 -159.4L-5.7 -165.4A2 2 0 0 0 -8.3 -168.6Z"/><ellipse class="kopf-f" stroke-width="4" cx="0" cy="0" rx="9" ry="7.2" transform="translate(-16.1 -108.1) rotate(45)"/><path class="pinsel" d="M0.8 -186.4L-1.2 -178.2L-2.3 -169.2L-2.7 -159.8L-2.5 -150.2L-2 -140.5L-1.4 -131L-0.9 -121.8L-0.8 -113.1L-1.2 -105L-2.4 -97.5A2.5 2.5 0 0 0 2.4 -96.5L4.4 -104.2L5.4 -112.8L5.7 -121.9L5.5 -131.4L5 -141L4.4 -150.5L3.8 -159.9L3.7 -168.9L4 -177.5L5.2 -185.6A2.3 2.3 0 0 0 0.8 -186.4Z"/><path class="pinsel" d="M8.8 -164L17.9 -162.9L26.3 -162.9L33.9 -164L40.7 -166.4L46.6 -169.9L51.5 -174.5L55.3 -180.2L58.1 -186.9L59.7 -194.5L60.3 -202.8A2.3 2.3 0 0 0 55.7 -203.2L54.6 -195.3L52.7 -188.6L50.2 -183L46.9 -178.4L42.9 -174.6L38.1 -171.7L32.4 -169.6L25.7 -168.2L18 -167.7L9.2 -168A2 2 0 0 0 8.8 -164Z"/><ellipse class="kopf-f" stroke-width="4" cx="0" cy="0" rx="9" ry="7.2" transform="translate(58.3 -210) rotate(-87.3)"/><g transform="translate(0 -222) rotate(-7)"><ellipse class="kopf-f" stroke="none" rx="35" ry="31.5"/><path class="pinsel" d="M-22.5 -22.2L-17 -25.6L-11.1 -28L-4.8 -29.2L1.7 -29.4L8 -28.4L14 -26.4L19.4 -23.4L24.1 -19.5L27.8 -15L30.5 -9.9L32 -4.5L32.4 1.1L31.5 6.5L29.5 11.8L26.4 16.6L22.3 20.9L17.4 24.4L11.7 26.9L5.6 28.5L-0.8 29L-7.1 28.4L-13.2 26.6L-18.9 23.9L-23.8 20.3L-27.8 15.9L-30.9 10.8L-32.8 5.4L-33.5 -0.3L-32.9 -6.1L-31.2 -11.7L-28.2 -16.9L-24.2 -21.6L-19.1 -25.6L-13.2 -28.7A1.6 1.6 0 0 0 -14.6 -31.6L-21 -28.7L-26.8 -24.6L-31.6 -19.5L-35.3 -13.6L-37.6 -7.1L-38.5 -0.3L-38 6.5L-35.9 13.1L-32.5 19.2L-27.8 24.6L-22 29L-15.5 32.4L-8.3 34.5L-0.9 35.3L6.6 34.8L13.8 33L20.5 29.9L26.5 25.7L31.4 20.6L35.1 14.6L37.5 8.1L38.4 1.3L37.9 -5.6L35.9 -12.1L32.5 -18.1L27.9 -23.4L22.3 -27.8L15.9 -31L9 -33L1.8 -33.8L-5.4 -33.3L-12.3 -31.5L-18.7 -28.6L-24.2 -24.7A1.5 1.5 0 0 0 -22.5 -22.2Z"/><g stroke-width="4.6"><path d="M-22-12.500q11-2.500 22 0c1 9-1 16-5 17.500q-6 1.500-12 0c-4-2-6-9-5-17.500ZM8-12.500q11-2.500 22 0c1 9-1 16-5 17.500q-6 1.500-12 0c-4-2-6-9-5-17.500Z" transform="translate(0 -1.500)"/><path d="M0-10.500q4-3 8 0M-22-11.500l-11-1"/></g><g class="auge"><circle cx="-8" cy="-5" r="3.4"/><circle cx="21" cy="-5" r="3.4"/></g><path class="pinsel" d="M-12 14.1L-9.6 16.9L-6.7 19.3L-3.4 21L0.2 22.2L3.8 22.6L7.5 22.4L11 21.4L14.2 19.6L17.1 17.1L19.3 14.1A1.7 1.7 0 0 0 16.7 11.9L14.3 14.2L11.9 15.8L9.3 16.9L6.7 17.5L3.9 17.6L1.1 17.4L-1.7 16.7L-4.5 15.6L-7.3 14L-10 11.9A1.5 1.5 0 0 0 -12 14.1Z"/><path class="pinsel" d="M14.8 13.2L15.4 13.2L16 13.3L16.5 13.4L17 13.6L17.5 13.7L18 13.9L18.6 14.1L19.2 14.3L19.9 14.6L20.8 14.9A1.2 1.2 0 0 0 22.2 13.1L21.7 12.3L21 11.6L20.2 11L19.4 10.6L18.5 10.3L17.6 10.1L16.7 10.1L15.8 10.2L15 10.5L14.2 10.8A1.2 1.2 0 0 0 14.8 13.2Z"/><path class="pinsel" d="M1.9 20.8L2.2 22.7L3.1 24.4L4.4 25.7L6 26.3L7.7 26.3L9.3 25.7L10.7 24.5L11.6 22.8L12.1 20.8L12.1 18.6A1.1 1.1 0 0 0 9.9 18.4L9.5 20.3L8.9 21.6L8.3 22.5L7.6 23L7.1 23.2L6.5 23.2L6 23.1L5.3 22.6L4.7 21.7L4.1 20.2A1.1 1.1 0 0 0 1.9 20.8Z"/></g></g><path class="kopf-f" d="M66 104h66l10 54H56Z"/><path d="M18 160h264M48 160v52M252 160v52"/><path class="fuellg" d="M160 130h22v28h-22Z"/><path d="M182 136c12-2 12 16 0 14M166 120c-4-6 4-8 0-15M176 120c-4-6 4-8 0-15" stroke-width="3"/></svg><svg class="v-rahmen" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path d="M18 14C300 4 700 8 984 12c8 150 6 320 0 474C690 494 320 492 14 488 6 340 8 170 18 14Z"/><path d="M8 26C330 14 690 18 992 6c-4 170 2 330-6 488C660 484 340 498 22 480 16 320 20 160 10 8"/></svg></div>
-    </div>
-  </div>
-</section>
-<section class="abschnitt" aria-labelledby="angebote-titel">
-  <div class="container">
-    <div class="kopfzeile">
-      <div><h2 class="titel" id="angebote-titel"><span data-anzahl>11</span> Angebote, nach Schwerpunkt.</h2></div>
-      <div class="filter" data-filter role="group" aria-label="Angebote filtern" hidden>
-        <button type="button" data-wert="" aria-pressed="true">Alle</button><button type="button" data-wert="Selbstkompetenz" aria-pressed="false">Selbstkompetenz</button><button type="button" data-wert="Beziehungskompetenz" aria-pressed="false">Beziehungskompetenz</button><button type="button" data-wert="Methodenkompetenz" aria-pressed="false">Methodenkompetenz</button><button type="button" data-wert="Lehrgang" aria-pressed="false">Lehrgang</button>
-      </div>
-    </div>
-    <ul class="workshops" aria-live="polite">
-      <li data-kategorie="Selbstkompetenz"><article class="workshop">
-        <p class="workshop-kat">Selbstkompetenz</p>
-        <h3>Selbstbild und Fremdbild</h3>
-        <p>Offen und vertrauensvoll auf andere zugehen, die eigene Wirkung kennen und sich realistisch einschätzen.</p>
-        <p class="workshop-fuss"><span>Dauer <strong>2 Tage</strong></span><a href="#kontakt">Anfragen<span class="sr-only">: Selbstbild und Fremdbild</span></a></p>
-      </article></li>
-      <li data-kategorie="Selbstkompetenz"><article class="workshop">
-        <p class="workshop-kat">Selbstkompetenz</p>
-        <h3>Burn-out-Prävention</h3>
-        <p>Eigene Stressoren und Warnsignale erkennen und Beruf und Privatleben in gesunder Balance halten.</p>
-        <p class="workshop-fuss"><span>Dauer <strong>2 Tage</strong></span><a href="#kontakt">Anfragen<span class="sr-only">: Burn-out-Prävention</span></a></p>
-      </article></li>
-      <li data-kategorie="Selbstkompetenz"><article class="workshop">
-        <p class="workshop-kat">Selbstkompetenz</p>
-        <h3>Potenzialentfaltung</h3>
-        <p>Eigene Spielräume und Stärken erkennen und beruflich wie privat gezielt einsetzen.</p>
-        <p class="workshop-fuss"><span>Dauer <strong>2 Tage</strong></span><a href="#kontakt">Anfragen<span class="sr-only">: Potenzialentfaltung</span></a></p>
-      </article></li>
-      <li data-kategorie="Selbstkompetenz"><article class="workshop">
-        <p class="workshop-kat">Selbstkompetenz</p>
-        <h3>Zeitressourcen optimal nutzen</h3>
-        <p>Prioritäten setzen, Zeitdiebe erkennen und Freizeit ohne schlechtes Gewissen genießen.</p>
-        <p class="workshop-fuss"><span>Dauer <strong>2 Tage</strong></span><a href="#kontakt">Anfragen<span class="sr-only">: Zeitressourcen optimal nutzen</span></a></p>
-      </article></li>
-      <li data-kategorie="Beziehungskompetenz"><article class="workshop">
-        <p class="workshop-kat">Beziehungskompetenz</p>
-        <h3>Erfolgreich kommunizieren</h3>
-        <p>Klar, offen und wertfrei kommunizieren, einfühlsam zuhören und Position beziehen.</p>
-        <p class="workshop-fuss"><span>Dauer <strong>3 Tage</strong></span><a href="#kontakt">Anfragen<span class="sr-only">: Erfolgreich kommunizieren</span></a></p>
-      </article></li>
-      <li data-kategorie="Beziehungskompetenz"><article class="workshop">
-        <p class="workshop-kat">Beziehungskompetenz</p>
-        <h3>Umgang mit schwierigen Situationen</h3>
-        <p>Eigene Konfliktmuster kennen, Konflikte früh erkennen und mit kreativen Strategien lösen.</p>
-        <p class="workshop-fuss"><span>Dauer <strong>2 Tage</strong></span><a href="#kontakt">Anfragen<span class="sr-only">: Umgang mit schwierigen Situationen</span></a></p>
-      </article></li>
-      <li data-kategorie="Beziehungskompetenz"><article class="workshop">
-        <p class="workshop-kat">Beziehungskompetenz</p>
-        <h3>Interkulturelle Kompetenz</h3>
-        <p>Kulturelle Prägungen verstehen und erfolgreich in multikulturellen Teams arbeiten.</p>
-        <p class="workshop-fuss"><span>Dauer <strong>2 Tage</strong></span><a href="#kontakt">Anfragen<span class="sr-only">: Interkulturelle Kompetenz</span></a></p>
-      </article></li>
-      <li data-kategorie="Beziehungskompetenz"><article class="workshop">
-        <p class="workshop-kat">Beziehungskompetenz</p>
-        <h3>Kund:innen zu Fans machen</h3>
-        <p>Vertrauensvolle Beziehungen aufbauen, professionell mit Reklamationen umgehen und überzeugend beraten.</p>
-        <p class="workshop-fuss"><span>Dauer <strong>2 Tage</strong></span><a href="#kontakt">Anfragen<span class="sr-only">: Kund:innen zu Fans machen</span></a></p>
-      </article></li>
-      <li data-kategorie="Methodenkompetenz"><article class="workshop">
-        <p class="workshop-kat">Methodenkompetenz</p>
-        <h3>Besprechungen und Workshops moderieren</h3>
-        <p>Meetings effizient und ergebnisorientiert leiten und Gruppen produktiver machen.</p>
-        <p class="workshop-fuss"><span>Dauer <strong>2 Tage</strong></span><a href="#kontakt">Anfragen<span class="sr-only">: Besprechungen und Workshops moderieren</span></a></p>
-      </article></li>
-      <li data-kategorie="Methodenkompetenz"><article class="workshop">
-        <p class="workshop-kat">Methodenkompetenz</p>
-        <h3>Erfolgreich präsentieren</h3>
-        <p>Publikumsgerecht und überzeugend präsentieren, mit Medien und Körpersprache.</p>
-        <p class="workshop-fuss"><span>Dauer <strong>2 Tage</strong></span><a href="#kontakt">Anfragen<span class="sr-only">: Erfolgreich präsentieren</span></a></p>
-      </article></li>
-      <li data-kategorie="Lehrgang"><article class="workshop">
-        <p class="workshop-kat">Lehrgang</p>
-        <h3>Moderation und Visualisierungstechniken</h3>
-        <p>Eigene Moderationsdesigns entwickeln, Gruppenprozesse steuern und auch in schwierigen Situationen gelassen bleiben.</p>
-        <p class="workshop-fuss"><span>Dauer <strong>6 Tage (48 UE)</strong></span><a href="#kontakt">Anfragen<span class="sr-only">: Moderation und Visualisierungstechniken</span></a></p>
-      </article></li>
-    </ul>
-    
-  </div>
-</section>
-<section class="rahmen abschnitt" aria-labelledby="rahmen-titel">
-  <div class="container">
-    <h2 class="titel" id="rahmen-titel">Abgestimmt auf <em>Ihr</em> Unternehmen.</h2>
-    <ul><li><strong>Inhouse oder außer Haus</strong>In Ihren Räumen oder in einem Seminarhotel, ganz nach Ihrem Bedarf.</li><li><strong>Inhalte nach Maß</strong>Jeder Workshop wird an Ihre Ziele, Ihr Team und Ihre Branche angepasst.</li><li><strong>Viel Praxis</strong>Übungen und Beispiele aus dem Alltag statt Frontalvortrag. Sofort umsetzbar.</li></ul>
-  </div>
-</section>
-<section class="sand abschnitt zitat-gross" aria-label="Stimme"><div class="container"><figure class="stimme-haupt"><blockquote><p>„Du bist sehr auf unsere unterschiedlichen Charaktere und Bedürfnisse eingegangen und hast es uns einfach gemacht, ganz offen mit den Themen umzugehen.“</p></blockquote><figcaption><strong>Sabine Prucha</strong> · Wiener Betriebs- und Baugesellschaft mbH</figcaption></figure></div></section>
+<main id="inhalt"><div class="v3 b-seite">
+<section class="b-kopf"><div class="innen"><div>
+<p class="b-rolle">Mitarbeitende</p>
+<h1>Kommen, um zu <em>bleiben<svg class="marker" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22C90 8 300 6 396 14c-40 6-250 10-372 22 90-4 250-6 350-2"/></svg></em>.</h1>
+<p>Entwicklungsmöglichkeiten und Weiterbildung entscheiden über Engagement und darüber, wie lange Menschen bleiben, gerade bei jungen Talenten. Geben Sie Ihren Mitarbeitenden die Chance, ihr volles Potenzial zu entfalten.</p>
+</div><svg class="maxerl v-bild" viewBox="0 0 300 220" role="img" aria-label="Zeichnung: Zwei Maxerl arbeiten fröhlich an einem Tisch" fill="currentColor"><path d="M16 209L46.5 209L81 209L115.5 208.4L150 209L184.5 208.4L219 208.4L253.5 208.4L288 208.4L283 215.9L253.5 215.5L219 217.2L184.5 216L150 216.8L115.5 217.9L81 217.9L46.5 217.4L12 217.2Z" fill="#FFCB04" stroke="#FFCB04" stroke-width="2" stroke-linejoin="round"/><path d="M50 164v46M250 164v46" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(92 234) scale(0.8 0.8)"><path d="M2.4 -142.2L-1.4 -142.4L-5.1 -142.3L-8.6 -142.1L-11.9 -141.7L-15.1 -141.1L-18.1 -140.3L-20.9 -139.4L-23.5 -138.2L-25.9 -136.9L-28.2 -135.3L-30.2 -133.6L-32 -131.6L-33.6 -129.5L-35 -127.2L-36.1 -124.7L-37 -122L-37.7 -119.2L-38.1 -116.2L-38.3 -113.1L-38.3 -109.9L-38.1 -106.5L-37.6 -103L-36.9 -99.3L-35.9 -95.6A1.6 1.6 0 0 0 -32.8 -96.2L-33.3 -100L-33.7 -103.5L-33.9 -106.9L-34 -110L-33.8 -113L-33.5 -115.7L-33 -118.3L-32.3 -120.7L-31.5 -122.8L-30.5 -124.9L-29.4 -126.7L-28.1 -128.4L-26.6 -129.9L-25 -131.4L-23.2 -132.6L-21.2 -133.8L-19 -134.9L-16.6 -135.8L-14 -136.6L-11.1 -137.3L-8.1 -137.8L-4.8 -138.3L-1.3 -138.6L2.4 -138.9A1.7 1.7 0 0 0 2.4 -142.2Z"/><ellipse cx="-33.5" cy="-93" rx="4.7" ry="3.5" transform="rotate(80.8 -33.5 -93)"/><path d="M2.3 -157L2.2 -156.8L2.2 -156.6L2 -156.3L1.9 -156L1.7 -155.5L1.6 -155.1L1.4 -154.5L1.2 -153.8L1 -153.1L0.9 -152.3L0.7 -151.3L0.6 -150.2L0.5 -149L0.5 -147.7L0.5 -146.1L0.5 -144.4L0.7 -142.5L0.8 -140.6L1 -138.5L1.2 -136.4L1.5 -134.2L1.7 -131.9L1.9 -129.7L2 -127.5L2.2 -125.3L2.2 -123.1L2.2 -121.1L2.1 -119.2L1.9 -117.2L1.6 -115.1L1.3 -112.9L0.8 -110.5L0.3 -108.2L-0.2 -105.8L-0.8 -103.4L-1.4 -101.2L-1.9 -99L-2.4 -96.9L-2.9 -95L-3.3 -93.2L-3.6 -91.7L-3.8 -90.5A2.1 2.1 0 0 0 0.2 -89.4L0.6 -90.5L1.1 -91.9L1.7 -93.5L2.3 -95.4L3.1 -97.4L3.8 -99.6L4.5 -101.9L5.3 -104.2L6 -106.7L6.6 -109.1L7.2 -111.6L7.7 -114L8.1 -116.4L8.3 -118.6L8.5 -120.9L8.5 -123.2L8.3 -125.6L8.2 -127.9L7.9 -130.3L7.6 -132.6L7.3 -134.9L6.9 -137.1L6.5 -139.3L6.2 -141.3L5.9 -143.2L5.6 -145L5.4 -146.5L5.2 -147.9L5.2 -149.1L5.1 -150.1L5.1 -151.1L5.1 -151.9L5.2 -152.6L5.2 -153.1L5.3 -153.7L5.4 -154.1L5.5 -154.5L5.5 -154.9L5.6 -155.2L5.7 -155.6L5.8 -156.1L5.8 -156.4A1.8 1.8 0 0 0 2.3 -157Z"/><circle cx="8.3" cy="-192.5" r="34" class="kopf-f"/><path d="M-2 -162L-6.1 -163.8L-9.8 -166L-13.2 -168.7L-16.2 -171.9L-18.7 -175.4L-20.7 -179.3L-22.1 -183.3L-23 -187.5L-23.3 -191.8L-23 -196L-22.1 -200.2L-20.7 -204.2L-18.8 -208L-16.4 -211.4L-13.5 -214.5L-10.3 -217.2L-6.8 -219.5L-3 -221.3L1 -222.5L5.1 -223.2L9.3 -223.4L13.5 -223.1L17.6 -222.1L21.5 -220.7L25.2 -218.7L28.7 -216.3L31.8 -213.4L34.4 -210L36.7 -206.4L38.3 -202.5L39.5 -198.3L40 -194.1L40 -189.8L39.4 -185.5L38.2 -181.4L36.4 -177.4L34.2 -173.7L31.4 -170.4L28.2 -167.4L24.7 -164.9L20.9 -162.9L16.8 -161.4L12.5 -160.5L8.2 -160.1L3.8 -160.3L-0.6 -161L-4.8 -162.4L-9 -164.3A1.2 1.2 0 0 0 -10.1 -162.1L-5.9 -159.8L-1.4 -158.1L3.3 -157L8.2 -156.6L13 -156.8L17.8 -157.7L22.5 -159.2L26.9 -161.3L31 -164L34.7 -167.3L38 -171L40.7 -175.1L42.8 -179.7L44.3 -184.4L45.2 -189.4L45.3 -194.4L44.7 -199.3L43.5 -204.2L41.6 -208.8L39 -213.1L35.9 -217.1L32.3 -220.5L28.3 -223.5L23.9 -225.8L19.2 -227.5L14.4 -228.6L9.4 -229L4.5 -228.8L-0.3 -227.9L-5 -226.3L-9.4 -224.2L-13.5 -221.5L-17.2 -218.2L-20.5 -214.6L-23.2 -210.5L-25.3 -206L-26.8 -201.4L-27.6 -196.6L-27.8 -191.7L-27.3 -186.8L-26.2 -182.1L-24.4 -177.5L-21.9 -173.3L-19 -169.5L-15.5 -166.1L-11.7 -163.3L-7.5 -161.1L-3.1 -159.5A1.3 1.3 0 0 0 -2 -162Z"/><g transform="translate(8.3 -192.5) rotate(6.8) scale(1.13 1.13)"><ellipse cx="-5.5" cy="-4" rx="2.9" ry="3.9"/><ellipse cx="13.5" cy="-4" rx="2.9" ry="3.9"/><path d="M-10.9 -13.8L-10.6 -13.9L-10.3 -14.1L-10 -14.3L-9.6 -14.6L-9.2 -14.8L-8.7 -15.1L-8.3 -15.4L-7.9 -15.7L-7.5 -16L-7.1 -16.2L-6.7 -16.4L-6.4 -16.6L-6.1 -16.7L-5.9 -16.8L-5.8 -16.9L-5.5 -16.9L-5.2 -17L-4.9 -17L-4.5 -17L-4.1 -17L-3.7 -17L-3.3 -17L-2.9 -17L-2.5 -17L-2.1 -17L-1.7 -17L-1.4 -17L-1.1 -17A1 1 0 0 0 -0.9 -19L-1 -19.1L-1.3 -19.2L-1.6 -19.4L-1.9 -19.5L-2.3 -19.7L-2.7 -19.8L-3.2 -20L-3.7 -20.1L-4.2 -20.3L-4.7 -20.3L-5.3 -20.4L-5.9 -20.4L-6.5 -20.3L-7.1 -20.2L-7.6 -19.9L-8.2 -19.6L-8.7 -19.3L-9.1 -18.9L-9.6 -18.5L-10 -18.1L-10.4 -17.7L-10.7 -17.2L-11 -16.8L-11.3 -16.4L-11.6 -16L-11.8 -15.7L-12 -15.4L-12.1 -15.2A0.9 0.9 0 0 0 -10.9 -13.8Z"/><path d="M9.1 -17L9.4 -17L9.7 -17L10.1 -17L10.5 -17L10.9 -17L11.3 -17L11.7 -17L12.1 -17L12.5 -17L12.9 -17L13.2 -17L13.5 -16.9L13.8 -16.9L13.9 -16.8L14.1 -16.7L14.4 -16.6L14.7 -16.4L15.1 -16.2L15.5 -16L15.9 -15.7L16.3 -15.4L16.7 -15.1L17.2 -14.8L17.6 -14.6L18 -14.3L18.3 -14.1L18.6 -13.9L18.9 -13.8A0.9 0.9 0 0 0 20.1 -15.2L20 -15.4L19.8 -15.7L19.6 -16L19.3 -16.4L19 -16.8L18.7 -17.2L18.4 -17.7L18 -18.1L17.6 -18.5L17.1 -18.9L16.7 -19.3L16.2 -19.6L15.6 -19.9L15.1 -20.2L14.5 -20.3L13.9 -20.4L13.3 -20.4L12.7 -20.3L12.2 -20.3L11.7 -20.1L11.2 -20L10.7 -19.8L10.3 -19.7L9.9 -19.5L9.6 -19.4L9.3 -19.2L9 -19.1L8.9 -19A1 1 0 0 0 9.1 -17Z"/><path d="M-9.3 10.6L-9.2 10.9L-9 11.3L-8.8 11.8L-8.6 12.4L-8.3 13L-8 13.7L-7.6 14.4L-7.2 15.1L-6.7 15.8L-6.1 16.5L-5.5 17.2L-4.8 17.8L-4 18.3L-3.2 18.8L-2.3 19.1L-1.4 19.4L-0.4 19.6L0.7 19.7L1.8 19.9L2.9 19.9L4 20L5.1 19.9L6.2 19.9L7.3 19.7L8.4 19.6L9.4 19.4L10.3 19.1L11.2 18.8L12 18.3L12.8 17.8L13.5 17.2L14.1 16.5L14.7 15.8L15.2 15.1L15.6 14.4L16 13.7L16.3 13L16.6 12.4L16.8 11.8L17 11.3L17.2 10.9L17.3 10.6A1 1 0 0 0 15.7 9.4L15.4 9.7L15 10.1L14.7 10.5L14.3 11L13.9 11.6L13.5 12.1L13 12.6L12.6 13.2L12.1 13.7L11.6 14.1L11.2 14.5L10.7 14.8L10.3 15.1L9.8 15.2L9.3 15.4L8.5 15.5L7.7 15.6L6.9 15.7L5.9 15.7L5 15.8L4 15.8L3 15.8L2.1 15.7L1.1 15.7L0.3 15.6L-0.5 15.5L-1.3 15.4L-1.8 15.2L-2.3 15.1L-2.7 14.8L-3.2 14.5L-3.6 14.1L-4.1 13.7L-4.6 13.2L-5 12.6L-5.5 12.1L-5.9 11.6L-6.3 11L-6.7 10.5L-7 10.1L-7.4 9.7L-7.7 9.4A1 1 0 0 0 -9.3 10.6Z"/></g><path d="M2.4 -139.5L6.3 -139.2L9.9 -138.9L13.2 -138.4L16.3 -137.8L19.1 -137L21.7 -136.2L24.1 -135.1L26.2 -134L28.1 -132.8L29.8 -131.4L31.3 -130L32.6 -128.4L33.7 -126.7L34.6 -124.8L35.3 -122.8L35.9 -120.7L36.3 -118.3L36.5 -115.8L36.6 -113.1L36.5 -110.2L36.2 -107.1L35.7 -103.8L35 -100.3L34.2 -96.5A1.6 1.6 0 0 0 37.2 -95.6L38.5 -99.3L39.5 -102.9L40.3 -106.4L40.9 -109.7L41.2 -112.9L41.3 -116L41.1 -118.9L40.7 -121.7L40.1 -124.4L39.2 -126.9L38 -129.2L36.6 -131.4L35 -133.5L33.1 -135.3L31 -137L28.6 -138.4L26 -139.7L23.3 -140.7L20.3 -141.6L17.1 -142.2L13.7 -142.7L10.1 -143L6.4 -143L2.5 -142.8A1.7 1.7 0 0 0 2.4 -139.5Z"/><ellipse cx="35.3" cy="-93.1" rx="4.7" ry="3.5" transform="rotate(103.6 35.3 -93.1)"/></g><g transform="translate(212 234) scale(-0.8 0.8)"><path d="M4.1 -142.5L0 -142.5L-3.9 -142.2L-7.6 -141.8L-11 -141.1L-14.2 -140.3L-17.1 -139.3L-19.7 -138.1L-22.1 -136.8L-24.3 -135.2L-26.1 -133.4L-27.7 -131.4L-28.9 -129.3L-29.8 -127L-30.4 -124.5L-30.6 -122L-30.5 -119.4L-30.1 -116.7L-29.4 -113.9L-28.4 -111L-27.1 -108L-25.5 -105L-23.6 -101.9L-21.5 -98.6L-19 -95.3A1.6 1.6 0 0 0 -16.4 -97L-18.4 -100.5L-20.2 -103.8L-21.7 -106.9L-23 -109.8L-24 -112.5L-24.8 -115.1L-25.3 -117.5L-25.6 -119.7L-25.6 -121.8L-25.4 -123.6L-25 -125.4L-24.4 -127L-23.5 -128.5L-22.4 -130L-21 -131.3L-19.4 -132.6L-17.5 -133.8L-15.2 -134.9L-12.7 -135.8L-9.9 -136.7L-6.8 -137.5L-3.4 -138.2L0.3 -138.7L4.3 -139.2A1.7 1.7 0 0 0 4.1 -142.5Z"/><ellipse cx="-16.5" cy="-93.4" rx="4.7" ry="3.5" transform="rotate(59.5 -16.5 -93.4)"/><path d="M2.9 -156.6L2.9 -156.3L2.9 -156L2.8 -155.7L2.8 -155.3L2.7 -154.9L2.7 -154.4L2.6 -153.9L2.6 -153.3L2.5 -152.6L2.5 -151.8L2.4 -150.9L2.4 -149.9L2.4 -148.8L2.3 -147.4L2.4 -145.9L2.4 -144.2L2.5 -142.4L2.7 -140.5L2.8 -138.4L3 -136.3L3.2 -134.1L3.4 -131.9L3.5 -129.7L3.6 -127.5L3.7 -125.3L3.7 -123.2L3.6 -121.1L3.5 -119.2L3.2 -117.2L2.9 -115.1L2.4 -112.8L1.9 -110.5L1.3 -108.1L0.6 -105.7L0 -103.4L-0.7 -101.1L-1.3 -98.9L-1.9 -96.8L-2.5 -94.9L-3 -93.2L-3.4 -91.7L-3.6 -90.5A2.1 2.1 0 0 0 0.3 -89.3L0.8 -90.4L1.4 -91.7L2 -93.3L2.8 -95.2L3.6 -97.2L4.4 -99.3L5.3 -101.6L6.1 -104L6.9 -106.4L7.7 -108.9L8.3 -111.3L8.9 -113.7L9.3 -116.1L9.7 -118.4L9.8 -120.7L9.9 -123L9.9 -125.3L9.7 -127.7L9.6 -130L9.3 -132.4L9 -134.7L8.7 -136.9L8.4 -139L8.1 -141L7.8 -142.9L7.5 -144.7L7.3 -146.3L7.1 -147.7L7 -148.9L6.9 -150L6.8 -151L6.7 -151.9L6.7 -152.6L6.7 -153.3L6.6 -153.8L6.6 -154.3L6.6 -154.8L6.6 -155.2L6.6 -155.5L6.5 -155.9L6.5 -156.2L6.5 -156.6A1.8 1.8 0 0 0 2.9 -156.6Z"/><circle cx="5" cy="-192.6" r="34" class="kopf-f"/><path d="M-5.2 -162.3L-9.3 -164.1L-13 -166.4L-16.3 -169.1L-19.3 -172.2L-21.8 -175.6L-23.8 -179.4L-25.3 -183.4L-26.3 -187.6L-26.6 -191.9L-26.4 -196.2L-25.6 -200.4L-24.2 -204.4L-22.3 -208.2L-19.9 -211.7L-17.1 -214.9L-13.8 -217.6L-10.2 -219.8L-6.4 -221.6L-2.4 -222.8L1.8 -223.4L6 -223.6L10.1 -223.1L14.2 -222.1L18.1 -220.6L21.8 -218.6L25.2 -216.1L28.2 -213.3L30.9 -210L33.1 -206.4L34.8 -202.5L36 -198.4L36.6 -194.2L36.6 -189.9L36.1 -185.6L35 -181.4L33.3 -177.4L31 -173.7L28.3 -170.3L25.1 -167.3L21.6 -164.8L17.7 -162.7L13.5 -161.2L9.2 -160.3L4.9 -160L0.4 -160.2L-3.9 -161.1L-8.1 -162.5L-12.2 -164.4A1.2 1.2 0 0 0 -13.4 -162.2L-9.2 -159.9L-4.7 -158.1L0 -157L4.9 -156.5L9.7 -156.7L14.6 -157.5L19.3 -159L23.8 -161.1L27.9 -163.9L31.6 -167.2L34.9 -171L37.5 -175.2L39.6 -179.7L41 -184.5L41.8 -189.5L41.8 -194.4L41.2 -199.4L39.9 -204.2L38 -208.8L35.5 -213.1L32.4 -217L28.8 -220.4L24.8 -223.3L20.5 -225.7L15.9 -227.5L11.1 -228.6L6.1 -229.1L1.2 -229L-3.7 -228.1L-8.4 -226.6L-12.9 -224.5L-17 -221.8L-20.8 -218.6L-24 -214.8L-26.7 -210.7L-28.8 -206.2L-30.3 -201.5L-31.1 -196.7L-31.2 -191.8L-30.6 -186.9L-29.4 -182.2L-27.5 -177.7L-25.1 -173.6L-22.1 -169.8L-18.6 -166.5L-14.8 -163.7L-10.6 -161.4L-6.3 -159.8A1.3 1.3 0 0 0 -5.2 -162.3Z"/><g transform="translate(5 -192.6) rotate(-0.1) scale(1.13 1.13)"><ellipse cx="-5.5" cy="-4" rx="2.9" ry="3.9"/><ellipse cx="13.5" cy="-4" rx="2.9" ry="3.9"/><path d="M-9.8 -9.8L-8.9 -10.3L-8 -10.7L-7 -10.9L-6.1 -11L-5.1 -11L-4.2 -10.9L-3.3 -10.6L-2.4 -10.2L-1.6 -9.7L-0.9 -9.1L-0.3 -8.5L0.3 -7.7L0.7 -6.9L1 -6L1.2 -5.1L1.3 -4.2L1.3 -3.3L1.1 -2.4L0.9 -1.5L0.5 -0.6L0 0.1L-0.6 0.8L-1.3 1.5L-2.1 2L-2.9 2.4L-3.8 2.7L-4.7 2.9L-5.7 3L-6.6 2.9L-7.6 2.8L-8.5 2.5L-9.3 2L-10.1 1.5L-10.9 0.9L-11.5 0.1L-12.1 -0.7L-12.5 -1.6L-12.8 -2.6L-13 -3.6L-13.1 -4.6L-13 -5.6L-12.7 -6.6L-12.4 -7.6L-11.9 -8.6L-11.3 -9.4L-10.6 -10.2L-9.7 -10.9L-8.7 -11.6A0.6 0.6 0 0 0 -9.4 -12.7L-10.5 -12.2L-11.6 -11.5L-12.6 -10.6L-13.5 -9.6L-14.2 -8.5L-14.7 -7.3L-15.1 -6L-15.3 -4.7L-15.4 -3.4L-15.2 -2.1L-14.9 -0.8L-14.4 0.5L-13.7 1.7L-12.9 2.7L-11.9 3.6L-10.8 4.4L-9.6 5.1L-8.3 5.6L-7 5.8L-5.7 6L-4.3 5.9L-3 5.6L-1.7 5.2L-0.6 4.6L0.5 3.8L1.5 2.9L2.4 1.9L3.1 0.7L3.6 -0.5L4 -1.7L4.1 -3L4.1 -4.3L4 -5.6L3.6 -6.9L3.1 -8.1L2.4 -9.2L1.6 -10.2L0.7 -11L-0.4 -11.7L-1.5 -12.3L-2.6 -12.7L-3.9 -13L-5.1 -13L-6.3 -12.9L-7.5 -12.7L-8.6 -12.3L-9.7 -11.7L-10.6 -11A0.7 0.7 0 0 0 -9.8 -9.8Z"/><path d="M9.2 -9.8L10.1 -10.3L11 -10.7L12 -10.9L12.9 -11L13.9 -11L14.8 -10.9L15.7 -10.6L16.6 -10.2L17.4 -9.7L18.1 -9.1L18.7 -8.5L19.3 -7.7L19.7 -6.9L20 -6L20.2 -5.1L20.3 -4.2L20.3 -3.3L20.1 -2.4L19.9 -1.5L19.5 -0.6L19 0.1L18.4 0.8L17.7 1.5L16.9 2L16.1 2.4L15.2 2.7L14.3 2.9L13.3 3L12.4 2.9L11.4 2.8L10.5 2.5L9.7 2L8.9 1.5L8.1 0.9L7.5 0.1L6.9 -0.7L6.5 -1.6L6.2 -2.6L6 -3.6L5.9 -4.6L6 -5.6L6.3 -6.6L6.6 -7.6L7.1 -8.6L7.7 -9.4L8.4 -10.2L9.3 -10.9L10.3 -11.6A0.6 0.6 0 0 0 9.6 -12.7L8.5 -12.2L7.4 -11.5L6.4 -10.6L5.5 -9.6L4.8 -8.5L4.3 -7.3L3.9 -6L3.7 -4.7L3.6 -3.4L3.8 -2.1L4.1 -0.8L4.6 0.5L5.3 1.7L6.1 2.7L7.1 3.6L8.2 4.4L9.4 5.1L10.7 5.6L12 5.8L13.3 6L14.7 5.9L16 5.6L17.3 5.2L18.4 4.6L19.5 3.8L20.5 2.9L21.4 1.9L22.1 0.7L22.6 -0.5L23 -1.7L23.1 -3L23.1 -4.3L23 -5.6L22.6 -6.9L22.1 -8.1L21.4 -9.2L20.6 -10.2L19.7 -11L18.6 -11.7L17.5 -12.3L16.4 -12.7L15.1 -13L13.9 -13L12.7 -12.9L11.5 -12.7L10.4 -12.3L9.3 -11.7L8.4 -11A0.7 0.7 0 0 0 9.2 -9.8Z"/><path d="M-13.4 -5.9L-14 -6L-14.9 -6.2L-15.9 -6.4L-17.1 -6.6L-18.4 -6.8L-19.7 -6.9L-21.1 -7.1L-22.5 -7.3L-23.8 -7.5L-25.1 -7.6L-26.3 -7.7L-27.3 -7.8L-28.2 -7.8L-28.9 -7.9A0.9 0.9 0 0 0 -29.1 -6.1L-28.5 -6L-27.6 -5.8L-26.6 -5.6L-25.4 -5.4L-24.1 -5.2L-22.8 -5.1L-21.4 -4.9L-20 -4.7L-18.7 -4.5L-17.4 -4.4L-16.2 -4.3L-15.2 -4.2L-14.3 -4.2L-13.6 -4.1A0.9 0.9 0 0 0 -13.4 -5.9Z"/><path d="M-10.9 -15.3L-10.6 -15.4L-10.3 -15.6L-10 -15.8L-9.6 -16.1L-9.2 -16.3L-8.7 -16.6L-8.3 -16.9L-7.9 -17.2L-7.5 -17.5L-7.1 -17.7L-6.7 -17.9L-6.4 -18.1L-6.1 -18.2L-5.9 -18.3L-5.8 -18.4L-5.5 -18.4L-5.2 -18.5L-4.9 -18.5L-4.5 -18.5L-4.1 -18.5L-3.7 -18.5L-3.3 -18.5L-2.9 -18.5L-2.5 -18.5L-2.1 -18.5L-1.7 -18.5L-1.4 -18.5L-1.1 -18.5A1 1 0 0 0 -0.9 -20.5L-1 -20.6L-1.3 -20.7L-1.6 -20.9L-1.9 -21L-2.3 -21.2L-2.7 -21.3L-3.2 -21.5L-3.7 -21.6L-4.2 -21.8L-4.7 -21.8L-5.3 -21.9L-5.9 -21.9L-6.5 -21.8L-7.1 -21.7L-7.6 -21.4L-8.2 -21.1L-8.7 -20.8L-9.1 -20.4L-9.6 -20L-10 -19.6L-10.4 -19.2L-10.7 -18.7L-11 -18.3L-11.3 -17.9L-11.6 -17.5L-11.8 -17.2L-12 -16.9L-12.1 -16.7A0.9 0.9 0 0 0 -10.9 -15.3Z"/><path d="M9.1 -18.5L9.4 -18.5L9.7 -18.5L10.1 -18.5L10.5 -18.5L10.9 -18.5L11.3 -18.5L11.7 -18.5L12.1 -18.5L12.5 -18.5L12.9 -18.5L13.2 -18.5L13.5 -18.4L13.8 -18.4L13.9 -18.3L14.1 -18.2L14.4 -18.1L14.7 -17.9L15.1 -17.7L15.5 -17.5L15.9 -17.2L16.3 -16.9L16.7 -16.6L17.2 -16.3L17.6 -16.1L18 -15.8L18.3 -15.6L18.6 -15.4L18.9 -15.3A0.9 0.9 0 0 0 20.1 -16.7L20 -16.9L19.8 -17.2L19.6 -17.5L19.3 -17.9L19 -18.3L18.7 -18.7L18.4 -19.2L18 -19.6L17.6 -20L17.1 -20.4L16.7 -20.8L16.2 -21.1L15.6 -21.4L15.1 -21.7L14.5 -21.8L13.9 -21.9L13.3 -21.9L12.7 -21.8L12.2 -21.8L11.7 -21.6L11.2 -21.5L10.7 -21.3L10.3 -21.2L9.9 -21L9.6 -20.9L9.3 -20.7L9 -20.6L8.9 -20.5A1 1 0 0 0 9.1 -18.5Z"/><path d="M-8.5 4.5Q4 8.5 16.5 4.5Q15.5 21.5 4 21.5Q-7.5 21.5 -8.5 4.5Z"/><path d="M-5.9 6.8Q4 10.2 13.9 6.8L12.5 10Q4 13 -4.5 10Z" class="kopf-f"/></g><path d="M3.2 -139.4L6 -136.8L8.8 -134.5L11.7 -132.4L14.5 -130.6L17.3 -129L20.1 -127.7L22.8 -126.6L25.6 -125.8L28.3 -125.2L31 -124.9L33.7 -124.9L36.4 -125.2L39 -125.8L41.6 -126.6L44.1 -127.7L46.5 -129L48.9 -130.6L51.2 -132.5L53.5 -134.6L55.7 -137L57.8 -139.7L59.8 -142.5L61.8 -145.7L63.6 -149.1A1.6 1.6 0 0 0 60.9 -150.7L58.7 -147.6L56.6 -144.8L54.5 -142.2L52.4 -139.9L50.3 -137.9L48.2 -136.1L46 -134.5L43.9 -133.2L41.9 -132.1L39.8 -131.3L37.7 -130.7L35.6 -130.2L33.4 -130L31.2 -130L29 -130.2L26.7 -130.6L24.3 -131.2L21.9 -132.1L19.4 -133.2L16.7 -134.5L14 -136L11.3 -137.7L8.4 -139.7L5.4 -142A1.7 1.7 0 0 0 3.2 -139.4Z"/><ellipse cx="63.7" cy="-152.5" rx="4.7" ry="3.5" transform="rotate(-56.5 63.7 -152.5)"/></g><g transform="translate(92 162) scale(1)"><path class="kopf-f" d="M-28-44h56l7 44h-70Z" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-22" r="4" fill="#FFCB04"/></g><path d="M213 140h18l-2 17h-14Z" fill="#FFCB04" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/><path d="M231 144c8-1 8 10 -1 9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M219 133c-4-5 4-7 0-13M226 133c-4-5 4-7 0-13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 164.7L23.4 164.8L30 164.9L37.6 164.9L46.1 165L55.5 165L65.4 164.9L75.8 164.7L86.5 164.4L97.5 164.1L108.5 163.8L119.4 163.6L130 163.5L140.3 163.6L150 163.7L159.7 163.9L170 164.1L180.6 164.3L191.5 164.4L202.5 164.4L213.5 164.3L224.2 164.2L234.6 164.2L244.6 164.3L253.9 164.5L262.4 164.7L270 164.9L276.6 165.1L282 165.2A2 2 0 0 0 282 161.2L276.7 160.9L270.1 160.6L262.5 160.2L254 159.8L244.7 159.5L234.7 159.3L224.3 159.1L213.5 159.1L202.6 159L191.6 158.9L180.7 158.8L170 158.6L159.8 158.3L150 158.1L140.2 158L130 158L119.3 158.1L108.4 158.4L97.4 158.8L86.5 159.2L75.7 159.6L65.3 159.9L55.4 160.2L46.1 160.3L37.5 160.4L29.9 160.5L23.3 160.6L18 160.7A2 2 0 0 0 18 164.7Z"/></svg></div></section>
+<section class="z-angebote" aria-labelledby="z2"><div class="innen"><h2 id="z2">11 Angebote für <em>Sie.<svg class="welle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14c50-10 98-10 146-4s96 6 146-4M40 21c70-6 150-6 216-3"/></svg></em></h2>
+<div class="z-gruppe"><h3><span class="hl">Selbstkompetenz<svg class="marker" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22C90 8 300 6 396 14c-40 6-250 10-372 22 90-4 250-6 350-2"/></svg></span></h3><ul><li><h4>Selbstbild und Fremdbild</h4><p>Offen und vertrauensvoll auf andere zugehen, die eigene Wirkung kennen und sich realistisch einschätzen.</p><p class="z-fuss"><span>2 Tage</span><a href="#kontakt">Anfragen<span class="sr-only">: Selbstbild und Fremdbild</span></a></p></li><li><h4>Burn-out-Prävention</h4><p>Eigene Stressoren und Warnsignale erkennen und Beruf und Privatleben in gesunder Balance halten.</p><p class="z-fuss"><span>2 Tage</span><a href="#kontakt">Anfragen<span class="sr-only">: Burn-out-Prävention</span></a></p></li><li><h4>Potenzialentfaltung</h4><p>Eigene Spielräume und Stärken erkennen und beruflich wie privat gezielt einsetzen.</p><p class="z-fuss"><span>2 Tage</span><a href="#kontakt">Anfragen<span class="sr-only">: Potenzialentfaltung</span></a></p></li><li><h4>Zeitressourcen optimal nutzen</h4><p>Prioritäten setzen, Zeitdiebe erkennen und Freizeit ohne schlechtes Gewissen genießen.</p><p class="z-fuss"><span>2 Tage</span><a href="#kontakt">Anfragen<span class="sr-only">: Zeitressourcen optimal nutzen</span></a></p></li></ul></div><div class="z-gruppe"><h3><span class="hl">Beziehungskompetenz<svg class="marker" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22C90 8 300 6 396 14c-40 6-250 10-372 22 90-4 250-6 350-2"/></svg></span></h3><ul><li><h4>Erfolgreich kommunizieren</h4><p>Klar, offen und wertfrei kommunizieren, einfühlsam zuhören und Position beziehen.</p><p class="z-fuss"><span>3 Tage</span><a href="#kontakt">Anfragen<span class="sr-only">: Erfolgreich kommunizieren</span></a></p></li><li><h4>Umgang mit schwierigen Situationen</h4><p>Eigene Konfliktmuster kennen, Konflikte früh erkennen und mit kreativen Strategien lösen.</p><p class="z-fuss"><span>2 Tage</span><a href="#kontakt">Anfragen<span class="sr-only">: Umgang mit schwierigen Situationen</span></a></p></li><li><h4>Interkulturelle Kompetenz</h4><p>Kulturelle Prägungen verstehen und erfolgreich in multikulturellen Teams arbeiten.</p><p class="z-fuss"><span>2 Tage</span><a href="#kontakt">Anfragen<span class="sr-only">: Interkulturelle Kompetenz</span></a></p></li><li><h4>Kund:innen zu Fans machen</h4><p>Vertrauensvolle Beziehungen aufbauen, professionell mit Reklamationen umgehen und überzeugend beraten.</p><p class="z-fuss"><span>2 Tage</span><a href="#kontakt">Anfragen<span class="sr-only">: Kund:innen zu Fans machen</span></a></p></li></ul></div><div class="z-gruppe"><h3><span class="hl">Methodenkompetenz<svg class="marker" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22C90 8 300 6 396 14c-40 6-250 10-372 22 90-4 250-6 350-2"/></svg></span></h3><ul><li><h4>Besprechungen und Workshops moderieren</h4><p>Meetings effizient und ergebnisorientiert leiten und Gruppen produktiver machen.</p><p class="z-fuss"><span>2 Tage</span><a href="#kontakt">Anfragen<span class="sr-only">: Besprechungen und Workshops moderieren</span></a></p></li><li><h4>Erfolgreich präsentieren</h4><p>Publikumsgerecht und überzeugend präsentieren, mit Medien und Körpersprache.</p><p class="z-fuss"><span>2 Tage</span><a href="#kontakt">Anfragen<span class="sr-only">: Erfolgreich präsentieren</span></a></p></li></ul></div><div class="z-gruppe" data-wechsel><h3><span class="hl">Lehrgang<svg class="marker" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22C90 8 300 6 396 14c-40 6-250 10-372 22 90-4 250-6 350-2"/></svg></span></h3><ul><li><h4>Moderation und Visualisierungstechniken</h4><p>Eigene Moderationsdesigns entwickeln, Gruppenprozesse steuern und auch in schwierigen Situationen gelassen bleiben.</p><p class="z-fuss"><span>6 Tage (48 UE)</span><a href="#kontakt">Anfragen<span class="sr-only">: Moderation und Visualisierungstechniken</span></a></p></li></ul></div></div></section>
+<section class="z-band" aria-labelledby="z3"><div class="innen"><h2 id="z3">Abgestimmt auf <em>Ihr<svg class="welle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14c50-10 98-10 146-4s96 6 146-4M40 21c70-6 150-6 216-3"/></svg></em> Unternehmen.</h2>
+<ul><li><h3>Inhouse oder außer Haus</h3><p>In Ihren Räumen oder in einem Seminarhotel, ganz nach Ihrem Bedarf.</p></li><li><h3>Inhalte nach Maß</h3><p>Jeder Workshop wird an Ihre Ziele, Ihr Team und Ihre Branche angepasst.</p></li><li><h3>Viel Praxis</h3><p>Übungen und Beispiele aus dem Alltag statt Frontalvortrag. Sofort umsetzbar.</p></li></ul></div></section>
+<section class="v-vision b-stimme" aria-label="Kundenstimme"><div class="innen"><figure class="blase" data-blase><svg class="gans" viewBox="0 0 60 44" aria-hidden="true"><path d="M24 4C10 8 3 18 3 29c0 8 5 13 12 13 6 0 11-5 11-11s-4-10-10-10c1-6 5-10 11-13ZM56 4C42 8 35 18 35 29c0 8 5 13 12 13 6 0 11-5 11-11s-4-10-10-10c1-6 5-10 11-13Z"/></svg>
+<blockquote><p>Du bist sehr auf unsere unterschiedlichen Charaktere und Bedürfnisse eingegangen und hast es uns einfach gemacht, ganz offen mit den Themen umzugehen.</p></blockquote>
+<figcaption><strong>Sabine Prucha</strong>Wiener Betriebs- und Baugesellschaft mbH</figcaption><svg class="gans" viewBox="0 0 60 44" aria-hidden="true"><path d="M24 4C10 8 3 18 3 29c0 8 5 13 12 13 6 0 11-5 11-11s-4-10-10-10c1-6 5-10 11-13ZM56 4C42 8 35 18 35 29c0 8 5 13 12 13 6 0 11-5 11-11s-4-10-10-10c1-6 5-10 11-13Z"/></svg></figure></div></section>
+</div>
 <section class="kontaktband abschnitt" id="kontakt" aria-labelledby="kontakt-titel">
   <div class="container">
     <div class="kontaktband-text">
@@ -208,7 +334,7 @@ main em{font:400 1.18em/1 var(--hand);letter-spacing:0;color:var(--espresso)}
     </div>
   </div>
 </section>
-</main>
+<script src="js/faden-lauf.js" defer></script></main>
 <footer class="fuss">
   <div class="container fuss-innen">
     <div>

@@ -3,8 +3,35 @@
 'use strict';
 var M = 
 (function () {
-  function r(v) { return (Math.round(v * 10) / 10).toString(); }
-  // Punkte einer Kurve; k = [x0,y0, dann je Abschnitt 2 (Linie), 4 (quadratisch) oder 6 (kubisch) Werte]
+var f = function (v) { return Math.round(v * 10) / 10; };
+function spline(P,n=14){const Q=[P[0],...P,P[P.length-1]],o=[];for(let i=1;i<Q.length-2;i++){const[a,b,c,d]=[Q[i-1],Q[i],Q[i+1],Q[i+2]];
+ for(let j=0;j<n;j++){const t=j/n,h=k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t*t*t);o.push([h(0),h(1)])}}o.push(P[P.length-1]);return o}
+function zug(p,b0,bm,b1,o={}){const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
+ const g=L[L.length-1]||1,a1=0,z=0,l=[],r=[];
+ for(let i=0;i<p.length;i++){const a=p[Math.max(0,i-1)],c=p[Math.min(p.length-1,i+1)],d=Math.hypot(c[0]-a[0],c[1]-a[1])||1,nx=-(c[1]-a[1])/d,ny=(c[0]-a[0])/d,u=L[i]/g;
+  const w=z*Math.sin(L[i]/19+a1),q=Math.pow(Math.sin(Math.PI*u),.8),B=((1-u)*b0+u*b1+(bm-(b0+b1)/2)*q)/2;
+  l.push(f(p[i][0]+nx*(w+B))+' '+f(p[i][1]+ny*(w+B)));r.unshift(f(p[i][0]+nx*(w-B))+' '+f(p[i][1]+ny*(w-B)))}
+ return `<path d="M${l.join('L')}A${f(b1/2)} ${f(b1/2)} 0 0 0 ${r.join('L')}A${f(b0/2)} ${f(b0/2)} 0 0 0 ${l[0]}Z"${o.f?` fill="${o.f}"`:''}/>`}
+var strichP = function (P, b0, bm, b1) { return zug(spline(P), b0, bm, b1); };
+const kreis=(x,y,r,b,o={})=>{const p=[];for(let i=0;i<=48;i++){const w=(o.ab==null?-2.2:o.ab)+i/48*6.5,q=r+(i-24)*.02;p.push([x+q*Math.cos(w),y+q*Math.sin(w)])}return(o.fuell?`<circle cx="${x}" cy="${y}" r="${r}" fill="${o.fuell}"/>`:'')+zug(p,b*.55,b*1.15,b*.5,{zitter:.25,...o})};
+function gesicht(o){const v=o.v==null?4:o.v,h=o.hoch||0,a=v-9.5,c=v+9.5,y=h-4,z={zitter:0},b=o.blick||[0,0];let s='';
+ [a,c].forEach((q,i)=>{const e=o.auge==='zwinker'?(i?'zu':'offen'):o.auge||'offen';
+  if(e==='zu')s+=strichP([[q-5.6,y+2.4],[q,y-3.4],[q+5.6,y+2.4]],2,3.7,2,z);
+  else if(e==='gross')s+=`<ellipse cx="${q}" cy="${y-.5}" rx="6.6" ry="7.8" class="kopf-f"/>`+kreis(q,y-.5,7,2.3,z)+`<circle cx="${q+b[0]}" cy="${y+b[1]}" r="3"/>`;
+  else s+=`<ellipse cx="${f(q+b[0])}" cy="${f(y+b[1])}" rx="2.9" ry="3.9"/>`});
+ if(o.brille)s+=(o.auge==='gross'?'':kreis(a,y,8.4,2.5,z)+kreis(c,y,8.4,2.5,z))+strichP([[a-8,y-1],[-29,y-3]],1.7,2.2,1.7,z);
+ const B=o.braue||[0,0,0,0],t=y-(o.brille?13:o.auge==='gross'?13:11.5);
+ s+=strichP([[a-6,t+2+B[1]],[a-1,t-1+(B[0]+B[1])/2],[a+4.5,t+.5+B[0]]],1.7,3.4,1.9,z)+strichP([[c-4.5,t+.5+B[2]],[c+1,t-1+(B[2]+B[3])/2],[c+6,t+2+B[3]]],1.9,3.4,1.7,z);
+ const w=o.mund||'laecheln',m=h+(/lachen|jubel|grinsen|oh/.test(w)?7:11.5),zahn='class="kopf-f"';
+ if(w==='lachen'||w==='jubel'){const j=w==='jubel'?1:0,t2=m+14.5+j*2.5,W=12.5+j;
+  s+=`<path d="M${v-W} ${m-2.5}Q${v} ${m+1.5} ${v+W} ${m-2.5}Q${v+W-1} ${t2} ${v} ${t2}Q${v-W+1} ${t2} ${v-W} ${m-2.5}Z"/><path d="M${v-W+2.6} ${m-.2}Q${v} ${m+3.2} ${v+W-2.6} ${m-.2}L${v+W-4} ${m+3}Q${v} ${m+6} ${v-W+4} ${m+3}Z" ${zahn}/>`}
+ else if(w==='grinsen')s+=`<path d="M${v-13} ${m-2}Q${v} ${m+4} ${v+13} ${m-2}Q${v+11} ${m+11} ${v} ${m+11}Q${v-11} ${m+11} ${v-13} ${m-2}Z"/><path d="M${v-10} ${m+1.2}Q${v} ${m+6} ${v+10} ${m+1.2}Q${v+8} ${m+8.2} ${v} ${m+8.2}Q${v-8} ${m+8.2} ${v-10} ${m+1.2}Z" ${zahn}/>`;
+ else if(w==='oh')s+=`<ellipse cx="${v+1}" cy="${m+6.5}" rx="4.8" ry="6.6"/>`;
+ else if(w==='denk')s+=strichP([[v-6,m+6],[v-1,m+3.5],[v+4,m+5.5],[v+9,m+2.5]],2,3.4,1.9,z);
+ else if(w==='schief')s+=strichP([[v-7,m+5],[v+3,m+6.5],[v+12,m-2.5]],2,3.8,1.9,z)+strichP([[v+10,m-4.5],[v+14,m-1.5]],1.4,2.2,1.4,z);
+ else s+=strichP([[v-12.5,m-1.5],[v-6.5,m+5.5],[v+6.5,m+5.5],[v+12.5,m-1.5]],2,4,2,z);
+ return s}
+// Punkte einer Kurve; k = [x0,y0, dann je Abschnitt 2 (Linie), 4 (quadratisch) oder 6 (kubisch) Werte]
   function punkte(start, teile) {
     var p = [start], a = start;
     teile.forEach(function (t) {
@@ -20,40 +47,17 @@ var M =
     });
     return p;
   }
-  // Pinselstrich als gefüllte Fläche: Breite b0 am Anfang, bm in der Mitte, b1 am Ende
-  function pinsel(p, b0, bm, b1) {
-    var l = [0], i, L = [], R = [], n = p.length - 1;
-    for (i = 1; i <= n; i++) l.push(l[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
-    for (i = 0; i <= n; i++) {
-      var a = p[Math.max(0, i - 1)], c = p[Math.min(n, i + 1)], d = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1, u = l[i] / (l[n] || 1);
-      var b = ((1 - u) * (1 - 2 * u) * b0 + 4 * u * (1 - u) * bm + u * (2 * u - 1) * b1) / 2, x = -(c[1] - a[1]) / d * b, y = (c[0] - a[0]) / d * b;
-      L.push(r(p[i][0] + x) + ' ' + r(p[i][1] + y)); R.unshift(r(p[i][0] - x) + ' ' + r(p[i][1] - y));
-    }
-    var e0 = r(b0 / 2), e1 = r(b1 / 2);
-    return '<path class="pinsel" d="M' + L.join('L') + 'A' + e1 + ' ' + e1 + ' 0 0 0 ' + R.join('L') + 'A' + e0 + ' ' + e0 + ' 0 0 0 ' + L[0] + 'Z"/>';
+  
+  var H = [-3, -1, -3, -1], MIMIK = { froh: { mund: 'laecheln', braue: H }, neugierig: { auge: 'gross', blick: [2, 1.5], braue: [-1, 1, -2, 0], mund: 'laecheln' }, lachen: { mund: 'lachen', braue: H }, jubel: { mund: 'jubel', auge: 'zu', braue: H } };
+  function voll(s) { return '<g fill="currentColor" stroke="none">' + s + '</g>'; }
+  function strich(a, teile, b0, bm, b1) { return voll(zug(punkte(a, teile), b0 + .3, bm + .2, b1 + .3)); }
+  function hand(x, y, w) { x += 3 * Math.cos(w); y += 3 * Math.sin(w); return voll('<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="5.6" ry="4.3" transform="rotate(' + f(w * 180 / Math.PI) + ' ' + f(x) + ' ' + f(y) + ')"/>'); }
+  function arm(sx, sy, ex, ey, hx, hy) { return strich([sx * .3, sy], [[ex, ey, hx, hy]], 3.6, 5.6, 3.6) + hand(hx, hy, Math.atan2(hy - ey, hx - ex)); }
+  function kopf(brille, haar, vorn, mimik) {
+    var o = Object.assign({ brille: brille, v: 2 + (vorn || 0) }, MIMIK[mimik] || MIMIK.froh);
+    return voll('<g transform="translate(0 -224) rotate(-3)"><circle class="kopf-f" r="38"/>' + kreis(0, 0, 38, 5.4, { ab: 1.9 }) + '<g transform="scale(1.27)">' + gesicht(o) + '</g></g>');
   }
-  function strich(start, teile, b0, bm, b1) { return pinsel(punkte(start, teile), b0, bm, b1); }
-  // Hand: kleine runde Schlaufe, w = Richtung des Unterarms
-  function hand(x, y, w) {
-    return '<ellipse class="kopf-f" stroke-width="4" cx="0" cy="0" rx="9" ry="7.2" transform="translate(' + r(x + 7 * Math.cos(w)) + ' ' + r(y + 7 * Math.sin(w)) + ') rotate(' + r(w * 180 / Math.PI) + ')"/>';
-  }
-  function arm(sx, sy, ex, ey, hx, hy) { // Schulter, Ellbogen (Zugpunkt), Handgelenk
-    return strich([sx, sy], [[ex, ey, hx, hy]], 4, 6, 4.6) + hand(hx, hy, Math.atan2(hy - ey, hx - ex));
-  }
-  function kopf(brille, haar, vorn) {
-    var p = [], i, s = '', o = vorn || 0;
-    for (i = 0; i <= 34; i++) { var w = -2.3 + i / 34 * 6.62, k = 1 + .035 * (i / 34); p.push([35 * k * Math.cos(w), 31.5 * k * Math.sin(w)]); }
-    if (haar) s += strich([-23, -242], [[-34, -262, -52, -262, -66, -246], [-56, -246, -50, -240, -44, -228], [-38, -226, -34, -230, -31, -234]], 4.5, 6, 3.5);
-    s += '<g transform="translate(0 -222) rotate(-7)"><ellipse class="kopf-f" stroke="none" rx="35" ry="31.5"/>' + pinsel(p, 3, 6.4, 3.2);
-    if (haar) s += strich([-19, -27], [[-6, -17, 12, -18, 22, -25]], 2.6, 4, 2.4);
-    if (brille) s += '<g stroke-width="4.6"><path d="M-22-12.500q11-2.500 22 0c1 9-1 16-5 17.500q-6 1.500-12 0c-4-2-6-9-5-17.500ZM8-12.500q11-2.500 22 0c1 9-1 16-5 17.500q-6 1.500-12 0c-4-2-6-9-5-17.500Z" transform="translate(' + o + ' -1.500)"/><path d="M' + (0 + o) + '-10.500q4-3 8 0M' + (-22 + o) + '-11.500l' + r(-11 - o) + '-1"/></g><g class="auge"><circle cx="' + (-8 + o) + '" cy="-5" r="3.4"/><circle cx="' + (21 + o) + '" cy="-5" r="3.4"/></g>';
-    else s += strich([-5 + o, -13], [[-9 + o, -8, -7 + o, -1]], 3.6, 5.6, 4) + strich([16 + o, -13], [[12 + o, -8, 14 + o, -1]], 3.6, 5.6, 4);
-    // schiefes Lachen mit Mundwinkel und Zungenspitze
-    var u = brille ? 2 : 0;
-    s += strich([-11 + o, 11 + u], [[-3 + o, 20 + u, 11 + o, 21 + u, 18 + o, 11 + u]], 3, 5, 3.4) + strich([14.5 + o, 10 + u], [[18 + o, 9 + u, 21.5 + o, 12 + u]], 2.4, 3.6, 2.4) + strich([3 + o, 18.5 + u], [[4 + o, 25 + u, 11 + o, 24 + u, 11 + o, 16.5 + u]], 2.2, 3.2, 2.2);
-    return s + '</g>';
-  }
-  function rumpf(hx, hy) { return strich([3, -186], [[-4, -160, 7 + hx, hy - 30, hx, hy - 6]], 4.5, 7, 5); }
+  function rumpf(hx, hy) { return strich([1, -190], [[-4, -160, 8 + hx, hy - 30, hx, hy + 1]], 4, 6.8, 4.6); }
   // Ruhende Figur. Haltungen enden dort, wo Fahne, Tafel, Nachbar usw. anschließen
   var HALTUNG = {
     ruhig: [[-7, -168, -40, -146, -24, -114], [9, -168, 42, -146, 26, -114]],
@@ -84,7 +88,7 @@ function morph(w, BR) { var p = ''; for (var i = 0; i < KN.length; i += 2) p += 
 function weg(t) { var a = .16; t = klemme(t, 0, 1); var v = 1 / (1 - a); return t < a ? v * t * t / (2 * a) : t > 1 - a ? 1 - v * (1 - t) * (1 - t) / (2 * a) : v * (t - a / 2); }
 
 // Eine Figur an Stelle x, Blickrichtung ri (1 rechts, -1 links). gegangen = Strecke bisher, m = wie sehr sie geht (0 bis 1), hoch = Arm oben (0 bis 1)
-function mensch(x, ri, gegangen, m, hoch, brille, haar, jubel) {
+function mensch(x, ri, gegangen, m, hoch, brille, haar, jubel, mimik) {
   var ph = gegangen / G / SCHRITT, by = boden(x), s = '';
   var wipp = m * 2.2 * Math.cos(ph * 4 * Math.PI), hy = -HUEFTE - wipp * .9 + m * 2;
   function rel(wx) { return (boden(x + wx * ri * G) - by) / G; }
@@ -96,42 +100,45 @@ function mensch(x, ri, gegangen, m, hoch, brille, haar, jubel) {
     var dx = fx, dy = fy - hy, d = Math.min(Math.hypot(dx, dy), 2 * BEIN - .4), h = Math.sqrt(BEIN * BEIN - d * d / 4), l = Math.hypot(dx, dy);
     var kx = dx / 2 + dy / l * h, ky = hy + dy / 2 - dx / l * h; // Knie immer nach vorne
     var w = kipp * Math.PI / 180, zx = fx + 15 * Math.cos(w), zy = fy + 15 * Math.sin(w);
-    return M.strich([versatz ? -4 : 5, hy + 4], [[2 * kx - fx / 2, ky, fx, fy], [fx + (zx - fx) * .5, fy + (zy - fy) * .5 + .6, zx, zy]], 4.5, 7, 3.4);
+    return M.strich([0, hy], [[2 * kx - fx / 2, ky, fx, fy], [fx + (zx - fx) * .5, fy + (zy - fy) * .5 + .6, zx, zy]], 4.5, 7, 3.4);
   }
   var sy = -166 - wipp, schwung = Math.sin(ph * 2 * Math.PI + .5) * .5 * m;
   function arm(w, oben, sx) {
     var hx = sx + Math.sin(w) * 53, hyy = sy + Math.cos(w) * 53, ex = sx + Math.sin(w - .5) * 34, ey = sy + Math.cos(w - .5) * 34;
-    if (oben) { var u = weich(oben); hx += (54 - hx) * u; hyy += (sy - 36 - hyy) * u; ex += (54 - ex) * u; ey += (sy + 10 - ey) * u; }
+    if (oben) { var u = weich(oben); hx += (57 - hx) * u; hyy += (sy - 36 - hyy) * u; ex += (54 - ex) * u; ey += (sy + 10 - ey) * u; }
     return M.arm(sx, sy, ex, ey, hx, hyy);
   }
   var ky = -222 - wipp;
   s += bein(.5, -13) + (jubel ? '<g transform="scale(-1 1)">' + arm(.22 * (1 - m) + schwung, jubel, 6) + '</g>' : arm(-.22 * (1 - m) - schwung, 0, -6));
   s += '<g transform="translate(0 ' + r(-wipp) + ')">' + M.rumpf(0, hy + wipp) + '</g>';
   s += bein(0, 13) + arm(.3 * (1 - m) + schwung, hoch, 8);
-  s += '<g transform="translate(0 ' + r(ky + 222) + ')">' + M.kopf(brille, haar, 3) + '</g>';
-  return '<g transform="translate(' + r(x) + ' ' + r(by) + ') scale(' + ri * G + ' ' + G + ') rotate(' + r(m * 2.5) + ')">' + s + '</g>';
+  s += '<g transform="translate(0 ' + r(ky + 222) + ')">' + M.kopf(brille, haar, 3, mimik) + '</g>';
+  return '<g transform="translate(' + r(x) + ' ' + r(by) + ') scale(' + ri * G + ' ' + G + ') rotate(' + r(m * 6) + ')">' + s + '</g>';
 }
 // Zwei Sprechblasen wandern mit den Maxerln mit. Wo sie sich überschneiden, wird es gelb: Aus Ich und Du wird Wir, beide bleiben dabei ganz.
 function federn(x) { x = klemme(x, 0, 1) - 1; return x <= -1 ? 0 : 1 + 2.7 * x * x * x + 1.7 * x * x; }
 function blasen(aussen, t) {
-  var kopf = boden(aussen) - 253 * G, a = aussen - 11, b = 1000 - a, y = kopf - 68;
+  var kopf = boden(aussen) - 262 * G, a = aussen - 11, b = 1000 - a, y = kopf - 61;
   var nah = klemme((224 - (b - a)) / 92, 0, 1), i = federn((t - 300) / 450), d = federn((t - 750) / 450), w = federn((t - ZEIT.los - ZEIT.gehen - 150) / 500);
   function el(x, e) { return '<ellipse cx="' + r(x) + '" cy="' + r(y) + '" rx="112" ry="44" ' + e + '/>'; }
   function auf(s, x, e) { return '<g transform="translate(' + r(x) + ' ' + r(kopf) + ') scale(' + s.toFixed(3) + ') translate(' + r(-x) + ' ' + r(-kopf) + ')">' + e + '</g>'; }
   function wort(x, g, s) { return '<text x="' + r(x) + '" y="' + r(y + 14) + '" font-size="' + g + '">' + s + '</text>'; }
-  function zipf(x, ri) { return '<path class="kopf-f" d="M' + r(x) + ' ' + r(y + 32) + 'L' + r(x + 5 * ri) + ' ' + r(kopf) + ' ' + r(x + 33 * ri) + ' ' + r(y + 38) + '"/>'; }
+  function zipf(x, ri) { return '<path class="kopf-f" d="M' + r(x) + ' ' + r(y + 34) + 'L' + r(x + 5 * ri) + ' ' + r(kopf) + ' ' + r(x + 33 * ri) + ' ' + r(y + 38) + '"/>'; }
   var s = i ? auf(i, aussen, zipf(aussen, -1) + el(a, 'class="kopf-f"') + wort(a - 46 * nah, 42, 'Ich')) : '';
   s += d ? auf(d, 1000 - aussen, zipf(1000 - aussen, 1) + el(b, 'class="kopf-f"') + wort(b + 46 * nah, 42, 'Du')) : '';
   if (nah) s += '<clipPath id="wir">' + el(a, '') + '</clipPath>' + el(b, 'clip-path="url(#wir)" fill="#FFCB04" stroke="none"') + el(a, '') + el(b, '');
   if (w) s += '<g transform="translate(500 ' + r(y) + ') scale(' + w.toFixed(3) + ') translate(-500 ' + r(-y) + ')">' + wort(500, 48, 'Wir') + '</g>';
   return s;
 }
+// Erst neugierig auf das Knäuel, dann froh unterwegs, beim Abklatschen Jubel
+function jubelt(t) { return t < ZEIT.bau + 1500 ? 'neugierig' : t < ZEIT.los + ZEIT.gehen - 500 ? 'froh' : t < ZEIT.los + ZEIT.gehen + 100 ? 'lachen' : 'jubel'; }
 function bild(t) {
   var g = weg((t - ZEIT.los) / ZEIT.gehen), z = (t - ZEIT.los) / ZEIT.gehen, m = weich(klemme(Math.min(z / .12, (1 - z) / .12), 0, 1)), hoch = klemme((t - ZEIT.los - ZEIT.gehen + 150) / ZEIT.klatsch, 0, 1);
+  var mimik = jubelt(t);
   var weite = 255, d = g * weite, xl = 500 - 55 - weite;
   var jubel = klemme((t - ZEIT.los - ZEIT.gehen - 200) / 500, 0, 1);
   var p = klemme((t - ZEIT.bau - 100) / 900, 0, 1) - 1; // Pfosten wachsen aus dem Boden und federn leicht nach
-  return { pfosten: p <= -1 ? 0 : 1 + 2.4 * p * p * p + 1.4 * p * p, spann: weich((t - ZEIT.bau - 1500) / 700), faden: morph(weich((t - ZEIT.bau) / ZEIT.bauDauer), BR), faden2: morph(weich((t - ZEIT.bau) / ZEIT.bauDauer), BR2), seile: klemme((t - ZEIT.bau - ZEIT.bauDauer + 100) / 400, 0, 1), leute: mensch(xl + d, 1, d, m, hoch, false, false, jubel) + mensch(1000 - xl - d, -1, d + 21, m, hoch, true, false, jubel),
+  return { pfosten: p <= -1 ? 0 : 1 + 2.4 * p * p * p + 1.4 * p * p, spann: weich((t - ZEIT.bau - 1500) / 700), faden: morph(weich((t - ZEIT.bau) / ZEIT.bauDauer), BR), faden2: morph(weich((t - ZEIT.bau) / ZEIT.bauDauer), BR2), seile: klemme((t - ZEIT.bau - ZEIT.bauDauer + 100) / 400, 0, 1), leute: mensch(xl + d, 1, d, m, hoch, false, false, jubel, mimik) + mensch(1000 - xl - d, -1, d + 21, m, hoch, true, false, jubel, mimik),
     blasen: blasen(xl + d, t) };
 }
 if (typeof module === 'object' && module.exports) { module.exports = { bild: bild, ZEIT: ZEIT }; return; }
