@@ -46,6 +46,7 @@ function lege() {
     var z = q[q.length - 1]; x = L; y = ende + 130;
     p += 'C' + [z[0] + 4, ende + 44, L + (z[0] - L) * .7, ende + 22, L + (z[0] - L) * .3, ende + 34] + 'C' + [L + 40, ende + 42, L, ende + 70, L, y];
   }
+  var we = seite.querySelector('[data-wechsel]'); if (we && !reihen.length) quer(L, k(we).o - (klein ? 16 : 34), false); // Seitenwechsel ohne Reihen
   var zuege = Array.prototype.map.call(seite.querySelectorAll('[data-zug] svg'), function (s) { return { k: k(s), d: s.firstElementChild.getAttribute('d') }; });
   var reihe = zuege.length > 1 && Math.abs(zuege[0].k.o - zuege[1].k.o) < 4; seite.classList.toggle('zug-an', reihe);
   if (reihe) {
