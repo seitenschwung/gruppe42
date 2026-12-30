@@ -91,6 +91,11 @@ main .kontaktband h2{font-size:clamp(28px,2.9vw,38px)}main .kontaktband{padding-
 .test-balken-fuell{background:#D3C2AC}.ist-spitze .test-balken-fuell,.test-balken span{background:#FFCB04}
 main .kontaktband .anfrage-thema{margin:14px 0 0;font-weight:700}
 @media (max-width:345px){.marke-logo{width:118px}}
+.test-fragen{margin:8px 0 0;font-size:24px}.test-chart[hidden]{display:none}
+
+
+.b-seite .b-weg .b-rahmen{margin:26px auto 0;max-width:680px;text-align:center;font-size:18px;line-height:1.55;text-wrap:balance}
+.b-seite .b-weg .b-rahmen+.b-rahmen{margin-top:12px}
 .v3{position:relative;overflow:clip}
 .v3 .innen{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding-inline:var(--rand)}
 .v3 ul,.v3 ol{list-style:none;padding:0;margin:0}
@@ -318,6 +323,10 @@ section:last-child:has([data-zug])>.innen{padding-bottom:52px}
 @media (min-width:1100px){.l-proben{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 36px}.l-probe .szene-wahl{gap:8px}.l-probe .szene-wahl button{padding-inline:14px}.l-band .b-quelle{text-align:center}}
 @media (max-width:620px){.l-kopf{justify-content:flex-start;gap:14px}.l-band .l-kopf .v-bild{width:104px}}
 .b-seite .c-offen.innen{padding-block:18px 26px;text-align:center}.c-offen p{margin:0 auto;max-width:none;font-size:22px;line-height:1.5}.c-offen strong{display:block;font:400 38px/1.25 var(--hand);margin-bottom:6px}@media (max-width:620px){.c-offen strong{font-size:31px}.c-offen p{font-size:19px}}
+
+.z-sprung{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:14px}
+.z-sprung a{padding-block:9px;font-size:18px;font-weight:700;color:inherit;text-decoration:underline;text-decoration-color:#FFCB04;text-decoration-thickness:3px;text-underline-offset:6px}
+.z-gruppe[id]{scroll-margin-top:100px}
 </style>
 <script src="js/anfrage.js" defer></script>
 </head>
@@ -364,7 +373,8 @@ section:last-child:has([data-zug])>.innen{padding-bottom:52px}
 <h2 id="w5">Und was hat Ihr Unternehmen <em>davon?<svg class="welle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14c50-10 98-10 146-4s96 6 146-4M40 21c70-6 150-6 216-3"/></svg></em></h2>
 <p>Leute, die mehr können und sich mehr zutrauen. Das merkt man in Besprechungen, bei Kunden und im ganz normalen Alltag.</p><p>Deshalb planen wir jeden Workshop von hinten: Zuerst das Ziel, dann das Programm.</p></div></div></section>
 <section class="b-weg" aria-labelledby="w4"><div class="innen"><h2 id="w4">So entsteht Ihr <em>Workshop.<svg class="welle" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14c50-10 98-10 146-4s96 6 146-4M40 21c70-6 150-6 216-3"/></svg></em></h2>
-<ol data-zug><li><svg viewBox="0 0 250 112" aria-hidden="true"><path d="M0 62C40 58 66 40 88 44 134 52 172 98 142 102 100 106 84 20 124 14 164 8 178 72 140 86 100 98 70 70 96 44 122 20 178 30 168 62 160 96 108 88 112 58 116 34 150 36 156 56 164 84 210 62 250 62"/></svg><div><h3>Wir fragen nach.</h3><p>Was soll nach dem Workshop anders sein? Damit fangen wir an.</p></div></li><li><svg viewBox="0 0 250 112" aria-hidden="true"><path d="M0 62C50 62 90 78 124 54 152 32 134 6 112 18 88 34 106 76 142 68 170 60 166 28 146 34 126 42 140 66 172 66 200 64 225 62 250 62"/></svg><div><h3>Wir stellen zusammen.</h3><p>Ein Programm für Ihr Unternehmen, nicht von der Stange.</p></div></li><li><svg viewBox="0 0 250 112" aria-hidden="true"><path d="M0 62C50 62 70 38 100 44 134 52 140 84 170 78 196 72 215 62 250 62"/></svg><div><h3>Alle machen mit.</h3><p>Viel Praxis, wenig Frontalvortrag. Gelacht wird auch.</p></div></li><li><svg viewBox="0 0 250 112" aria-hidden="true"><path d="M0 62C40 62 76 58 96 68 106 74 112 82 118 92 132 62 160 32 192 14"/></svg><div><h3>Es bleibt etwas.</h3><p>Mit Team Check-ups, Reflexion und Coaching kommt das Neue im Alltag an.</p></div></li></ol></div></section>
+<ol data-zug><li><svg viewBox="0 0 250 112" aria-hidden="true"><path d="M0 62C40 58 66 40 88 44 134 52 172 98 142 102 100 106 84 20 124 14 164 8 178 72 140 86 100 98 70 70 96 44 122 20 178 30 168 62 160 96 108 88 112 58 116 34 150 36 156 56 164 84 210 62 250 62"/></svg><div><h3>Wir fragen nach.</h3><p>Was soll nach dem Workshop anders sein? Damit fangen wir an.</p></div></li><li><svg viewBox="0 0 250 112" aria-hidden="true"><path d="M0 62C50 62 90 78 124 54 152 32 134 6 112 18 88 34 106 76 142 68 170 60 166 28 146 34 126 42 140 66 172 66 200 64 225 62 250 62"/></svg><div><h3>Wir stellen zusammen.</h3><p>Ein Programm für Ihr Unternehmen, nicht von der Stange.</p></div></li><li><svg viewBox="0 0 250 112" aria-hidden="true"><path d="M0 62C50 62 70 38 100 44 134 52 140 84 170 78 196 72 215 62 250 62"/></svg><div><h3>Alle machen mit.</h3><p>Viel Praxis, wenig Frontalvortrag. Gelacht wird auch.</p></div></li><li><svg viewBox="0 0 250 112" aria-hidden="true"><path d="M0 62C40 62 76 58 96 68 106 74 112 82 118 92 132 62 160 32 192 14"/></svg><div><h3>Es bleibt etwas.</h3><p>Mit Team Check-ups, Reflexion und Coaching kommt das Neue im Alltag an.</p></div></li></ol>
+<p class="b-rahmen">Teilnehmen können <strong>bis zu 20 Personen.</strong></p></div></section>
 </div>
 <section class="kontaktband abschnitt" id="kontakt" aria-labelledby="kontakt-titel">
   <div class="container">
