@@ -11,7 +11,7 @@
   // Veröffentlichte Seite des Tests (Kopf, Menü, CSS, Kontaktband); einmal je Test geladen.
   async function ladeSeite(id) {
     if (!seiten[id]) {
-      const antwort = await fetch('/' + encodeURIComponent(id) + '.html', { cache: 'no-store' });
+      const antwort = await fetch('/editor/seiten/' + encodeURIComponent(id) + '.html', { cache: 'no-store' });
       if (!antwort.ok) throw new Error('Seite ' + id + '.html fehlt (' + antwort.status + ')');
       seiten[id] = await antwort.text();
     }

@@ -29,6 +29,7 @@ const isEditorApi = (u) => /^\/api\/editor(\/|$)/i.test(u);
 const ENTWURF = '/entwurf'; // address of the real site while the construction page is up
 const VERSION1 = '/version1'; // address of the new homepage while it is being developed
 const VERSION1_SPELLINGS = /^\/version[ _-]?1(\/.*)?$/i; // people type "/Version 1"
+const EDITOR_SEITEN = '/editor/seiten/'; // old test pages as a template for the editor preview
 const isOauth = (u) => /^\/oauth(\/|$)/i.test(u);
 
 // Headers for every response of a path; /editor gets a strict CSP and no caching.
@@ -57,10 +58,15 @@ function send(res, status, headers, body) {
 // umbau: optional folder of the "under construction" page. If set, its files answer at the root, the real site
 // moves to /entwurf/ (noindex) and its old page addresses redirect there. Assets, /editor and /api stay at the root.
 // version1: optional folder of the new homepage (static, work in progress). Answers under /version1/ (noindex).
-function createServer({ root, version, log, api, seiten, umbau, version1 }) {
+// startseite: optional folder of the new homepage once it is live. Its files answer at the root; /version1/* redirects to
+// /*, the pages of the old built site (and /entwurf/*) redirect to the same page or to /. Of the old site only what the
+// editor needs is still served: its assets and, for the preview, the test pages under /editor/seiten/.
+// Wins over umbau and version1.
+function createServer({ root, version, log, api, seiten, umbau, version1, startseite }) {
   const rootDir = path.resolve(root);
-  const umbauDir = umbau ? path.resolve(umbau) : null;
-  const version1Dir = version1 ? path.resolve(version1) : null;
+  const startDir = startseite ? path.resolve(startseite) : null;
+  const umbauDir = umbau && !startseite ? path.resolve(umbau) : null;
+  const version1Dir = version1 && !startseite ? path.resolve(version1) : null;
 
   return http.createServer((req, res) => {
     // Decode and normalize once: headers, routing, log redaction and file lookup all see the same path
@@ -124,6 +130,34 @@ function createServer({ root, version, log, api, seiten, umbau, version1 }) {
     }
 
     let sitePath = pathname; // path inside the built site
+    if (startDir) {
+      const datei = (p) => {
+        const own = path.join(startDir, p === '/' ? 'index.html' : p);
+        const st = own.startsWith(startDir + path.sep) && fs.statSync(own, { throwIfNoEntry: false });
+        return st && st.isFile() ? { own, st } : null;
+      };
+      const weiter = (p) => {
+        const search = new URL(req.url, 'http://localhost').search;
+        return send(res, 302, { Location: encodeURI(p) + search, 'Cache-Control': 'no-store' }, undefined);
+      };
+      const v1 = VERSION1_SPELLINGS.exec(pathname);
+      // One leading slash only: "/version1//host" must not become a redirect to another host.
+      if (v1) return weiter((v1[1] || '/').replace(/^[/\\]+/, '/'));
+      if (pathname === ENTWURF || pathname.startsWith(ENTWURF + '/')) {
+        const p = pathname.slice(ENTWURF.length).replace(/^[/\\]+/, '/');
+        return weiter(isEditorPath(p) ? '/editor/' : p.endsWith('.html') && datei(p) ? p : '/');
+      }
+      if (pathname.startsWith(EDITOR_SEITEN)) {
+        sitePath = '/' + pathname.slice(EDITOR_SEITEN.length);
+        if (!/^\/[a-z0-9-]+\.html$/.test(sitePath)) return notFound(res);
+      } else {
+        const eigene = datei(pathname);
+        if (eigene) return serve(req, res, eigene.own, eigene.st, head);
+        if (!isEditorPath(pathname) && (pathname.endsWith('.html') || pathname === '/')) {
+          return fs.existsSync(path.join(rootDir, pathname)) && pathname !== '/' ? weiter('/') : notFound(res);
+        }
+      }
+    }
     if (umbauDir) {
       const search = new URL(req.url, 'http://localhost').search;
       if (pathname === ENTWURF) return send(res, 301, { Location: ENTWURF + '/' + search }, undefined);
@@ -223,6 +257,7 @@ if (require.main === module) {
     seiten,
     umbau: process.env.UMBAU_ROOT || null,
     version1: process.env.VERSION1_ROOT || null,
+    startseite: process.env.STARTSEITE_ROOT || null,
     api: {
       routes: {
         ...require('./checkout').createApi({ products: require('./products').loadProducts(), env: process.env, fetch }).routes,
