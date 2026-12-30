@@ -215,8 +215,10 @@ if (typeof document !== 'undefined') (function () {
     // Hinweis bei auffälligem Antwortmuster (fast überall dieselbe Antwort): das Ergebnis sagt dann wenig aus
     var alt = ergebnis.querySelector('[data-muster]');
     if (alt) alt.remove();
-    if (zeigeMusterHinweis(antworten, istVorschau)) {
-      var hinweis = el('p', 'shop-hinweis test-muster', 'Sie haben fast überall dieselbe Antwort gewählt. Dann sagt das Ergebnis wenig aus. Wenn Sie mögen, starten Sie neu und wägen Sie die Aussagen einzeln ab.');
+    var muster = zeigeMusterHinweis(antworten, istVorschau), ohneWert = muster && !ranking; // fast überall dieselbe Antwort: kein Gesamtwert, dafür die Fragen
+    if (ohneWert) ergebnis.querySelector('[data-intro]').textContent = '';
+    if (muster) {
+      var hinweis = el('p', 'shop-hinweis test-muster', ohneWert ? 'Sie haben fast überall dieselbe Antwort gewählt. Ein Gesamtwert würde deshalb wenig aussagen, und wir zeigen keinen. Hilfreicher sind die Fragen, die Sie hier finden. Sie können den Check auch neu starten und die Aussagen einzeln abwägen.' : 'Sie haben fast überall dieselbe Antwort gewählt. Dann sagt das Ergebnis wenig aus. Wenn Sie mögen, starten Sie neu und wägen Sie die Aussagen einzeln ab.');
       hinweis.setAttribute('data-muster', '');
       hinweis.setAttribute('role', 'note');
       ergebnis.querySelector('[data-intro]').after(hinweis);
@@ -252,7 +254,7 @@ if (typeof document !== 'undefined') (function () {
       achse.append(el('span', null, '0 %'), el('span', null, '100 %'));
       skala.append(band, achse);
       stufeEl.append(skala);
-      stufeEl.hidden = false;
+      stufeEl.hidden = ohneWert;
     } else {
       stufeEl.hidden = true;
     }
@@ -345,9 +347,11 @@ if (typeof document !== 'undefined') (function () {
       tabKnopf.textContent = offen ? 'Als Grafik anzeigen' : 'Als Tabelle anzeigen';
     });
     chart.append(kopfZeile, plot, tab, tabKnopf);
+    chart.hidden = ohneWert;
 
     var details = ergebnis.querySelector('[data-details]');
     details.replaceChildren();
+    if (ohneWert) details.append(el('h3', 'test-fragen', 'Fragen, über die es sich zu reden lohnt'));
     if (ranking && R.lead) {
       details.append(el('p', 'test-lead', gleich ? (R.tie || '') : R.lead.replace('{names}', spitze.map(function (c) { return c.name; }).join(', '))));
     }
@@ -366,7 +370,7 @@ if (typeof document !== 'undefined') (function () {
       details.append(art);
     });
 
-    letztesErgebnis = (stufeTitel ? [stufeTitel + ' (' + Math.round(prozent) + ' %)'] : []).concat(zeilen).join('\n');
+    letztesErgebnis = ohneWert ? 'Fragen, über die es sich zu reden lohnt:\n' + sortiert.map(function (c) { return (c.sections || []).map(function (s) { return s.text ? '- ' + c.name + ': ' + s.text : ''; }).filter(Boolean).join('\n'); }).join('\n') : (stufeTitel ? [stufeTitel + ' (' + Math.round(prozent) + ' %)'] : []).concat(zeilen).join('\n');
     testSektion.hidden = true;
     ergebnis.hidden = false;
     var titel = d.getElementById('ergebnis-titel');
