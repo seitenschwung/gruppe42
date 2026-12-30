@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="de">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coaching – Gruppe 42</title>
-<meta name="description" content="Eine neue Rolle, eine schwierige Entscheidung, ein Gespräch, das ansteht: Im Coaching denken Sie es in Ruhe durch. Wir hören zu und fragen nach.">
+<title>Coaching für Führungskräfte in Wien – Gruppe 42</title>
+<meta name="description" content="Wer hört eigentlich Ihnen zu? Coaching für Führungskräfte in Wien: persönlich, vertraulich und zu Ihrem Thema. Bei uns oder in Ihrem Unternehmen.">
 
 <link rel="canonical" href="https://gruppe42.seitenschwung.com/version1/coaching.html">
 <meta name="theme-color" content="#FAF4EA">
@@ -13,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">
 <meta property="og:site_name" content="Gruppe 42">
-<meta property="og:title" content="Coaching – Gruppe 42">
-<meta property="og:description" content="Eine neue Rolle, eine schwierige Entscheidung, ein Gespräch, das ansteht: Im Coaching denken Sie es in Ruhe durch. Wir hören zu und fragen nach.">
+<meta property="og:title" content="Coaching für Führungskräfte in Wien – Gruppe 42">
+<meta property="og:description" content="Wer hört eigentlich Ihnen zu? Coaching für Führungskräfte in Wien: persönlich, vertraulich und zu Ihrem Thema. Bei uns oder in Ihrem Unternehmen.">
 <meta property="og:url" content="https://gruppe42.seitenschwung.com/version1/coaching.html">
 <meta property="og:image" content="https://gruppe42.seitenschwung.com/version1/teilen.png">
 <meta property="og:image:width" content="1200">
@@ -101,6 +102,30 @@ main .kontaktband .anfrage-thema{margin:14px 0 0;font-weight:700}
 .b-seite .b-fall h2{margin:0;text-align:left;text-wrap:balance}.b-seite .b-fall .b-rolle{margin:0 0 8px;font-weight:700;font-size:16.5px}
 .b-seite .b-fall p{margin:0 0 12px;font-size:18px;line-height:1.6}
 @media (max-width:760px){.b-seite .b-fall .innen{grid-template-columns:minmax(0,1fr);padding-block:34px 20px}}
+
+
+:root{--schwung:clamp(54px,9vw,128px)}
+html main .kontaktband.abschnitt{position:relative;margin-top:calc(var(--schwung) + 34px);padding-block:clamp(14px,2vw,26px) calc(var(--schwung) + 26px)}
+main .kontaktband h2 em{display:block}
+.kontaktband::before,.kontaktband::after,.fuss::before{content:"";position:absolute;left:0;right:0;height:var(--schwung);background:no-repeat center/100% 100%;pointer-events:none}
+.kontaktband::before{bottom:calc(100% - 1px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23FFCB04' d='M0 84C190 124 400 112 640 66S1130-8 1440 40V120H0Z'/%3E%3C/svg%3E")}
+.kontaktband::after{bottom:calc(100% + 15px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23FFCB04' stroke-width='4' vector-effect='non-scaling-stroke' d='M-10 66C200 122 430 116 660 62S1150 4 1450 58'/%3E%3C/svg%3E")}
+.fuss{position:relative;z-index:0;margin-top:calc(var(--schwung) + 20px);background:linear-gradient(#2E2520,#2E2520) bottom/100% 3px no-repeat}
+main:has(.kontaktband)+.fuss{margin-top:0}
+
+.fuss::before,.b-nutzen::before,.z-band::before{content:"";position:absolute;z-index:-1;pointer-events:none;background-color:#2E2520}
+.fuss::before{inset:calc(1px - var(--schwung)) 0 0;height:auto;background-image:radial-gradient(46% 78% at 96% 22%,rgba(255,203,4,.30),rgba(255,203,4,.11) 48%,transparent 100%),radial-gradient(40% 70% at 4% 96%,rgba(255,203,4,.24),rgba(255,203,4,.08) 50%,transparent 100%);background-size:100% 100%;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 26C260-12 520 22 800 72S1250 124 1440 92V120H0Z'/%3E%3C/svg%3E") top/calc(100% + 2px) var(--schwung) no-repeat,linear-gradient(#000,#000) 0 100%/100% calc(100% - var(--schwung) + 3px) no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 26C260-12 520 22 800 72S1250 124 1440 92V120H0Z'/%3E%3C/svg%3E") top/calc(100% + 2px) var(--schwung) no-repeat,linear-gradient(#000,#000) 0 100%/100% calc(100% - var(--schwung) + 3px) no-repeat}
+.b-seite{--welle:clamp(34px,6vw,84px)}
+.b-seite :is(.b-nutzen,.z-band){margin-block:calc(var(--welle) + 12px)}
+.b-seite :is(.b-nutzen,.z-band)::before{inset:calc(-1*var(--welle)) 0;background-image:radial-gradient(44% 74% at 94% 12%,rgba(255,203,4,.32),rgba(255,203,4,.12) 48%,transparent 100%),radial-gradient(40% 72% at 5% 92%,rgba(255,203,4,.25),rgba(255,203,4,.09) 50%,transparent 100%),radial-gradient(30% 56% at 34% 46%,rgba(255,203,4,.15),transparent 100%);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 78C220 118 470 100 730 58S1220-2 1440 34V120H0Z'/%3E%3C/svg%3E") top/calc(100% + 2px) var(--welle) no-repeat,linear-gradient(#000,#000) 50%/100% calc(100% - 2*var(--welle) + 6px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V52C1230 6 980 14 720 62S230 124 0 84Z'/%3E%3C/svg%3E") bottom/calc(100% + 2px) var(--welle) no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 78C220 118 470 100 730 58S1220-2 1440 34V120H0Z'/%3E%3C/svg%3E") top/calc(100% + 2px) var(--welle) no-repeat,linear-gradient(#000,#000) 50%/100% calc(100% - 2*var(--welle) + 6px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V52C1230 6 980 14 720 62S230 124 0 84Z'/%3E%3C/svg%3E") bottom/calc(100% + 2px) var(--welle) no-repeat}
+.fuss-innen{padding-top:clamp(20px,3vw,40px)}
+@media print{.fuss::before{display:none}}
+.b-seite:has(>:is(.b-nutzen,.z-band):last-child){padding-bottom:var(--welle)}
+.b-seite>:is(.b-nutzen,.z-band):last-child{margin-bottom:0}
+main:has(.b-seite>:is(.b-nutzen,.z-band):last-child) .kontaktband.abschnitt{margin-top:calc(var(--schwung) + 10px)}
+@media (max-width:760px){.b-seite :is(.b-nutzen,.z-band)::before{background-image:radial-gradient(circle 300px at 100% 90px,rgba(255,203,4,.30),rgba(255,203,4,.11) 48%,transparent 100%),radial-gradient(circle 280px at 0 calc(100% - 70px),rgba(255,203,4,.24),rgba(255,203,4,.08) 50%,transparent 100%)}
+.fuss::before{background-image:radial-gradient(circle 280px at 100% 130px,rgba(255,203,4,.28),rgba(255,203,4,.10) 48%,transparent 100%),radial-gradient(circle 260px at 0 100%,rgba(255,203,4,.22),rgba(255,203,4,.07) 50%,transparent 100%)}}
+.b-seite .z-angebote+.z-band[data-wechsel]{margin-top:calc(var(--welle) + 20px)}
 .v3{position:relative;overflow:clip}
 .v3 .innen{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding-inline:var(--rand)}
 .v3 ul,.v3 ol{list-style:none;padding:0;margin:0}
@@ -334,6 +359,7 @@ section:last-child:has([data-zug])>.innen{padding-bottom:52px}
 .z-gruppe[id]{scroll-margin-top:100px}
 </style>
 <script src="js/anfrage.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gruppe42.seitenschwung.com/version1/#website","name":"Gruppe 42","url":"https://gruppe42.seitenschwung.com/version1/","inLanguage":"de-AT","publisher":{"@id":"https://gruppe42.seitenschwung.com/version1/#gruppe42"}},{"@type":"WebPage","@id":"https://gruppe42.seitenschwung.com/version1/coaching.html#seite","url":"https://gruppe42.seitenschwung.com/version1/coaching.html","name":"Coaching für Führungskräfte in Wien – Gruppe 42","description":"Wer hört eigentlich Ihnen zu? Coaching für Führungskräfte in Wien: persönlich, vertraulich und zu Ihrem Thema. Bei uns oder in Ihrem Unternehmen.","inLanguage":"de-AT","isPartOf":{"@id":"https://gruppe42.seitenschwung.com/version1/#website"},"about":{"@id":"https://gruppe42.seitenschwung.com/version1/#gruppe42"}},{"@type":"ProfessionalService","@id":"https://gruppe42.seitenschwung.com/version1/#gruppe42","name":"Gruppe 42","legalName":"Gruppe 42 e.U.","description":"Unternehmensberatung, Coaching, Mediation und Workshops aus Wien. Für Führungskräfte, Teams, Mitarbeitende und Lehrlinge.","url":"https://gruppe42.seitenschwung.com/version1/","logo":"https://gruppe42.seitenschwung.com/version1/img/gruppe42-logo-schwarz.png","image":"https://gruppe42.seitenschwung.com/version1/teilen.png","telephone":"+43 699 111 59 870","email":"info@gruppe42.at","address":{"@type":"PostalAddress","streetAddress":"Engerthstraße 156A/8/32","postalCode":"1020","addressLocality":"Wien","addressCountry":"AT"},"founder":{"@id":"https://gruppe42.seitenschwung.com/version1/#ingrid"},"sameAs":["https://www.gruppe42.at/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Angebote","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://gruppe42.seitenschwung.com/version1/unternehmensberatung.html#angebot","name":"Unternehmensberatung","url":"https://gruppe42.seitenschwung.com/version1/unternehmensberatung.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://gruppe42.seitenschwung.com/version1/coaching.html#angebot","name":"Coaching für Führungskräfte","url":"https://gruppe42.seitenschwung.com/version1/coaching.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://gruppe42.seitenschwung.com/version1/mediation.html#angebot","name":"Mediation im Unternehmen","url":"https://gruppe42.seitenschwung.com/version1/mediation.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://gruppe42.seitenschwung.com/version1/workshops.html#angebot","name":"Workshops für Unternehmen","url":"https://gruppe42.seitenschwung.com/version1/workshops.html"}}]}},{"@type":"Person","@id":"https://gruppe42.seitenschwung.com/version1/#ingrid","name":"Ingrid Nirnberger","honorificPrefix":"Mag.","jobTitle":"Unternehmensberaterin, Mediatorin und Führungskräftetrainerin","url":"https://gruppe42.seitenschwung.com/version1/ueber-uns.html","image":"https://gruppe42.seitenschwung.com/version1/img/ingrid-nirnberger-2.webp","worksFor":{"@id":"https://gruppe42.seitenschwung.com/version1/#gruppe42"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://gruppe42.seitenschwung.com/version1/"},{"@type":"ListItem","position":2,"name":"Coaching","item":"https://gruppe42.seitenschwung.com/version1/coaching.html"}]},{"@type":"Service","@id":"https://gruppe42.seitenschwung.com/version1/coaching.html#angebot","name":"Coaching für Führungskräfte","serviceType":"Coaching für Führungskräfte","description":"Wer hört eigentlich Ihnen zu? Coaching für Führungskräfte in Wien: persönlich, vertraulich und zu Ihrem Thema. Bei uns oder in Ihrem Unternehmen.","url":"https://gruppe42.seitenschwung.com/version1/coaching.html","provider":{"@id":"https://gruppe42.seitenschwung.com/version1/#gruppe42"}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -354,8 +380,8 @@ section:last-child:has([data-zug])>.innen{padding-bottom:52px}
         </details></li>
         <li><a href="zukunftslabor.html">Zukunftslabor</a></li>
         <li class="nav-gruppe"><details>
-          <summary>Lernen</summary>
-          <div class="nav-panel nav-schmal"><ul><li><a href="selbsttests.html">Selbsttests</a></li><li><a href="gespraechskarten.html">Gesprächskarten</a></li></ul></div>
+          <summary>Hirnfutter</summary>
+          <div class="nav-panel nav-schmal"><ul><li><a href="hirnfutter.html">Alles auf einen Blick</a></li><li><a href="hirnfutter.html#impulse">Impulse &amp; Anleitungen</a></li><li><a href="selbsttests.html">Selbsttests</a></li><li><a href="gespraechskarten.html">Gesprächskarten</a></li></ul></div>
         </details></li>
         <li><a href="ueber-uns.html">Über uns</a></li>
         <li><a class="knopf knopf-dunkel" href="#kontakt">Reden wir</a></li>
@@ -365,7 +391,7 @@ section:last-child:has([data-zug])>.innen{padding-bottom:52px}
 <div class="kopf-strich" aria-hidden="true"><svg viewBox="0 0 1000 44" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M1 27C160 20 300 33 480 29S840 32 1000 32"/></svg><svg viewBox="0 0 76 44"><path d="M0 32c18 0 38 8 53 4 18-5 23-24 8-31-14-6-32 5-29 19 3 13 25 16 34 5 8-11-4-24-17-21-13 2-17 17-8 25 9 7 23 0 23-11 0-9-13-13-21-7-9 6-4 20 7 20 9 0 14-8 12-15"/></svg></div></header>
 <main id="inhalt"><div class="v3 b-seite">
 <section class="b-kopf"><div class="innen"><div>
-<p class="b-rolle">Coaching für Führungskräfte</p>
+<p class="b-rolle">Coaching für Führungskräfte in Wien</p>
 <h1>Wer hört eigentlich <em>Ihnen<svg class="marker" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22C90 8 300 6 396 14c-40 6-250 10-372 22 90-4 250-6 350-2"/></svg></em> zu?</h1>
 <p>Alle kommen mit Fragen zu Ihnen. Im Coaching sind Sie dran.</p>
 <p>Da will niemand etwas von Ihnen. Außer ehrliche Antworten.</p>
