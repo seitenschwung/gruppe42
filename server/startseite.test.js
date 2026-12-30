@@ -72,3 +72,24 @@ test('/version1/ never redirects to another host', async () => {
     assert.strictEqual(new URL(loc, base).origin, base, `${p} -> ${loc}`);
   }
 });
+
+test('addresses of the former PHP website lead to the matching new page', async () => {
+  for (const [p, target] of [['/show_content.php?sid=36', '/fuehrungskraefte.html'], ['/show_content.php?hid=23', '/#kontakt'],
+    ['/show_content2.php?s2id=69', '/lehrlinge.html'], ['/show_content.php?sid=999', '/'], ['/show_content.php?sid=constructor', '/'],
+    ['/modules/dsgvo/dsgvo.php', '/datenschutz.html'], ['/index.php', '/']]) {
+    const r = await get(p);
+    assert.strictEqual(r.status, 301, p);
+    assert.strictEqual(r.h.get('location'), target, p);
+  }
+});
+
+test('every target of an old address exists on the new homepage', () => {
+  const { altesZiel } = require('./alte-links');
+  const neu = path.join(__dirname, '..', 'site', 'kunden', 'gruppe42', 'version1');
+  for (const [datei, name] of [['show_content.php', 'sid'], ['show_content.php', 'hid'], ['show_content2.php', 's2id']]) {
+    for (let id = 1; id < 100; id++) {
+      const ziel = altesZiel('/' + datei, new URLSearchParams({ [name]: String(id) })).split('#')[0];
+      assert.ok(fs.existsSync(path.join(neu, ziel === '/' ? 'index.html' : ziel)), `${name}=${id} -> ${ziel}`);
+    }
+  }
+});

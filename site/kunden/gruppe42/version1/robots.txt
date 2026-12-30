@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /editor/
-Sitemap: https://gruppe42.seitenschwung.com/sitemap.xml
+Sitemap: https://www.gruppe42.at/sitemap.xml
