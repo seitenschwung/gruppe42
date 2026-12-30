@@ -16,6 +16,8 @@ const MIME = {
 };
 
 // Same headers as the former nginx.conf.
+const { altesZiel } = require('./alte-links');
+
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -140,6 +142,8 @@ function createServer({ root, version, log, api, seiten, umbau, version1, starts
         const search = new URL(req.url, 'http://localhost').search;
         return send(res, 302, { Location: encodeURI(p) + search, 'Cache-Control': 'no-store' }, undefined);
       };
+      const alt = altesZiel(pathname, new URL(req.url, 'http://localhost').searchParams);
+      if (alt) return send(res, 301, { Location: alt, 'Cache-Control': 'public, max-age=86400' }, undefined);
       const v1 = VERSION1_SPELLINGS.exec(pathname);
       // One leading slash only: "/version1//host" must not become a redirect to another host.
       if (v1) return weiter((v1[1] || '/').replace(/^[/\\]+/, '/'));
