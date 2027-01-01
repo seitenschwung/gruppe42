@@ -75,7 +75,8 @@ test('/version1/ never redirects to another host', async () => {
 
 test('addresses of the former PHP website lead to the matching new page', async () => {
   for (const [p, target] of [['/show_content.php?sid=36', '/fuehrungskraefte.html'], ['/show_content.php?hid=23', '/#kontakt'],
-    ['/show_content2.php?s2id=69', '/lehrlinge.html'], ['/show_content.php?sid=999', '/'], ['/show_content.php?sid=constructor', '/'],
+    ['/show_content2.php?s2id=69', '/lehrlinge.html'], ['/show_content2.php?s2id=78&fbclid=abc', '/blog-narzissten-im-chefsessel.html'],
+    ['/show_content2.php?s2id=74', '/blog.html'], ['/show_content.php?sid=57', '/blog.html'], ['/show_content.php?sid=999', '/'], ['/show_content.php?sid=constructor', '/'],
     ['/modules/dsgvo/dsgvo.php', '/datenschutz.html'], ['/index.php', '/']]) {
     const r = await get(p);
     assert.strictEqual(r.status, 301, p);
